@@ -86,11 +86,11 @@ Use Pro DJ Link over Ethernet between the CDJ-3000s and DJM-A9 for tempo sync an
 
 When moving from a DJ set into a live production session:
 
-- [ ] Confirm DJM-A9 is hitting MG16X channels 7/8 cleanly
-- [ ] Use Aux 1/2 on channels 7/8 to send the DJ mix to the SP-404 for sampling
-- [ ] Fade in SP-404 playback on channels 15/16 while fading out the DJM-A9
-- [ ] Open Ableton template and verify AudioFuse 16Rig is active
-- [ ] Confirm MIDI devices (MicroFreak, TR-8S, SP-404) are recognized
+- Confirm DJM-A9 is hitting MG16X channels 7/8 cleanly
+- Use Aux 1/2 on channels 7/8 to send the DJ mix to the SP-404 for sampling
+- Fade in SP-404 playback on channels 15/16 while fading out the DJM-A9
+- Open Ableton template and verify AudioFuse 16Rig is active
+- Confirm MIDI devices (MicroFreak, TR-8S, SP-404) are recognized
 
 ## Maintenance Notes
 

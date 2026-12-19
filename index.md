@@ -21,24 +21,26 @@ keywords:
   - live streaming for DJs
 ---
 
-**Welcome** to the digital annex of **Lounge24**. This is where I keep the notes behind the music, the gear, the radio side, and the studio build as it keeps evolving. My <a href="https://www.aklein.studio" target="_blank" rel="noopener noreferrer">main studio site</a> is still home base, but this is the side room where I break down what is shaping the sound.
+<section class="home-hero" aria-labelledby="home-title">
+  <div class="home-hero-inner">
+    <p class="eyebrow">Tone Studio / Las Vegas</p>
+    <h1 id="home-title">Audio Log</h1>
+    <p>Notes behind the music, the gear, Lounge24 Radio, and the studio build as it keeps evolving.</p>
+    <a class="studio-button studio-button-primary" href="#transmissions">Browse posts <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
 
----
-
-| Category | Focus & Objectives |
-| :--- | :--- |
-| **Selections** | Curated tracklists, Jungle, and Deep House sets. |
-| **Studio** | Documentation of my journey into production and hardware. |
-| **Underground** | Notes on culture, gear, and sonic inspiration. |
-
----
-
-### [ LATEST_TRANSMISSIONS ]
-
-{% for post in site.posts %}
-- [{{ post.title }}]({{ post.url }}) — <small>{{ post.date | date: "%b %d, %Y" }}</small>
-{% endfor %}
-
-
----
-*This site is a lightweight, high-availability build hosted on **GitHub Pages** and powered by **Jekyll**, utilizing a GitOps-inspired workflow for rapid static deployment.*
+<section class="post-index" id="transmissions" aria-labelledby="transmissions-title">
+  <h2 id="transmissions-title">Latest transmissions</h2>
+  <ul class="post-list">
+    {% for post in site.posts %}
+      <li>
+        <a class="post-list-link" href="{{ post.url | relative_url }}">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d, %Y" }}</time>
+          <span>{{ post.title | escape }}</span>
+          <span class="post-list-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</section>

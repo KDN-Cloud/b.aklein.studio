@@ -1,57 +1,44 @@
 ---
 layout: default
 ---
-
-<p style="font-family: 'Space Mono', monospace; font-size: 0.95rem; margin-bottom: 2rem;">
-  <a href="/" style="color: #a78bfa; text-decoration: none;">&#8962; home</a>
-</p>
-
-<article>
-  <h1>{{ page.title }}</h1>
-  <p style="font-family: 'Space Mono', monospace; font-size: 0.7rem; color: #4a4a6a; letter-spacing: 0.1em;">
-    {{ page.date | date: "%b %d, %Y" }}
-    {% if page.lastmod %}
-      &nbsp;·&nbsp;<em>updated {{ page.lastmod | date: "%b %d, %Y" }}</em>
+<div class="post-shell">
+  <a class="post-back" href="{{ '/' | relative_url }}#transmissions">← All posts</a>
+  <article>
+    <header class="post-header">
+      <h1>{{ page.title | escape }}</h1>
+      <div class="post-meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %d, %Y" }}</time>
+        {% if page.lastmod %}
+          <span>Updated <time datetime="{{ page.lastmod | date_to_xmlschema }}">{{ page.lastmod | date: "%b %d, %Y" }}</time></span>
+        {% endif %}
+      </div>
+    </header>
+    <div class="post-actions">
+      <button type="button" class="studio-button" data-share-url="{{ page.url | absolute_url | escape }}" data-share-title="{{ page.title | escape }}" hidden>Share</button>
+      <a class="studio-button" href="https://www.reddit.com/submit?url={{ page.url | absolute_url | url_encode }}&amp;title={{ page.title | url_encode }}" target="_blank" rel="noopener noreferrer">Reddit <span aria-hidden="true">↗</span></a>
+      <span class="share-status" role="status"></span>
+    </div>
+    {% if page.toc %}
+      {% include post-toc.html %}
     {% endif %}
-  </p>
-  <div class="post-actions">
-    <button
-      type="button"
-      class="post-share-button"
-      data-share-button
-      data-share-title="{{ page.title | escape }}"
-      data-share-url="{{ page.url | absolute_url }}">
-      <span class="post-share-icon" aria-hidden="true">&#8599;</span>
-      <span class="post-share-label">Share</span>
-    </button>
-    <a
-      class="post-share-button post-share-button-reddit"
-      href="https://www.reddit.com/submit?url={{ page.url | absolute_url | uri_escape }}&title={{ page.title | uri_escape }}"
-      target="_blank"
-      rel="noopener noreferrer"
-      title="Share on Reddit">
-      <span class="post-share-icon" aria-hidden="true">r/</span>
-      <span class="post-share-label">Reddit</span>
-    </a>
-  </div>
-  <hr style="border-color: #1a1a35; margin: 1.5rem 0;">
-  {% if page.toc %}
-    {% include post-toc.html %}
-  {% endif %}
-  <div id="post-body" class="post-body">
-    {{ content }}
-  </div>
-  {% if page.promote_kleindrops %}
-    {% include kleindrops-callout.html %}
-  {% endif %}
-  {% include comments.html %}
-</article>
 
-{% if page.tags %}
-  <p class="post-meta-tags">
-    tags:
-    {% for tag in page.tags %}
-      <em>{{ tag }}</em>{% unless forloop.last %} &middot; {% endunless %}
-    {% endfor %}
-  </p>
-{% endif %}
+    <div id="post-body" class="post-body">
+      {{ content }}
+    </div>
+
+    {% if page.promote_kleindrops %}
+      {% include kleindrops-callout.html %}
+    {% endif %}
+
+    {% if page.tags %}
+      <ul class="post-meta-tags" aria-label="Post tags">
+        {% for tag in page.tags %}
+          <li>{{ tag | escape }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    {% include comments.html %}
+  </article>
+</div>
+<script defer src="{{ '/assets/js/post.js' | relative_url }}"></script>

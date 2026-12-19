@@ -1,0 +1,89 @@
+/* Cusdis renders in its own document. Match the Audio Log's dark controls. */
+html {
+  color-scheme: dark;
+  background: #101010;
+}
+
+body {
+  margin: 0;
+  padding: 4px;
+  font: 1rem/1.55 system-ui, sans-serif;
+  color: #f2f2f2;
+  overflow-wrap: anywhere;
+}
+
+#root .bg-blue-500 {
+  padding: .65rem .8rem;
+  border: 1px solid #52795e;
+  border-radius: 10px;
+  background: #17291c;
+  color: #a8f5bf;
+}
+
+#root label {
+  display: block;
+  margin-bottom: .4rem;
+  color: #f2f2f2;
+  font-size: .9rem;
+}
+
+#root :is(input, textarea) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: .6rem .75rem;
+  border: 1px solid #777;
+  border-radius: 10px;
+  background: #0a0a0a;
+  color: #f2f2f2;
+  font: inherit;
+  font-size: 16px;
+}
+
+#root textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+#root button {
+  min-height: 44px;
+  padding: .55rem 1rem;
+  border: 1px solid #50735b;
+  border-radius: 999px;
+  background: #17291c;
+  color: #a8f5bf;
+  cursor: pointer;
+}
+
+#root button:hover {
+  border-color: #00cc44;
+}
+
+#root .grid > div:has(> button),
+#root a[href="https://cusdis.com"] {
+  text-align: center;
+}
+
+#root a {
+  color: #7fe69f;
+  text-underline-offset: .2em;
+}
+
+#root a[href="https://cusdis.com"] {
+  display: block;
+  margin-top: .85rem;
+  font-size: .82rem;
+}
+
+#root :is(a, button, input, textarea):focus-visible {
+  outline: 2px solid #00cc44;
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  #root .grid-cols-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

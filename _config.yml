@@ -87,6 +87,10 @@ theme: jekyll-theme-slate  # jekyll-theme-midnight, jekyll-theme-cayman
 defaults:
   - scope:
       path: ""
+    values:
+      image: /assets/images/og-audio-log.png
+  - scope:
+      path: ""
       type: posts
     values:
       layout: studio_post
