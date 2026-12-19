@@ -33,15 +33,33 @@
   }
 
   retry.addEventListener("click", load);
-  if (!("IntersectionObserver" in window)) {
+  const section = widget.closest(".post-comments");
+  let observer;
+
+  function start() {
+    observer?.disconnect();
+    window.removeEventListener("hashchange", openLinkedComment);
     load();
+  }
+
+  // The email fragment targets a comment inside the iframe. Until the
+  // widget loads, the browser has no matching anchor in the article.
+  function openLinkedComment() {
+    if (!location.hash.startsWith("#remark42__comment-")) return false;
+    section.scrollIntoView({ block: "start" });
+    start();
+    return true;
+  }
+
+  if (openLinkedComment()) return;
+  if (!("IntersectionObserver" in window)) {
+    start();
     return;
   }
 
-  const observer = new IntersectionObserver(entries => {
-    if (!entries.some(entry => entry.isIntersecting)) return;
-    observer.disconnect();
-    load();
+  window.addEventListener("hashchange", openLinkedComment);
+  observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) start();
   }, { rootMargin: "250px" });
-  observer.observe(widget.closest(".post-comments"));
+  observer.observe(section);
 })();
