@@ -230,14 +230,6 @@ p { margin: 0 0 1.1em; }
 .post-meta-tags li { border: 1px solid var(--line); border-radius: 999px; padding: .18rem .65rem; }
 .post-comments { margin-bottom: 0; }
 .post-comments-note { color: var(--muted); }
-#cusdis_thread iframe {
-  display: block;
-  width: 100%;
-  height: var(--comments-height, 0px) !important;
-  border: 0;
-  visibility: hidden;
-}
-#cusdis_thread iframe.comments-ready { visibility: visible; }
 
 .site-footer {
   background: var(--panel);

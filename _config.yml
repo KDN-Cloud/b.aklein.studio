@@ -76,11 +76,9 @@ seo:
 
 comments:
   enabled: true
-  provider: cusdis
-  host: https://cusdis.com
-  app_id: "f4ae6671-2609-499d-81fb-3166d34e8123"
-  theme: dark
-  lang: en
+  provider: remark42
+  host: https://talk.aklein.studio
+  site_id: audio-log
 
 theme: jekyll-theme-slate  # jekyll-theme-midnight, jekyll-theme-cayman
 

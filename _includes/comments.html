@@ -4,21 +4,19 @@
 {% elsif page.comments == true %}
   {% assign comments_enabled = true %}
 {% endif %}
-{% if comments_enabled and site.comments.provider == "cusdis" and site.comments.app_id and site.comments.app_id != "" %}
+{% if comments_enabled and site.comments.provider == "remark42" and site.comments.host and site.comments.host != "" %}
 <section class="post-comments" aria-labelledby="post-comments-title">
   <h2 id="post-comments-title">Comments</h2>
+  <p class="post-comments-note">Comments appear after approval.</p>
   <p id="comments-status" class="post-comments-note" role="status" hidden></p>
   <button id="comments-retry" class="studio-button" type="button" hidden>Retry comments</button>
   <noscript><p class="post-comments-note">Enable JavaScript to load comments.</p></noscript>
   <div
-    id="cusdis_thread"
-    data-host="{{ site.comments.host | default: 'https://cusdis.com' | escape }}"
-    data-app-id="{{ site.comments.app_id | escape }}"
-    data-page-id="{{ page.url | escape }}"
+    id="remark42"
+    data-host="{{ site.comments.host | escape }}"
+    data-site-id="{{ site.comments.site_id | escape }}"
     data-page-url="{{ page.url | absolute_url | escape }}"
-    data-page-title="{{ page.title | escape }}"
-    data-theme="dark"
-    data-lang="{{ site.comments.lang | default: 'en' | escape }}"></div>
+    data-page-title="{{ page.title | escape }}"></div>
   <script defer src="{{ '/assets/js/comments.js' | relative_url }}"></script>
 </section>
 {% endif %}
