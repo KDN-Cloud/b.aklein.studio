@@ -10,33 +10,35 @@
   let scrollTimer;
   let stopRestoring;
 
-  // The lazy comment frame can make the saved position unreachable at first.
-  // Retry as the article grows, but yield as soon as the reader moves.
+  // Remark42 and article controls resize independently. Layout shifts can
+  // change scrollY, so only actual reader input should cancel restoration.
   function restorePosition(main, y) {
-    window.scrollTo(0, y);
-    if (scrollY >= y - 1 || !("ResizeObserver" in window)) return;
+    const atEnd = history.state?.radioEnd === true;
+    const restore = () => window.scrollTo(0, atEnd ? document.documentElement.scrollHeight : y);
+    restore();
+    if ((!atEnd && scrollY >= y - 1) || !("ResizeObserver" in window)) return;
 
-    let previous = scrollY;
-    const resize = new ResizeObserver(() => {
-      if (Math.abs(scrollY - previous) > 1) return finish();
-      window.scrollTo(0, y);
-      previous = scrollY;
-      if (previous >= y - 1) finish();
-    });
+    const input = new AbortController();
+    const resize = new ResizeObserver(restore);
     const timer = setTimeout(finish, 6000);
     function finish() {
       clearTimeout(timer);
       resize.disconnect();
+      input.abort();
       stopRestoring = null;
     }
     stopRestoring = finish;
+    for (const type of ["wheel", "touchstart", "keydown", "pointerdown"]) {
+      window.addEventListener(type, finish, { passive: true, signal: input.signal });
+    }
     resize.observe(main);
   }
 
   function savePosition() {
     clearTimeout(scrollTimer);
     if (saving && displayed === currentPath() && history.state?.radioY !== scrollY) {
-      history.replaceState({ ...history.state, radioY: scrollY }, "");
+      const radioEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+      history.replaceState({ ...history.state, radioY: scrollY, radioEnd }, "");
     }
   }
 
@@ -93,7 +95,8 @@
       else home.removeAttribute("aria-current");
 
       next.focus({ preventScroll: true });
-      restorePosition(next, Number.isFinite(y) ? y : 0);
+      if (Number.isFinite(y)) restorePosition(next, y);
+      else window.scrollTo(0, 0);
       document.dispatchEvent(new Event("log:ready"));
       if (!Number.isFinite(y) && url.hash) {
         document.getElementById(decodeURIComponent(url.hash.slice(1)))?.scrollIntoView();
