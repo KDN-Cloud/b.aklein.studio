@@ -248,3 +248,29 @@ p { margin: 0 0 1.1em; }
   .post-list-link { grid-template-columns: minmax(0, 1fr) auto; }
   .post-list time { grid-column: 1 / -1; }
 }
+
+/* Keep a lane for the record beside the footer links, even when they wrap. */
+.site-footer-inner { padding-right: calc(var(--gutter) + 64px + env(safe-area-inset-right, 0px)); }
+.site-footer { position: relative; }
+.site-footer .back-to-top {
+  position: absolute;
+  right: calc(clamp(12px, 2vw, 24px) + env(safe-area-inset-right, 0px));
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  width: clamp(48px, 5vw, 56px);
+  height: clamp(48px, 5vw, 56px);
+  z-index: 1;
+  border-radius: 50%;
+  color: var(--accent);
+  background: var(--bg);
+  box-shadow: 0 3px 14px #0009;
+}
+
+.back-to-top[data-floating] { position: fixed; }
+.back-to-top svg { width: 100%; height: 100%; }
+.back-to-top .record-progress { stroke-dasharray: 100; }
+.back-to-top:is(:hover, :focus-visible) { color: #8affa9; box-shadow: 0 0 18px #00cc4438; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .back-to-top path { transition: transform .16s ease-out; }
+  .back-to-top:is(:hover, :focus-visible) path { transform: translateY(-2px); }
+}

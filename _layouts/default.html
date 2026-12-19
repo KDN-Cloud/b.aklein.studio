@@ -15,7 +15,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <header class="site-header">
+  <header id="top" class="site-header" tabindex="-1">
     <div class="site-header-inner">
       <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="Tone Audio Log home">
         <img src="{{ '/assets/images/studio-mark.webp' | relative_url }}" width="44" height="44" alt="">
@@ -38,9 +38,29 @@
       <nav aria-label="Footer">
         <a href="https://aklein.studio/">Main studio <span aria-hidden="true">↗</span></a>
         <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-        <a href="#main-content">Back to top</a>
+        <a class="back-to-top" href="#top" aria-label="Back to top" title="Back to top">
+          <svg viewBox="0 0 56 56" width="56" height="56" fill="none" aria-hidden="true">
+            <circle cx="28" cy="28" r="26.5" fill="#101113" stroke="#414846" stroke-width="1.5"/>
+            <circle class="record-progress" cx="28" cy="28" r="26.5" pathLength="100"
+              stroke="var(--accent)" stroke-width="2" stroke-linecap="round" transform="rotate(-90 28 28)"/>
+            <g stroke="#3d4342" stroke-width=".85">
+              <circle cx="28" cy="28" r="23"/>
+              <circle cx="28" cy="28" r="20.5"/>
+              <circle cx="28" cy="28" r="18"/>
+            </g>
+            <g stroke="#c9d4d0" stroke-width="1" opacity=".68" stroke-dasharray="13 87">
+              <circle cx="28" cy="28" r="23" pathLength="200" transform="rotate(-146 28 28)"/>
+              <circle cx="28" cy="28" r="20.5" pathLength="200" transform="rotate(-146 28 28)"/>
+              <circle cx="28" cy="28" r="18" pathLength="200" transform="rotate(-146 28 28)"/>
+            </g>
+            <circle cx="28" cy="28" r="15.5" fill="#0b2917" stroke="#22733e"/>
+            <path d="M28 36V20m-7 7 7-7 7 7" stroke="currentColor" stroke-width="3.25"
+              stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
       </nav>
     </div>
   </footer>
+  <script defer src="{{ '/assets/js/back-to-top.js' | relative_url }}{% if site.github.build_revision %}?v={{ site.github.build_revision }}{% endif %}"></script>
 </body>
 </html>
