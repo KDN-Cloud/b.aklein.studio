@@ -1,0 +1,29 @@
+<section class="radio" aria-label="Lounge24 Radio" hidden>
+  <div class="radio-inner">
+    <audio preload="none"></audio>
+    <span class="radio-status" role="status"></span>
+    <button class="radio-play" type="button" aria-label="Play Lounge24 Radio">
+      <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+        <path class="play-icon" d="M3 1.5 14 8 3 14.5Z"/>
+        <path class="pause-icon" d="M3 2h4v12H3zm6 0h4v12H9z"/>
+      </svg>
+      <span>Play</span>
+    </button>
+    <div class="radio-details" id="radio-details">
+      <span class="radio-station"><span class="radio-levels" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Lounge24 Radio</span>
+      <span class="radio-track" dir="auto">Tone Studio</span>
+    </div>
+    <span class="radio-feedback" role="status"></span>
+    <label class="radio-volume">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 9h4l5-4v14l-5-4H3zM16 9a4.5 4.5 0 0 1 0 6m3-9a8.5 8.5 0 0 1 0 12"/>
+      </svg>
+      <input type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Radio volume">
+    </label>
+    <button class="radio-size" type="button" aria-label="Minimize player" title="Minimize player" aria-expanded="true" aria-controls="radio-details">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m6 9 6 6 6-6"/>
+      </svg>
+    </button>
+  </div>
+</section>

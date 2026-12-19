@@ -1,5 +1,6 @@
-(() => {
+function mountComments() {
   const widget = document.getElementById("remark42");
+  if (!widget) return;
   const status = document.getElementById("comments-status");
   const retry = document.getElementById("comments-retry");
   const host = widget.dataset.host.replace(/\/$/, "");
@@ -20,14 +21,24 @@
     retry.hidden = true;
     status.hidden = true;
 
+    if (widget.querySelector("iframe")) return;
+    if (window.REMARK42?.createInstance) {
+      try {
+        window.REMARK42.createInstance(window.remark_config);
+      } catch {
+        unavailable();
+      }
+      return;
+    }
+    // The first embed mounts itself. Reuse its module on later visits.
+    if (document.querySelector("script[data-remark-embed]")) return;
     const script = document.createElement("script");
+    script.dataset.remarkEmbed = "";
     script.type = "module";
     script.src = host + "/web/embed.mjs";
     script.addEventListener("error", () => {
       script.remove();
-      status.textContent = "Comments are temporarily unavailable.";
-      status.hidden = false;
-      retry.hidden = false;
+      document.dispatchEvent(new Event("log:comments-error"));
     }, { once: true });
     document.head.appendChild(script);
   }
@@ -36,7 +47,22 @@
   const section = widget.closest(".post-comments");
   let observer;
 
+  function unavailable() {
+    status.textContent = "Comments are temporarily unavailable.";
+    status.hidden = false;
+    retry.hidden = false;
+  }
+  document.addEventListener("log:comments-error", unavailable);
+  document.addEventListener("log:leave", () => {
+    observer?.disconnect();
+    observer?.takeRecords();
+    window.removeEventListener("hashchange", openLinkedComment);
+    document.removeEventListener("log:comments-error", unavailable);
+    window.REMARK42?.destroy?.();
+  }, { once: true });
+
   function start() {
+    if (!widget.isConnected) return;
     observer?.disconnect();
     window.removeEventListener("hashchange", openLinkedComment);
     load();
@@ -62,4 +88,7 @@
     if (entries.some(entry => entry.isIntersecting)) start();
   }, { rootMargin: "250px" });
   observer.observe(section);
-})();
+}
+
+document.addEventListener("log:ready", mountComments);
+mountComments();

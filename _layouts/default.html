@@ -61,6 +61,10 @@
       </nav>
     </div>
   </footer>
-  <script defer src="{{ '/assets/js/back-to-top.js' | relative_url }}{% if site.github.build_revision %}?v={{ site.github.build_revision }}{% endif %}"></script>
+  {% include radio.html %}
+  {% assign scripts = "post,comments,back-to-top,radio,listening" | split: "," %}
+  {% for script in scripts %}
+    <script defer src="{{ '/assets/js/' | append: script | append: '.js' | relative_url }}{% if site.github.build_revision %}?v={{ site.github.build_revision }}{% endif %}"></script>
+  {% endfor %}
 </body>
 </html>

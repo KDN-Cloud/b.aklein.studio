@@ -1,4 +1,5 @@
-(() => {
+function mountPost() {
+  if (!document.querySelector(".post-shell")) return;
   const share = document.querySelector("[data-share-url]");
   const status = document.querySelector(".share-status");
 
@@ -32,6 +33,7 @@
       else target.removeAttribute("tabindex");
     }
   });
+  document.addEventListener("log:leave", () => resize.disconnect(), { once: true });
   for (const region of scrollRegions) resize.observe(region);
 
   const toc = document.querySelector(".post-toc[data-toc-root]");
@@ -48,4 +50,7 @@
     list.appendChild(item);
   }
   toc.classList.remove("is-empty");
-})();
+}
+
+document.addEventListener("log:ready", mountPost);
+mountPost();

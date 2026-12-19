@@ -274,3 +274,139 @@ p { margin: 0 0 1.1em; }
   .back-to-top path { transition: transform .16s ease-out; }
   .back-to-top:is(:hover, :focus-visible) path { transform: translateY(-2px); }
 }
+
+/* The player stays outside the article so navigation can keep the stream open. */
+html.radio-ready {
+  --radio-height: calc(64px + env(safe-area-inset-bottom, 0px));
+  scroll-padding-bottom: calc(var(--radio-height) + 12px);
+}
+
+.radio-ready body { padding-bottom: var(--radio-height); }
+.radio-ready .back-to-top[data-floating] { bottom: calc(var(--radio-height) + 12px); }
+
+.radio {
+  position: fixed;
+  z-index: 3;
+  inset: auto 0 0;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: #0b0c0bf9;
+  box-shadow: 0 -1px var(--line);
+  font: .92rem/1.2 var(--mono);
+}
+
+.radio-inner, .radio-details, .radio-station, .radio-status, .radio-volume, .radio button {
+  display: flex;
+  align-items: center;
+}
+
+.radio-inner {
+  height: 64px;
+  max-width: 1244px;
+  margin: auto;
+  padding-inline: var(--gutter);
+  gap: clamp(12px, 1.6vw, 24px);
+}
+
+.radio-status, .radio-station, .radio-play {
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+/* Reserve the live badge while AzuraCast answers so Play stays put. */
+.radio-status { min-width: calc(17px + 4ch + .48em); color: var(--muted); font-size: .8rem; }
+.radio-status:empty { visibility: hidden; }
+.radio-status::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.radio.is-live .radio-status { color: var(--accent); }
+
+.radio button {
+  background: transparent;
+  justify-content: center;
+  color: var(--text);
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0;
+}
+
+.radio .radio-play { width: 106px; font-size: 1rem; }
+.radio button:hover, .radio.is-active .radio-play {
+  color: var(--link);
+  background: #0b2917;
+  border-color: #287742;
+}
+.radio-play .pause-icon, .radio.is-active .play-icon { display: none; }
+.radio.is-active .pause-icon { display: block; }
+.radio-details { min-width: 0; flex: 1; gap: 1.2rem; }
+.radio-station { max-width: 100%; overflow: hidden; flex-shrink: 0; font-size: .85rem; }
+.radio-track, .radio-feedback:not(:empty) {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--muted);
+  font: .85rem/1.45 var(--body);
+}
+
+.radio-feedback:empty { display: none; }
+.radio.has-message .radio-details { display: none; }
+.radio-feedback:not(:empty) { color: var(--link); flex: 1; }
+.radio-levels { display: flex; align-items: end; gap: 2px; height: 14px; }
+.radio-levels i {
+  width: 3px;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: bottom;
+  transform: scaleY(.35);
+}
+.radio-levels i:nth-child(2) { transform: scaleY(1); animation-delay: -.4s; }
+.radio-levels i:nth-child(3) { transform: scaleY(.55); animation-delay: -.65s; }
+.radio-levels i:nth-child(4) { transform: scaleY(.8); animation-delay: -.22s; }
+@keyframes radio-level { from { transform: scaleY(.2); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: no-preference) {
+  .radio.is-playing .radio-levels i { animation-name: radio-level; animation-duration: .48s; animation-iteration-count: infinite; animation-direction: alternate; }
+}
+
+.radio-volume { gap: 8px; color: var(--muted); }
+.radio-volume input { margin: 0; width: 108px; height: 44px; accent-color: var(--accent); cursor: pointer; }
+
+@media (max-width: 840px) {
+  .radio-details { flex-direction: column; align-items: start; gap: 3px; }
+  .radio-track, .radio-feedback:not(:empty) { font-size: .78rem; }
+  .radio-station { font-size: .76rem; letter-spacing: .07em; }
+}
+@media (max-width: 660px) {
+  .radio-inner { padding-inline: 12px; gap: 10px; }
+  .radio-volume, .radio-play span { display: none; }
+  .radio .radio-play { width: 44px; }
+  .radio-status { min-width: calc(14px + 4ch + .28em); gap: 5px; font-size: .73rem; letter-spacing: .07em; }
+}
+@media (max-width: 365px) {
+  .radio-inner { padding-inline: 8px; gap: 7px; }
+  .radio-levels { display: none; }
+}
+
+.radio.is-mini {
+  right: auto;
+  left: calc(12px + env(safe-area-inset-left, 0px));
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  padding: 0;
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px var(--line), 0 3px 15px #0009;
+}
+.is-mini .radio-inner { height: 52px; padding: 4px; gap: 4px; }
+.is-mini .radio-status { margin-inline: 8px; }
+.is-mini .radio-play { width: 44px; }
+.is-mini .radio-details, .is-mini .radio-volume, .is-mini .radio-feedback, .is-mini .radio-play span { display: none; }
+.is-mini .radio-size svg { transform: rotate(180deg); }
+@media print { .radio, .back-to-top { display: none; } .radio-ready body { padding-bottom: 0; } }

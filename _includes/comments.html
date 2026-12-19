@@ -17,6 +17,5 @@
     data-site-id="{{ site.comments.site_id | escape }}"
     data-page-url="{{ page.url | absolute_url | escape }}"
     data-page-title="{{ page.title | escape }}"></div>
-  <script defer src="{{ '/assets/js/comments.js' | relative_url }}{% if site.github.build_revision %}?v={{ site.github.build_revision }}{% endif %}"></script>
 </section>
 {% endif %}

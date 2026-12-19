@@ -1,7 +1,7 @@
 (() => {
   const record = document.querySelector(".back-to-top");
   const ring = record.querySelector(".record-progress");
-  const comments = document.querySelector(".post-comments");
+  let comments = document.querySelector(".post-comments");
   const compact = matchMedia("(max-width: 1050px)");
   let queued = false;
 
@@ -26,6 +26,10 @@
   addEventListener("scroll", queueUpdate, { passive: true });
   addEventListener("resize", queueUpdate);
   addEventListener("pageshow", queueUpdate);
+  document.addEventListener("log:ready", () => {
+    comments = document.querySelector(".post-comments");
+    queueUpdate();
+  });
   if ("ResizeObserver" in window) new ResizeObserver(queueUpdate).observe(document.body);
   update();
 
