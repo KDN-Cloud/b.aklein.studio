@@ -8,6 +8,30 @@
   let request;
   let saving = false;
   let scrollTimer;
+  let stopRestoring;
+
+  // The lazy comment frame can make the saved position unreachable at first.
+  // Retry as the article grows, but yield as soon as the reader moves.
+  function restorePosition(main, y) {
+    window.scrollTo(0, y);
+    if (scrollY >= y - 1 || !("ResizeObserver" in window)) return;
+
+    let previous = scrollY;
+    const resize = new ResizeObserver(() => {
+      if (Math.abs(scrollY - previous) > 1) return finish();
+      window.scrollTo(0, y);
+      previous = scrollY;
+      if (previous >= y - 1) finish();
+    });
+    const timer = setTimeout(finish, 6000);
+    function finish() {
+      clearTimeout(timer);
+      resize.disconnect();
+      stopRestoring = null;
+    }
+    stopRestoring = finish;
+    resize.observe(main);
+  }
 
   function savePosition() {
     clearTimeout(scrollTimer);
@@ -23,6 +47,7 @@
   }, { passive: true });
 
   function cancelVisit() {
+    stopRestoring?.();
     clearTimeout(scrollTimer);
     if (!request) return;
     request.abort();
@@ -68,7 +93,7 @@
       else home.removeAttribute("aria-current");
 
       next.focus({ preventScroll: true });
-      window.scrollTo(0, Number.isFinite(y) ? y : 0);
+      restorePosition(next, Number.isFinite(y) ? y : 0);
       document.dispatchEvent(new Event("log:ready"));
       if (!Number.isFinite(y) && url.hash) {
         document.getElementById(decodeURIComponent(url.hash.slice(1)))?.scrollIntoView();
