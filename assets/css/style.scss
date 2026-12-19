@@ -230,6 +230,8 @@ p { margin: 0 0 1.1em; }
 .post-meta-tags li { border: 1px solid var(--line); border-radius: 999px; padding: .18rem .65rem; }
 .post-comments { margin-bottom: 0; }
 .post-comments-note { color: var(--muted); }
+// Reserve the signed-out form's height before scrolling to a linked comment.
+#comments-status[hidden] ~ #remark42 { min-height: 14.5rem; }
 
 .site-footer {
   background: var(--panel);
