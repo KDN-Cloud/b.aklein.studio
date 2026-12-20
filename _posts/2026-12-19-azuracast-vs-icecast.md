@@ -3,7 +3,7 @@ layout: studio_post
 toc: true
 title: "AzuraCast vs. Icecast for Self-Hosted Internet Radio"
 date: 2026-12-19 19:00:00 -0800
-last_modified_at: 2026-12-19 21:40:32 -0800
+last_modified_at: 2026-12-20 02:58:45 -0800
 author: Tone
 description: "Why Tone moved Lounge24 Radio from Icecast and MPD to AzuraCast, and how the music keeps playing when a live deep house set ends."
 tags:
@@ -70,15 +70,13 @@ Use the same stream format on both mounts and test the actual players you care a
 
 Once I started thinking about scheduled programming and other DJs playing on the station, I wanted to spend less time managing the handoff myself. With AzuraCast I can handle the music library, playlist rotation, DJ accounts and broadcast history in one place.
 
-Here's the simplified audio path for the way Lounge24 runs today.
+Follow either side of this diagram down to the headphones. The part that changes when I start my set is right in the middle.
 
-```text
-Scheduled playlists ─┐
-                     ├─ Liquidsoap → Icecast → listeners
-Live DJ via BUTT ────┘
-```
+{% include station-handoff.html %}
 
-Liquidsoap handles the source selection. My broadcast software connects to the station's DJ input, and the public player stays on the listener stream. When I finish a set and disconnect, AutoDJ can take over again. There's no second link for somebody to find halfway through the evening.
+Say you're driving home with Lounge24 on. **Liquidsoap** is playing a track from [one of my scheduled playlists]({% post_url 2026-03-31-lounge24-azuracast %}). I connect from the booth using BUTT, and Liquidsoap switches to my live mix. When I disconnect, AutoDJ picks up again.
+
+**Icecast** keeps sending the broadcast to the same player through all of that. The only person who needs to touch a button when I finish my set is me.
 
 That distinction cleared up a lot for me. I can select **Icecast** in my broadcast software and still be connecting to Liquidsoap. That's the connection mode the encoder uses. AzuraCast's [Streamers and DJs guide](https://www.azuracast.com/docs/user-guide/streamers-and-djs/) explains how the pieces fit together.
 
