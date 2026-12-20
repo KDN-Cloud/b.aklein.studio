@@ -7,6 +7,82 @@
   const allowed = new Set(["https://aklein.studio", "https://www.aklein.studio", "https://b.aklein.studio"]);
   const validLevel = level => Number.isFinite(level) && level >= 0 && level <= 1;
   let origin, channel, local, peer, expiry;
+  let unlock, standby, locks, leaving = false, interacted = false;
+  try { locks = window.navigator?.locks; } catch { /* Linked controls still work. */ }
+
+  // Only live observers queue for this session's lock. A fresh page never
+  // starts playback from storage. The marker distinguishes exit from Pause
+  // even if the browser discards a tab without delivering pagehide.
+  const marker = "lounge24-live-session";
+  const lockName = id => "lounge24-live-" + id;
+
+  function disarm(id) {
+    try {
+      if (localStorage.getItem(marker) !== id) return false;
+      localStorage.removeItem(marker);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function arm(id) {
+    if (!locks) return;
+    locks.request(lockName(id), () => {
+      if (local?.id !== id || leaving) return;
+      return new Promise(resolve => {
+        unlock = resolve;
+        announce();
+      });
+    }).catch(() => {}); // Restricted storage leaves manual controls available.
+  }
+
+  function announce() {
+    local.armed = false;
+    if (unlock && local.playing) {
+      try {
+        localStorage.setItem(marker, local.id);
+        local.armed = true;
+      } catch {
+        // Keep linked controls when storage is disabled.
+      }
+    } else if (!local.playing) {
+      disarm(local.id);
+    }
+    channel.postMessage(local);
+  }
+
+  function cancelStandby() {
+    standby?.abort();
+    standby = null;
+  }
+
+  function follow(id, yielded = false) {
+    if (standby || !locks) return;
+    const ticket = new AbortController();
+    standby = ticket;
+    locks.request(lockName(id), { signal: ticket.signal }, () => {
+      if (ticket !== standby || leaving || local || peer?.id !== id) return;
+      // Yield one place in the queue to tabs more likely to be allowed
+      // to play sound. No timer, and no retries after an autoplay denial.
+      if (!yielded && !interacted && !window.navigator?.userActivation?.hasBeenActive) {
+        standby = null;
+        follow(id, true);
+        return;
+      }
+      // The first remaining observer consumes the marker while holding
+      // the lock. Other waiting tabs cannot also open a stream.
+      if (!disarm(id)) return forget();
+      const volume = peer.volume;
+      clearTimeout(expiry);
+      standby = null;
+      peer = null;
+      channel.postMessage({ type: "released", id });
+      send({ type: "resume", volume });
+    }).catch(() => {
+      if (standby === ticket) standby = null;
+    });
+  }
 
   function send(data) {
     if (embedded) parent.postMessage(data, origin);
@@ -14,25 +90,32 @@
   }
 
   function forget() {
+    cancelStandby();
     clearTimeout(expiry);
     if (peer) send({ type: "remote", active: false });
     peer = null;
   }
 
   function probe() {
-    if (!channel || document.hidden || local) return;
+    if (!channel || leaving || local || (document.hidden && peer)) return;
     channel.postMessage({ type: "query" });
     clearTimeout(expiry);
     if (peer) expiry = setTimeout(forget, 5000);
   }
 
   function release() {
-    if (local) channel.postMessage({ type: "released", id: local.id });
+    if (!local) return;
+    if (!leaving || !local.armed) {
+      disarm(local.id);
+      channel.postMessage({ type: "released", id: local.id });
+    }
     local = null;
+    unlock?.();
+    unlock = null;
   }
 
   function receive({ data }) {
-    if (!data) return;
+    if (!data || leaving) return;
     if (data.type === "query") {
       if (local) channel.postMessage(local);
     } else if (data.type === "released") {
@@ -48,7 +131,9 @@
         release();
         send({ type: "pause" });
       }
+      if (peer?.id !== data.id || !data.playing || data.armed !== true) cancelStandby();
       peer = data;
+      if (data.playing && data.armed === true) follow(data.id);
       send({ type: "remote", active: true, playing: data.playing, volume: data.volume });
     } else if (local && data.id === local.id) {
       if (data.type === "pause") send({ type: "pause" });
@@ -57,7 +142,8 @@
   }
 
   function control(data) {
-    if (!data) return;
+    if (!data || leaving) return;
+    if (data.type === "interacted") interacted = true;
     if (data.type === "state") {
       if (typeof data.active !== "boolean" || typeof data.playing !== "boolean" ||
           !validLevel(data.volume)) return;
@@ -69,11 +155,15 @@
       }
       if (!data.active) return release();
       forget();
+      const starting = !local;
       const id = local?.id || Date.now() + "-" + crypto.randomUUID();
       local = { type: "owner", id, volume: data.volume, playing: data.playing };
-      channel.postMessage(local);
+      announce();
+      if (starting) arm(id);
     } else if (peer) {
       if (data.type === "pause") {
+        cancelStandby();
+        disarm(peer.id);
         channel.postMessage({ type: "pause", id: peer.id });
         clearTimeout(expiry);
         expiry = setTimeout(forget, 2500);
@@ -99,6 +189,7 @@
   const timer = setInterval(() => { if (peer) probe(); }, 15000);
   document.addEventListener("visibilitychange", probe);
   window.addEventListener("pagehide", event => {
+    leaving = true;
     release();
     forget();
     if (!event.persisted) {
@@ -106,5 +197,5 @@
       channel?.close();
     }
   });
-  window.addEventListener("pageshow", probe);
+  window.addEventListener("pageshow", () => { leaving = false; probe(); });
 })();

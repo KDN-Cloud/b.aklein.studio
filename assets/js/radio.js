@@ -21,6 +21,10 @@
     if (data.type === "remote") {
       if (data.active === false) reflect(null);
       else if (data.active === true && typeof data.playing === "boolean" && validLevel) reflect(data);
+    } else if (data.type === "resume" && remote?.playing && !intent && validLevel) {
+      reflect(null);
+      updateVolume(data.volume);
+      start(true);
     } else if (data.type === "pause") {
       pauseLocal();
     } else if (data.type === "volume" && validLevel) {
@@ -186,18 +190,27 @@
     if (event.data === "playing" && intent) stop();
   });
 
-  play.addEventListener("click", async () => {
-    if (remote) return sendControl("pause");
-    if (intent) return stop();
+  async function start(resuming = false) {
     const current = ++attempt;
     setIntent(true);
     buffering();
     audio.src = station + "/listen/lounge24_radio/radio.mp3?t=" + Date.now();
     try {
       await audio.play();
-    } catch {
-      if (current === attempt) failed();
+    } catch (error) {
+      if (current !== attempt) return;
+      if (resuming && error?.name === "NotAllowedError") stop("Tap Play to resume");
+      else failed();
     }
+  }
+
+  play.addEventListener("click", () => {
+    if (remote) {
+      reflect(null);
+      return sendControl("pause");
+    }
+    if (intent) return stop();
+    return start();
   });
 
   audio.addEventListener("playing", () => {
