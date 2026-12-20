@@ -285,7 +285,8 @@ function formatDate(dateStr) {
 }
 
 function toPublicObjectUrl(key) {
-  return `https://mixes.aklein.studio/${key.split("/").map(s => encodeURIComponent(s)).join("/")}`;
+  const path = key.split("/").map(encodeURIComponent).join("/");
+  return "https://mixes.aklein.studio/" + path;
 }
 
 function pickAudioObject(objects) {
