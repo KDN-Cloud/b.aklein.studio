@@ -9,6 +9,22 @@
   const feedback = bar.querySelector(".radio-feedback");
   const station = "https://radio.aklein.studio";
   let remote = null;
+  const resumePrompt = bar.querySelector(".radio-resume");
+  const dismissResume = resumePrompt?.querySelector("button");
+
+  function waitForTap(waiting) {
+    if (!resumePrompt || resumePrompt.hidden === !waiting) return;
+    resumePrompt.hidden = !waiting;
+    if (waiting) {
+      window.addEventListener("click", resumeOnClick, true);
+      window.addEventListener("keydown", cancelOnEscape);
+    } else {
+      window.removeEventListener("click", resumeOnClick, true);
+      window.removeEventListener("keydown", cancelOnEscape);
+    }
+    bar.classList.toggle("awaits-tap", waiting);
+    resumePrompt.querySelector("span").textContent = waiting ? "Tap anywhere to resume" : "";
+  }
 
   function sendControl(type, values = {}) {
     document.dispatchEvent(new CustomEvent("lounge24:control", { detail: { type, ...values } }));
@@ -25,6 +41,8 @@
       reflect(null);
       updateVolume(data.volume);
       start(true);
+    } else if (data.type === "cancel-resume") {
+      waitForTap(false);
     } else if (data.type === "pause") {
       pauseLocal();
     } else if (data.type === "volume" && validLevel) {
@@ -120,6 +138,7 @@
   }
 
   function pauseLocal() {
+    waitForTap(false);
     if (intent) stop();
   }
 
@@ -127,6 +146,7 @@
     if (intent) return;
     remote = state;
     if (state) {
+      waitForTap(false);
       updateVolume(state.volume);
       message("");
       play.title = "Pause the radio playing in another tab";
@@ -154,6 +174,7 @@
   }
 
   function stop(error = "") {
+    waitForTap(false);
     ++attempt;
     clearTimeout(timeout);
     setIntent(false);
@@ -187,10 +208,11 @@
     // Playback still works if cross-tab messaging is restricted.
   }
   channel?.addEventListener("message", event => {
-    if (event.data === "playing" && intent) stop();
+    if (event.data === "playing") pauseLocal();
   });
 
   async function start(resuming = false) {
+    waitForTap(false);
     const current = ++attempt;
     setIntent(true);
     buffering();
@@ -199,10 +221,32 @@
       await audio.play();
     } catch (error) {
       if (current !== attempt) return;
-      if (resuming && error?.name === "NotAllowedError") stop("Tap Play to resume");
-      else failed();
+      if (resuming && error?.name === "NotAllowedError") {
+        // A cached page may still have the older player markup.
+        stop(resumePrompt ? "" : "Tap Play to resume");
+        minimize(false);
+        waitForTap(true);
+      } else failed();
     }
   }
+
+  // A tap produces one trusted click. Start within that gesture before the
+  // router sees the link, without consuming the click or reacting to scroll.
+  function resumeOnClick(event) {
+    if (!event.isTrusted || event.button !== 0) return;
+    if (play.contains(event.target) || dismissResume.contains(event.target)) return;
+    if (event.target.closest("audio, video")) return waitForTap(false);
+    start();
+  }
+
+  function cancelOnEscape(event) {
+    if (event.key === "Escape") waitForTap(false);
+  }
+
+  dismissResume?.addEventListener("click", () => {
+    waitForTap(false);
+    play.focus({ preventScroll: true });
+  });
 
   play.addEventListener("click", () => {
     if (remote) {
@@ -250,7 +294,7 @@
     else nowPlaying();
   });
   window.addEventListener("pagehide", () => {
-    if (intent) stop();
+    pauseLocal();
     clearTimeout(poll);
     pending?.abort();
   });

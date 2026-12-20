@@ -64,7 +64,7 @@
     locks.request(lockName(id), { signal: ticket.signal }, () => {
       if (ticket !== standby || leaving || local || peer?.id !== id) return;
       // Yield one place in the queue to tabs more likely to be allowed
-      // to play sound. No timer, and no retries after an autoplay denial.
+      // to play sound. A blocked player can wait for a real gesture.
       if (!yielded && !interacted && !window.navigator?.userActivation?.hasBeenActive) {
         standby = null;
         follow(id, true);
@@ -116,7 +116,9 @@
 
   function receive({ data }) {
     if (!data || leaving) return;
-    if (data.type === "query") {
+    if (data.type === "cancel-resume") {
+      send({ type: "cancel-resume" });
+    } else if (data.type === "query") {
       if (local) channel.postMessage(local);
     } else if (data.type === "released") {
       if (peer && data.id === peer.id) forget();
@@ -143,6 +145,10 @@
 
   function control(data) {
     if (!data || leaving) return;
+    if (data.type === "cancel-resume") {
+      channel?.postMessage({ type: "cancel-resume" });
+      return;
+    }
     if (data.type === "interacted") interacted = true;
     if (data.type === "state") {
       if (typeof data.active !== "boolean" || typeof data.playing !== "boolean" ||

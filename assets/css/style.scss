@@ -361,6 +361,20 @@ html.radio-ready {
 .radio-feedback:empty { display: none; }
 .radio.has-message .radio-details { display: none; }
 .radio-feedback:not(:empty) { color: var(--link); flex: 1; }
+
+.radio.awaits-tap .radio-details { display: none; }
+.radio-resume:not([hidden]) {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--link);
+  font: .8rem/1.25 var(--body);
+}
+.radio .radio-resume button { width: 44px; font: 1.3rem/1 var(--body); }
+
 .radio-levels { display: flex; align-items: end; gap: 2px; height: 14px; }
 .radio-levels i {
   width: 3px;
