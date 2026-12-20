@@ -48,6 +48,6 @@ artwork and logo work, which has been fun to learn.
 
 Check out the channel:
 
-<a href="https://www.youtube.com/@tone-1111" target="_blank">
+<a href="https://www.youtube.com/@tone-1111" target="_blank" rel="noopener noreferrer">
   <img src="https://raw.githubusercontent.com/KDN-Cloud/b.aklein.studio/main/_posts/img/YT_logo_circle.png" width="80" alt="YouTube Channel">
 </a>

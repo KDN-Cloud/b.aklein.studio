@@ -117,25 +117,6 @@
     bar.classList.toggle("has-message", Boolean(text));
   }
 
-  // Keep the original player alive even if cross-tab messaging is disabled.
-  function studioLinks() {
-    document.querySelectorAll("a[href]").forEach(link => {
-      if (link.hasAttribute("download")) return;
-      if (!intent) {
-        if (link.hasAttribute("data-radio-tab")) {
-          link.removeAttribute("target");
-          link.removeAttribute("data-radio-tab");
-        }
-        return;
-      }
-      if (link.target || !["https://aklein.studio", "https://www.aklein.studio"].includes(link.origin)) return;
-      link.setAttribute("data-radio-tab", "");
-      link.relList.add("noopener");
-      link.target = "_blank";
-    });
-  }
-  document.addEventListener("log:ready", studioLinks);
-
   function publish() {
     sendControl("state", { active: intent, playing: intent && bar.classList.contains("is-playing"), volume: Number(volume.value) });
   }
@@ -178,7 +159,6 @@
   function setIntent(active) {
     intent = active;
     renderControl();
-    studioLinks();
   }
 
   function stop(error = "") {

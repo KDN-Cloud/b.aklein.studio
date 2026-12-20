@@ -1,0 +1,20 @@
+{%- comment -%}
+  Kramdown emits plain Markdown links as <a href="…">. Give them native
+  targets even without JavaScript. Preserve custom anchors and downloads.
+{%- endcomment -%}
+{%- assign chunks = include.html | split: '<a href="' -%}
+{%- assign blog_host = site.url | split: '/' | last | downcase -%}
+{{- chunks.first -}}
+{%- for chunk in chunks offset:1 -%}
+  {%- assign tag = chunk | split: '>' | first -%}
+  {%- assign href = tag | split: '"' | first | downcase -%}
+  {%- assign parts = href | split: '/' -%}
+  {%- assign prefix = href | slice: 0, 2 -%}
+  {%- assign attributes = '' -%}
+  {%- if parts.first == 'https:' or parts.first == 'http:' or prefix == '//' -%}
+    {%- unless parts[2] == blog_host or tag contains ' target=' or tag contains ' rel=' or tag contains ' download' -%}
+      {%- assign attributes = ' target="_blank" rel="noopener noreferrer"' -%}
+    {%- endunless -%}
+  {%- endif -%}
+  <a{{ attributes }} href="{{ chunk -}}
+{%- endfor -%}

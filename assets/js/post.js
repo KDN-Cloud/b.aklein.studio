@@ -1,4 +1,13 @@
 function mountPost() {
+  // Cover custom HTML too, including posts swapped in during playback.
+  for (const link of document.querySelectorAll("a[href]:not([download])")) {
+    if (!(link instanceof HTMLAnchorElement) || link.origin === location.origin ||
+        (link.protocol !== "https:" && link.protocol !== "http:")) continue;
+    link.target = "_blank";
+    link.relList.add("noopener", "noreferrer");
+    if (!link.hasAttribute("aria-describedby")) link.setAttribute("aria-describedby", "new-tab-hint");
+  }
+
   if (!document.querySelector(".post-shell")) return;
   const share = document.querySelector("[data-share-url]");
   const status = document.querySelector(".share-status");

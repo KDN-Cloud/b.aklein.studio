@@ -9,7 +9,7 @@ layout: default
       {% assign artist = site.data.authors[page.author] %}
       <div class="post-meta">
         {% if artist.url %}
-          <span>By <a href="{{ artist.url | escape }}" rel="author">{{ artist.name | escape }}</a> · {{ artist.bio | escape }}</span>
+          <span>By <a href="{{ artist.url | escape }}" target="_blank" rel="author noopener noreferrer">{{ artist.name | escape }}</a> · {{ artist.bio | escape }}</span>
         {% endif %}
         <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %d, %Y" }}</time>
         {% assign updated = page.last_modified_at | default: page.lastmod %}
@@ -30,7 +30,7 @@ layout: default
     {% endif %}
 
     <div id="post-body" class="post-body">
-      {{ content }}
+      {% include post-links.html html=content %}
     </div>
 
     {% if page.promote_kleindrops %}
