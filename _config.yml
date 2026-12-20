@@ -84,6 +84,10 @@ theme: jekyll-theme-slate  # jekyll-theme-midnight, jekyll-theme-cayman
 
 defaults:
   - scope:
+      path: "player.html"
+    values:
+      sitemap: false
+  - scope:
       path: "radio-link.html"
     values:
       sitemap: false
