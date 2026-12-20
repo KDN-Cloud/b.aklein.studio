@@ -421,6 +421,6 @@ html.radio-ready {
 .is-mini .radio-inner { height: 52px; padding: 4px; gap: 4px; }
 .is-mini .radio-status { margin-inline: 8px; }
 .is-mini .radio-play { width: 44px; }
-.is-mini .radio-details, .is-mini .radio-volume, .is-mini .radio-feedback, .is-mini .radio-play span { display: none; }
+.is-mini .radio-resume, .is-mini .radio-details, .is-mini .radio-volume, .is-mini .radio-feedback, .is-mini .radio-play span { display: none; }
 .is-mini .radio-size svg { transform: rotate(180deg); }
 @media print { .radio, .back-to-top { display: none; } .radio-ready body { padding-bottom: 0; } }

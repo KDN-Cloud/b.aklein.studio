@@ -12,18 +12,26 @@
   const resumePrompt = bar.querySelector(".radio-resume");
   const dismissResume = resumePrompt?.querySelector("button");
 
-  function waitForTap(waiting) {
+  const compactHint = window.matchMedia?.("(pointer: coarse), (max-width: 760px)");
+  function updateResumeHint() {
+    const hint = compactHint?.matches ? "Tap anywhere to resume" : "Click anywhere, press Space or use an arrow key to resume";
+    resumePrompt.querySelector("span").textContent = resumePrompt.hidden ? "" : hint;
+  }
+
+  function setResumePending(waiting) {
     if (!resumePrompt || resumePrompt.hidden === !waiting) return;
     resumePrompt.hidden = !waiting;
     if (waiting) {
       window.addEventListener("click", resumeOnClick, true);
-      window.addEventListener("keydown", cancelOnEscape);
+      window.addEventListener("keydown", handleResumeKey);
+      compactHint?.addEventListener?.("change", updateResumeHint);
     } else {
       window.removeEventListener("click", resumeOnClick, true);
-      window.removeEventListener("keydown", cancelOnEscape);
+      window.removeEventListener("keydown", handleResumeKey);
+      compactHint?.removeEventListener?.("change", updateResumeHint);
     }
     bar.classList.toggle("awaits-tap", waiting);
-    resumePrompt.querySelector("span").textContent = waiting ? "Tap anywhere to resume" : "";
+    updateResumeHint();
   }
 
   function sendControl(type, values = {}) {
@@ -42,7 +50,7 @@
       updateVolume(data.volume);
       start(true);
     } else if (data.type === "cancel-resume") {
-      waitForTap(false);
+      setResumePending(false);
     } else if (data.type === "pause") {
       pauseLocal();
     } else if (data.type === "volume" && validLevel) {
@@ -138,7 +146,7 @@
   }
 
   function pauseLocal() {
-    waitForTap(false);
+    setResumePending(false);
     if (intent) stop();
   }
 
@@ -146,7 +154,7 @@
     if (intent) return;
     remote = state;
     if (state) {
-      waitForTap(false);
+      setResumePending(false);
       updateVolume(state.volume);
       message("");
       play.title = "Pause the radio playing in another tab";
@@ -174,7 +182,7 @@
   }
 
   function stop(error = "") {
-    waitForTap(false);
+    setResumePending(false);
     ++attempt;
     clearTimeout(timeout);
     setIntent(false);
@@ -212,7 +220,7 @@
   });
 
   async function start(resuming = false) {
-    waitForTap(false);
+    setResumePending(false);
     const current = ++attempt;
     setIntent(true);
     buffering();
@@ -225,7 +233,7 @@
         // A cached page may still have the older player markup.
         stop(resumePrompt ? "" : "Tap Play to resume");
         minimize(false);
-        waitForTap(true);
+        setResumePending(true);
       } else failed();
     }
   }
@@ -234,17 +242,33 @@
   // router sees the link, without consuming the click or reacting to scroll.
   function resumeOnClick(event) {
     if (!event.isTrusted || event.button !== 0) return;
+    // Space on a focused control can also generate a click.
+    if (event.detail === 0 && !event.pointerType && usesControlKeys(event.target)) return;
     if (play.contains(event.target) || dismissResume.contains(event.target)) return;
-    if (event.target.closest("audio, video")) return waitForTap(false);
+    if (event.target.closest("audio, video")) return setResumePending(false);
     start();
   }
 
-  function cancelOnEscape(event) {
-    if (event.key === "Escape") waitForTap(false);
+  function usesControlKeys(target) {
+    return target.isContentEditable || target.closest(
+      'input, textarea, select, button, summary, audio, video, [role="button"], [role="slider"], ' +
+      '[role="textbox"], [role="combobox"], [role="listbox"], [role="menu"], [role="tablist"]'
+    );
+  }
+
+  function handleResumeKey(event) {
+    if (event.key === "Escape") return setResumePending(false);
+    if (!event.isTrusted || event.defaultPrevented || event.repeat || event.isComposing ||
+        event.altKey || event.ctrlKey || event.metaKey || (event.shiftKey && event.key !== " ")) return;
+    if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(event.key)) return;
+    if (usesControlKeys(event.target)) return;
+
+    // Keep the browser's normal scroll, including Shift+Space for a page up.
+    start();
   }
 
   dismissResume?.addEventListener("click", () => {
-    waitForTap(false);
+    setResumePending(false);
     play.focus({ preventScroll: true });
   });
 
