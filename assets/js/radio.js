@@ -1,3 +1,7 @@
+---
+layout: null
+---
+{% capture radio_window %}{% include radio-window.html %}{% endcapture -%}
 (() => {
   const bar = document.querySelector(".radio");
   const audio = bar.querySelector("audio");
@@ -353,14 +357,41 @@
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
         event.shiftKey || event.altKey) return;
     event.preventDefault();
-    const url = new URL(event.currentTarget.href);
+    const url = new URL("/player.html", location.origin);
     if (event.isTrusted && crypto.randomUUID) {
       const ticket = crypto.randomUUID();
       sendControl("offer", { ticket });
       url.hash = "listen=" + ticket;
     }
-    window.open(url.href, "_blank",
-      "popup=yes,width=460,height=760,resizable=yes,scrollbars=yes,noopener,noreferrer");
+    const features = "popup=yes,width=460,height=760,resizable=yes,scrollbars=yes";
+    const playing = (intent && !audio.paused && bar.classList.contains("is-playing")) || remote?.playing;
+    if (!playing || !url.hash || navigator.vendor !== "Apple Computer, Inc.") {
+      window.open(url.href, "_blank", features + ",noopener,noreferrer");
+      return;
+    }
+
+    // A navigation loses Safari's click context. Prepare an empty audio
+    // element in the destination window now, while OPEN is being handled.
+    // The player still waits for the owning tab to authorize the handoff.
+    const popup = window.open("", "_blank", features);
+    if (!popup) return;
+    try {
+      popup.opener = null;
+      const page = popup.document;
+      page.open();
+      popup.history.replaceState(null, "", url.href);
+      // Only the fixed, build-time player document goes into the new window.
+      // Never interpolate a URL, song title or other runtime input here.
+      page.write({{ radio_window | jsonify }});
+      const prepared = new popup.Audio();
+      prepared.preload = "none";
+      prepared.setAttribute("data-radio-handoff", "");
+      page.body.append(prepared);
+      page.close();
+    } catch {
+      // If an empty window cannot be initialized, use the standalone player.
+      popup.location.replace(url.href);
+    }
   });
 
   size.addEventListener("click", () => minimize(!bar.classList.contains("is-mini")));
