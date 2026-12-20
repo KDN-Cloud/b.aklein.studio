@@ -3,9 +3,9 @@ layout: studio_post
 toc: true
 title: "How I Run Lounge24 Radio with AzuraCast and Dropbox"
 date: 2026-03-31
-last_modified_at: 2026-12-19 22:00:04 -0800
+last_modified_at: 2026-12-19 22:29:29 -0800
 author: Tone
-description: "I run Lounge24 Radio in Las Vegas. Here’s how my Dropbox music library feeds AzuraCast playlists, how AutoDJ keeps the music going and how I take over live."
+description: "Follow a track from my Dropbox library to Lounge24 Radio in Las Vegas. See how AzuraCast queues it, Liquidsoap plays a local copy and Icecast delivers the stream."
 tags:
   - dropbox
   - deep-house
@@ -43,26 +43,25 @@ Hit **Play** at the bottom of this page if you want to hear what's on while you 
 
 ## The record shelf is in Dropbox
 
-The music files for Lounge24 live in a folder in **Dropbox**. I've connected that folder to [AzuraCast](https://azuracast.com/docs/), the self-hosted radio software I use to run the station. AzuraCast runs in Docker on the server, so the iMac in [Studio-B]({% post_url 2026-12-19-studio-b-home-dj-setup %}) can go to sleep and the station can keep playing.
+Say I've got the original, the dub and a nine-minute extended mix of the same tune. I want all three in the collection. If you hear all three on your drive to work, I've probably got some programming to do.
 
-The part I like is how ordinary my end of the process feels. I can be at the desk sorting music and put a track in the folder I already use for the station. Once the track shows up under **Music Files** in AzuraCast, I can preview it, check the artist and title and assign it to a playlist.
+I keep the music for Lounge24 in **Dropbox**. On my end, adding a record starts with dragging a file into a folder on the iMac in [Studio-B]({% post_url 2026-12-19-studio-b-home-dj-setup %}). Once Dropbox finishes uploading it, the Mac can go to sleep. The station runs in Docker on a separate server.
 
-I think of it like packing a record bag for a gig. **The folder holds the collection. The playlists decide what gets a turn.**
+So how does the server see that folder? I use [AzuraCast’s built-in Dropbox integration](https://azuracast.com/docs/administration/storage-locations/). I set the station's media storage to **Remote: Dropbox** and authorized the connection using OAuth. AzuraCast talks directly to Dropbox and can renew its access in the background. I don't have to mount a drive on the server or keep a second copy of the whole collection in sync.
 
-Say I've got the original, the dub and a nine-minute extended mix of the same tune. I might want all three in the library. If you hear all three on your drive to work, I've probably got some programming to do.
+When AzuraCast indexes a track, it shows up under **Music Files**. That's where I can preview it, check the artist and title and assign it to a playlist. I think of it like packing a record bag for a gig. **The folder holds the collection. The playlists decide what gets a turn.**
 
 ## From one file to a radio station
 
-When I'm away from the decks, **AutoDJ** keeps the station on the air. Here's how one of those records makes it to your speakers.
+Let's say the dub wins. When it comes up in the **AutoDJ** queue, AzuraCast gets the audio from Dropbox and makes a temporary copy on the station server. If a copy is already there and it's up to date, AzuraCast can reuse it.
 
-1. **Dropbox** holds the audio file in the folder connected to the station.
-2. **AzuraCast** keeps track of the music, the playlists it belongs to and when those playlists can run.
-3. **Liquidsoap**, the audio engine behind AutoDJ, plays the selection and feeds the station's stream.
-4. **Icecast** delivers that stream to listeners. The player here on the blog and the one on the main studio site both tune in to Lounge24.
+I checked this with a track that was actually on the air. Its library entry in AzuraCast pointed to Dropbox. **Liquidsoap**, the audio engine behind AutoDJ, was playing that same track from the temporary file on the server.
 
-So when you press Play, you join the record wherever it happens to be. If you're four minutes into a gorgeous bass line and wondering what you missed, welcome to one of my favorite things about radio. Somebody else just caught the exact same four bars.
+{% include lounge24-playback.html %}
 
-Dropbox is on the [storage side of the station](https://azuracast.com/docs/administration/storage-locations/). You don't need a Dropbox account or a link to my files. All you need is [the player](https://radio.aklein.studio/public/lounge24_radio).
+Here's the part I love. Halfway through that nine-minute dub, you hit **Play** on the blog. A friend across town opens [the station player](https://radio.aklein.studio/public/lounge24_radio). **Icecast** sends you both the broadcast already in progress. Neither of you needs a Dropbox account, and the station doesn't have to fetch the record again for every person who tunes in.
+
+Give or take a little buffering, you both just caught the same four bars. If you want the name of that dub, look down at the player. I owe you at least that much for starting you halfway through the record.
 
 ## Programming the hours between sets
 

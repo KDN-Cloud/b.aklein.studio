@@ -2,6 +2,7 @@
 layout: studio_post
 title: "Inside Studio-B, My Home DJ Studio in Las Vegas"
 date: 2026-12-19 21:20:00 -0800
+last_modified_at: 2026-12-19 22:29:29 -0800
 author: Tone
 description: "Tour Tone’s Las Vegas home studio, from the CDJ-3000s and DJM-A9 to the Ableton Live desk, and follow a quiet left channel back to the Yamaha mixer."
 image: /assets/images/studio-b.webp
@@ -22,7 +23,7 @@ Somewhere on that short trip, the left side of a mix can get a whole lot quieter
 
 <figure class="studio-photo">
   <a href="{{ page.image | relative_url }}" target="_blank" rel="noopener noreferrer"><img src="{{ page.image | relative_url }}" width="1448" height="1086" fetchpriority="high" alt="Studio-B with the iMac desk on the left, a Yamaha mixer in front of blue curtains and the Pioneer DJ booth under a green alien on the right."></a>
-  <figcaption>Studio-B from the doorway. I used AI to enhance these photos and tidy up the cables. The floor has never looked this good.</figcaption>
+  <figcaption>Studio-B from the doorway. I enhanced these photos and tidied up the cables. The floor has never looked this good.</figcaption>
 </figure>
 
 I'm Tone, a deep house DJ and musician. I grew up digging for records in the Bay Area. These days I have a room in Las Vegas where I can play a record, turn around and try to figure out how somebody got that sound out of a drum machine.
