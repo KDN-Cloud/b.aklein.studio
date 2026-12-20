@@ -8,7 +8,7 @@
   const allowed = new Set(["https://aklein.studio", "https://www.aklein.studio", "https://b.aklein.studio", preview]);
   const validLevel = level => Number.isFinite(level) && level >= 0 && level <= 1;
   let origin, channel, local, peer, expiry;
-  let offer;
+  let offer, returnTicket;
   const validTicket = ticket => typeof ticket === "string" && /^[a-f0-9-]{36}$/.test(ticket);
   let unlock, standby, locks, leaving = false, interacted = false;
   try { locks = window.navigator?.locks; } catch { /* Linked controls still work. */ }
@@ -134,6 +134,18 @@
       offer = null;
     } else if (data.type === "transfer" && peer?.playing && peer.id === data.id && validTicket(data.ticket)) {
       send(data);
+    } else if (data.type === "return-request" && returnTicket && data.ticket === returnTicket &&
+        peer?.playing && peer.id === data.id && validTicket(data.request)) {
+      // Ignore delayed deliveries from frozen tabs before the pop-out's
+      // four-second acknowledgement window expires.
+      const age = Date.now() - data.sent;
+      if (!Number.isFinite(data.sent) || age < 0 || age > 3000) return;
+      // Only the tab that opened this pop-out may warm up a new stream.
+      channel.postMessage({ type: "return-starting", request: data.request, id: peer.id });
+      send({ type: "return-request", request: data.request, id: peer.id, until: data.sent + 12000 });
+    } else if ((data.type === "return-starting" || data.type === "return-failed") &&
+        local?.playing && data.id === local.id && validTicket(data.request)) {
+      send(data);
     } else if (data.type === "cancel-resume") {
       send({ type: "cancel-resume" });
     } else if (data.type === "query") {
@@ -149,7 +161,7 @@
       clearTimeout(expiry);
       if (local) {
         release();
-        send({ type: "pause" });
+        send({ type: "pause", returned: data.playing ? data.returned : undefined });
       }
       if (peer?.id !== data.id || !data.playing || data.armed !== true) cancelStandby();
       peer = data;
@@ -166,8 +178,19 @@
     // A normal visit to /player must never displace a listener. Only the
     // window opened by this click can claim the current session, once.
     if (data.type === "offer" && validTicket(data.ticket)) {
+      returnTicket = data.ticket;
       const current = local || peer;
-      if (current?.playing) offer = { ticket: data.ticket, id: current.id, until: Date.now() + 15000 };
+      offer = current?.playing ? { ticket: data.ticket, id: current.id, until: Date.now() + 15000 } : null;
+      return;
+    }
+    if (data.type === "return-request" && embedded && local?.playing &&
+        validTicket(data.ticket) && validTicket(data.request)) {
+      channel.postMessage({ type: "return-request", ticket: data.ticket, request: data.request,
+        id: local.id, sent: Date.now() });
+      return;
+    }
+    if (data.type === "return-failed" && peer && validTicket(data.request)) {
+      channel.postMessage({ type: "return-failed", request: data.request, id: peer.id });
       return;
     }
     if (data.type === "claim" && embedded && peer?.playing && validTicket(data.ticket)) {
@@ -193,7 +216,11 @@
       const starting = !local;
       const id = local?.id || Date.now() + "-" + crypto.randomUUID();
       local = { type: "owner", id, volume: data.volume, playing: data.playing };
+      // Acknowledge the exact return in the same message that transfers
+      // ownership. A different player starting must never close the pop-out.
+      if (starting && data.playing && validTicket(data.returned)) local.returned = data.returned;
       announce();
+      delete local.returned;
       if (starting) arm(id);
     } else if (peer) {
       if (data.type === "pause") {

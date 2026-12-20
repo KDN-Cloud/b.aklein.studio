@@ -9,6 +9,7 @@
   const feedback = bar.querySelector(".radio-feedback");
   const station = "https://radio.aklein.studio";
   let remote = null;
+  let returning = null;
   const resumePrompt = bar.querySelector(".radio-resume");
   const dismissResume = resumePrompt?.querySelector("button");
 
@@ -45,6 +46,8 @@
     if (data.type === "remote") {
       if (data.active === false) reflect(null);
       else if (data.active === true && typeof data.playing === "boolean" && validLevel) reflect(data);
+    } else if (data.type === "return-request" && remote?.playing && remote.id === data.id) {
+      takeBack(data);
     } else if (data.type === "resume" && remote?.playing && !intent && validLevel) {
       reflect(null);
       updateVolume(data.volume);
@@ -117,8 +120,8 @@
     bar.classList.toggle("has-message", Boolean(text));
   }
 
-  function publish() {
-    sendControl("state", { active: intent, playing: intent && bar.classList.contains("is-playing"), volume: Number(volume.value) });
+  function publish(returned) {
+    sendControl("state", { active: intent, playing: intent && bar.classList.contains("is-playing"), volume: Number(volume.value), returned });
   }
 
   function updateVolume(level) {
@@ -127,12 +130,14 @@
   }
 
   function pauseLocal() {
+    cancelReturn();
     setResumePending(false);
     if (intent) stop();
   }
 
   function reflect(state) {
     if (intent) return;
+    if (!state?.playing || state.id !== remote?.id) cancelReturn();
     remote = state;
     if (state) {
       setResumePending(false);
@@ -177,6 +182,7 @@
   }
 
   function failed() {
+    if (returning) return cancelReturn();
     if (intent) stop("Tap play to retry");
   }
 
@@ -199,7 +205,52 @@
     if (event.data === "playing") pauseLocal();
   });
 
+  function clearReturn() {
+    clearTimeout(returning.timeout);
+    if (returning.check) audio.removeEventListener("timeupdate", returning.check);
+    returning = null;
+    setVolume();
+  }
+
+  function cancelReturn() {
+    if (!returning) return;
+    const { request } = returning;
+    clearReturn();
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
+    sendControl("return-failed", { request });
+  }
+
+  // Keep the pop-out as owner until this tab can actually play. Publishing
+  // our usual connecting state here would interrupt the live broadcast.
+  async function takeBack({ request, until }) {
+    if (returning || intent || Date.now() >= until) return;
+    const pending = { request, timeout: setTimeout(cancelReturn, until - Date.now()) };
+    returning = pending;
+    setVolume();
+    audio.src = station + "/listen/lounge24_radio/radio.mp3?t=" + Date.now();
+    try {
+      await audio.play();
+      if (returning !== pending) return;
+      pending.check = () => {
+        if (returning !== pending) return;
+        if (Date.now() >= until) return cancelReturn();
+        if (audio.paused || audio.error || audio.readyState < 3 || audio.currentTime < 0.05) return;
+        clearReturn();
+        reflect(null);
+        setIntent(true);
+        onPlaying(request);
+      };
+      audio.addEventListener("timeupdate", pending.check);
+      pending.check();
+    } catch {
+      if (returning === pending) cancelReturn();
+    }
+  }
+
   async function start(resuming = false) {
+    cancelReturn();
     setResumePending(false);
     const current = ++attempt;
     setIntent(true);
@@ -261,25 +312,31 @@
     return start();
   });
 
-  audio.addEventListener("playing", () => {
+  function onPlaying(returned) {
     if (!intent || audio.paused) return;
     clearTimeout(timeout);
     message("");
     bar.classList.add("is-playing");
-    publish();
+    publish(returned);
     channel?.postMessage("playing");
     showStatus();
     nowPlaying();
-  });
+  }
+  audio.addEventListener("playing", () => onPlaying());
   audio.addEventListener("waiting", buffering);
   audio.addEventListener("error", () => { if (audio.error) failed(); });
   audio.addEventListener("ended", failed);
-  audio.addEventListener("pause", () => { if (audio.paused && intent) stop(); });
+  audio.addEventListener("pause", () => {
+    if (!audio.paused) return;
+    if (returning) cancelReturn();
+    else if (intent) stop();
+  });
   // Some mobile browsers leave volume control to the device.
   function setVolume() {
     try {
-      audio.volume = Number(volume.value);
-      if (Math.abs(audio.volume - Number(volume.value)) < 0.001) return;
+      const level = Number(volume.value) * (returning ? 0.08 : 1);
+      audio.volume = level;
+      if (Math.abs(audio.volume - level) < 0.001) return;
     } catch {
       // A read-only volume property should not disable the player.
     }
@@ -297,7 +354,7 @@
         event.shiftKey || event.altKey) return;
     event.preventDefault();
     const url = new URL(event.currentTarget.href);
-    if (event.isTrusted && bar.classList.contains("is-playing") && crypto.randomUUID) {
+    if (event.isTrusted && crypto.randomUUID) {
       const ticket = crypto.randomUUID();
       sendControl("offer", { ticket });
       url.hash = "listen=" + ticket;
