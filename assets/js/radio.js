@@ -8,40 +8,26 @@
   const badge = bar.querySelector(".radio-status");
   const feedback = bar.querySelector(".radio-feedback");
   const station = "https://radio.aklein.studio";
-  // This hidden page shares only playback state with our other site.
-  const linkOrigin = "https://b.aklein.studio";
-  const bridge = document.createElement("iframe");
   let remote = null;
 
   function sendControl(type, values = {}) {
-    bridge.contentWindow?.postMessage({ type, ...values }, linkOrigin);
+    document.dispatchEvent(new CustomEvent("lounge24:control", { detail: { type, ...values } }));
   }
 
-  function connectRadio() {
-    if (window !== top || !["https://aklein.studio", "https://www.aklein.studio", linkOrigin].includes(location.origin)) return;
-    bridge.hidden = true;
-    bridge.tabIndex = -1;
-    bridge.title = "Lounge24 player controls";
-    bridge.referrerPolicy = "no-referrer";
-    bridge.src = linkOrigin + "/radio-link.html";
-    bridge.addEventListener("load", publish);
-    window.addEventListener("message", event => {
-      if (event.origin !== linkOrigin || event.source !== bridge.contentWindow) return;
-      const data = event.data;
-      if (!data) return;
-      const validLevel = Number.isFinite(data.volume) && data.volume >= 0 && data.volume <= 1;
-      if (data.type === "remote") {
-        if (data.active === false) reflect(null);
-        else if (data.active === true && typeof data.playing === "boolean" && validLevel) reflect(data);
-      } else if (data.type === "pause") {
-        pauseLocal();
-      } else if (data.type === "volume" && validLevel) {
-        updateVolume(data.volume);
-        publish();
-      }
-    });
-    document.body.appendChild(bridge);
-  }
+  document.addEventListener("lounge24:state", event => {
+    const data = event.detail;
+    if (!data) return;
+    const validLevel = Number.isFinite(data.volume) && data.volume >= 0 && data.volume <= 1;
+    if (data.type === "remote") {
+      if (data.active === false) reflect(null);
+      else if (data.active === true && typeof data.playing === "boolean" && validLevel) reflect(data);
+    } else if (data.type === "pause") {
+      pauseLocal();
+    } else if (data.type === "volume" && validLevel) {
+      updateVolume(data.volume);
+      publish();
+    }
+  });
 
   const stationLabel = bar.querySelector(".radio-station-name");
   let intent = false;
@@ -257,7 +243,7 @@
   });
   window.addEventListener("pageshow", event => { if (event.persisted) nowPlaying(); });
 
-  connectRadio();
+  publish();
   document.documentElement.classList.add("radio-ready");
   bar.hidden = false;
   nowPlaying();
