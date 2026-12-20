@@ -3,8 +3,9 @@ layout: studio_post
 toc: true
 title: "AzuraCast vs. Icecast for Self-Hosted Internet Radio"
 date: 2026-12-19 19:00:00 -0800
+last_modified_at: 2026-12-19 21:40:32 -0800
 author: Tone
-description: "I ran Lounge24 with Icecast2 and MPD before moving to AzuraCast. Here’s how the two setups handle playlists, live DJs and the moment a set ends."
+description: "Why Tone moved Lounge24 Radio from Icecast and MPD to AzuraCast, and how the music keeps playing when a live deep house set ends."
 tags:
   - azuracast
   - icecast2
@@ -17,9 +18,9 @@ tags:
   - deep-house
 ---
 
-The part of running a radio station that got me thinking about changing my setup was the last record of the night.
+I can spend an hour choosing the last record of a DJ set. Then I started running a radio station and had to choose one more. What plays **thirty seconds after I leave the booth**?
 
-I'm in the booth, the last track is playing out, and I've got two choices. Find another record, which I've been known to do for another hour, or call it a night. If somebody's listening to [Lounge24 Radio](https://www.aklein.studio/live), I'd like them to be able to keep listening either way.
+I could always play one more. That's a perfectly good way to lose another hour. But if somebody's listening to [Lounge24 Radio](https://www.aklein.studio/live) when I finally call it a night, I'd like the music to keep going.
 
 Back in 2022, I put together a little station on AWS with Icecast2, Music Player Daemon and a terminal full of playlists. These days I run AzuraCast in Docker. **Icecast is still part of my station.** What changed is who takes care of the music before I connect, while I'm mixing, and after I disconnect.
 
@@ -38,7 +39,7 @@ The important bit is that **MPD was playing the music**. Icecast accepted the au
 
 I kept the [original Icecast2 and MPD write-up]({% post_url 2022-11-26-mpd %}) around because it's a good starting point if you want to build something small and understand every piece.
 
-## How I'd handle AutoDJ with Icecast alone
+## How I'd switch between a live DJ and MPD on Icecast
 
 Say you're running a station for a few friends. You have a continuous playlist on one mount and a live show every Saturday on the other. You want to give everyone one link.
 
@@ -54,7 +55,7 @@ Here's a stripped-down example using the names from my old setup. This fragment 
 </mount>
 ```
 
-The part that's easy to miss is **which URL you give out**. Point the player at `/stream`. Keep MPD feeding `/radio` while you're on the air. If you point everyone straight at `/radio`, you're skipping the live mount you just configured.
+The part that's easy to miss is **which URL you give out**. Point the player at `/stream`. Keep MPD feeding `/radio` while you're on the air. That way, even somebody who tunes in halfway through my set reaches the live source first.
 
 Before putting that on a public station, I'd run through a whole show in about two minutes on a test server.
 
@@ -63,7 +64,7 @@ Before putting that on a public station, I'd run through a whole show in about t
 3. Disconnect the encoder. Leave the player alone and check that the playlist comes back.
 4. Repeat it with a phone. Check that the music comes back on both devices.
 
-Use compatible stream formats on both mounts and test the actual players you care about. [Icecast documents the fallback options here](https://icecast.org/docs/icecast-2.4.1/config-file.html). There's a limit to what this arrangement can do. An encoder happily sending silence is still connected. Pulling the fader down and disconnecting the source are two very different ways to end a show.
+Use the same stream format on both mounts and test the actual players you care about. [Icecast documents the fallback options here](https://icecast.org/docs/icecast-2.4.1/config-file.html). There's a limit to what this arrangement can do. An encoder happily sending silence is still connected. Pulling the fader down and disconnecting the source are two very different ways to end a show.
 
 ## What AzuraCast changed for Lounge24
 
@@ -109,4 +110,6 @@ For a one-off show, I'd get a single source playing through Icecast and make sur
 
 I wrote up the [Lounge24 infrastructure]({% post_url 2026-06-08-lounge24-azuracast-infrastructure %}) separately for anyone who's interested in the Docker and networking side. For the view from the booth, here's [how I send a live set to AzuraCast with BUTT]({% post_url 2026-12-19-broadcast-live-dj-sets-azuracast-butt %}).
 
-If you've got your own station running, I'm curious what you play when the DJ signs off. Do you go straight back into rotation or have a particular record you like to close things out with?
+Which brings me back to that last record. Pick the last track on [one of my deep house sets](https://www.aklein.studio/mixes). Imagine you're taking over [the booth in Studio-B]({% post_url 2026-12-19-studio-b-home-dj-setup %}) as it fades out.
+
+**What would you play next?** [Send me the mix title and your pick](mailto:studio@aklein.pro?subject=Lounge24%20next%20record). I'm curious whether you'd keep the groove going or turn the whole night around.

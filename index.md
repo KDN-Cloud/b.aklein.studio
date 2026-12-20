@@ -1,8 +1,15 @@
 ---
 layout: default
 title: "TONE // AUDIO_LOG"
-author: Anthony Klein
-description: A music studio log covering deep house, underground DJ culture, home studio gear, production experiments, Lounge24 Radio, and self-hosted audio infrastructure.
+author: Tone
+description: "Listen to deep house mixes by Tone, a Las Vegas DJ and musician with Bay Area roots. Tour Studio-B, tune in to Lounge24 Radio or get in touch about a set."
+seo:
+  name: "Tone Audio Log"
+  links:
+    - https://www.aklein.studio/
+    - https://www.aklein.studio/profile
+    - https://soundcloud.com/aksf
+    - https://www.youtube.com/@tone-1111
 keywords:
   - deep house DJ
   - underground electronic music
@@ -25,8 +32,11 @@ keywords:
   <div class="home-hero-inner">
     <p class="eyebrow">Tone Studio / Las Vegas</p>
     <h1 id="home-title">Audio Log</h1>
-    <p>Notes behind the music, the gear, Lounge24 Radio, and the studio build as it keeps evolving.</p>
-    <a class="studio-button studio-button-primary" href="#transmissions">Browse posts <span aria-hidden="true">↓</span></a>
+    <p>I’m <a href="{{ site.data.authors.Tone.url }}" rel="author">Tone</a>, a deep house DJ and musician in Las Vegas with roots in the Bay Area. I write about the records I play, the music I make in Studio-B and what it takes to keep <a href="https://www.aklein.studio/live">Lounge24 Radio</a> on the air.</p>
+    <div class="home-actions">
+      <a class="studio-button studio-button-primary" href="https://www.aklein.studio/mixes">Hear my mixes <span aria-hidden="true">↗</span></a>
+      <a class="studio-button" href="#transmissions">Browse posts <span aria-hidden="true">↓</span></a>
+    </div>
   </div>
 </section>
 

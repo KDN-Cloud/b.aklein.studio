@@ -3,8 +3,10 @@ layout: studio_post
 toc: true
 title: "How I Broadcast Live DJ Sets with AzuraCast and BUTT"
 date: 2026-12-19 19:10:00 -0800
+last_modified_at: 2026-12-19 21:40:32 -0800
 author: Tone
-description: "From my DJM-A9 to Lounge24 Radio. How to route a stereo mix into BUTT, connect to AzuraCast, check the public stream and hand the station back to AutoDJ."
+description: "Follow Tone’s live DJ signal from a Pioneer DJM-A9 in Las Vegas to Lounge24 Radio. Set up BUTT, check the AzuraCast stream and hand it back to AutoDJ."
+image: /assets/images/studio-b-pioneer-dj.webp
 tags:
   - azuracast
   - butt
@@ -17,29 +19,31 @@ tags:
   - dj-workflow
 ---
 
-Yes, the software is called BUTT. It stands for *Broadcast Using This Tool*. If you've ever tried to write a serious set of instructions for a guest DJ that starts with “Open BUTT,” you'll understand why I'm getting this out of the way early.
+The first record is playing. The meters are bouncing. Both booth speakers sound great. If I asked you right now whether anybody listening on their phone could hear it, how would you know?
 
-I run [Lounge24 Radio](https://www.aklein.studio/live) out of Las Vegas. Most of the time the station is playing music through AzuraCast's AutoDJ. When I get behind the decks, I want to be able to take over the same stream, play my set, and hand it back when I'm done.
+I run [Lounge24 Radio](https://www.aklein.studio/live) out of Las Vegas. Most of the day, AzuraCast's AutoDJ picks the next track from a playlist. When I take over for a live set, I want to hear my opening record in three places. First in the booth, then in the mix leaving the Mac, and finally on a phone with the Wi-Fi turned off.
 
-There are three places I want to hear that first record. In the booth, in the signal I'm sending to BUTT, and on the other end of the public player. You can have a very good time in the booth while broadcasting absolutely nothing to the rest of the planet.
+The software in the middle is called BUTT, short for *Broadcast Using This Tool*. If you've ever tried to write serious instructions for a guest DJ that start with “Open BUTT,” you'll understand why I got that out of the way early.
 
 ## Getting the mix out of the booth
 
-Here's the stereo path through my [production desk and DJ booth]({% post_url 2026-06-07-studio-master-setup %}). I've got CDJ-3000s feeding the DJM-A9. The A9's main outputs go into channels 7/8 on my Yamaha MG16X. The stereo mix from the Yamaha feeds inputs 1/2 on the Arturia AudioFuse 16Rig, which is connected to the iMac over USB.
+In [Studio-B, my home DJ studio]({% post_url 2026-12-19-studio-b-home-dj-setup %}), two CDJ-3000s feed the DJM-A9. The A9's **MASTER 1 L/R** outputs go into **LINE 15/16** on my Yamaha MG16X. From there, STEREO OUT L/R feeds inputs 1/2 on the Arturia AudioFuse 16Rig, which is connected to the iMac over USB.
 
 ```text
 CDJ-3000s
     ↓
-DJM-A9 main L/R
+DJM-A9 MASTER 1 L/R
     ↓
-Yamaha MG16X channels 7/8
+Yamaha MG16X LINE 15/16
+    ↓
+Yamaha STEREO OUT L/R
     ↓
 AudioFuse 16Rig inputs 1/2
     ↓
 iMac → BUTT → AzuraCast → Lounge24
 ```
 
-The A9 also has a direct USB connection to the Mac. That's another way to get audio into the computer. Which path you choose matters. If I bring in a drum machine on the Yamaha, a feed taken straight off the A9 won't include it. The stereo mix off the Yamaha will, provided that channel is routed to the stereo bus.
+There's a second path in [my wiring notes]({% post_url 2026-06-07-studio-master-setup %}). The A9 also connects directly to the Mac over USB. If I bring in a drum machine on the Yamaha, a feed taken straight off the A9 won't include it. The stereo mix off the Yamaha will, provided that channel is routed to the stereo bus.
 
 The flip side is that **anything else assigned to that bus can end up on the air**. Check the unused channels, the mic and especially anything returning from the computer. The public player feeding back into its own broadcast is a dub delay with a fairly terrible user interface.
 
@@ -68,7 +72,7 @@ You should hear the blend. You shouldn't hear the cueing. If you hear the second
 
 Open the station in AzuraCast and go to **Streamers/DJ Accounts**. Streaming needs to be enabled for the station. If you're setting this up for another DJ, give them their own streamer account and share the connection details privately.
 
-In BUTT, open **Settings → Main** and add a server. Here's how I match the fields to AzuraCast's **Connection Information** panel.
+In BUTT, open **Settings → Main** and click **Add** under Server Settings. Here's how I match the fields to AzuraCast's **Connection Information** panel.
 
 | BUTT field | What goes in it |
 |---|---|
@@ -95,7 +99,7 @@ I want the first track ready, the right channel open, and the meters moving when
 
 1. Start the opening track and connect in BUTT. Check that the streaming timer is running.
 2. Check the station dashboard for the connected DJ.
-3. Open the [public Lounge24 player](https://www.aklein.studio/live) on a phone using cellular data. Use headphones, allow for buffering and listen for the actual opening track.
+3. Open the [public Lounge24 player](https://www.aklein.studio/live) on a phone using cellular data. Tap **Play**, put on headphones and give the stream time to buffer. Listen for that opening track in both ears.
 4. Once you've heard it, put the phone away and mix off the booth monitors. Trying to beatmatch against an internet stream is a fun way to question everything you've learned about counting to four.
 
 The green **LIVE** indicator on the studio site means the station is broadcasting. You'll see it during AutoDJ too. The DJ connection in AzuraCast and the audio coming out of the public stream are what tell you the takeover worked.
@@ -124,4 +128,4 @@ Let the last track play out, then **disconnect the stream in BUTT**. A closed fa
 
 I went into the details of that handoff in [AzuraCast vs. Icecast for Self-Hosted Internet Radio]({% post_url 2026-12-19-azuracast-vs-icecast %}). If you'd rather hear a set, there's a whole [archive of my house mixes](https://www.aklein.studio/mixes).
 
-And if you've got a deep house set you'd like to play on Lounge24, [send me a mix and a little about what you play](https://www.aklein.studio/broadcast). I'll handle the server side. You get to decide what record goes on first.
+**Want to play a guest set on Lounge24?** [Send me a mix and tell me what you'd open with](https://www.aklein.studio/broadcast). Give me the first thirty seconds you'd want somebody on the other end of that phone to hear.

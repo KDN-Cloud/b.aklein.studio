@@ -2,16 +2,16 @@ title: "TONE // AUDIO_LOG"
 lang: en-US
 locale: en_US
 author:
-  name: "Anthony Klein (Tone)"
-  email: github@aklein.pro
+  name: Tone
+  uri: https://www.aklein.studio/profile
   github: KDN-Cloud
-  url: "https://www.aklein.studio/"
+  url: https://www.aklein.studio/profile
 location:
   name: "Las Vegas, Nevada, United States"
   locality: "Las Vegas"
   region: "Nevada"
   country: "US"
-tagline: "Deep House, DJ Gear & Internet Radio"
+tagline: "Las Vegas Deep House DJ and Musician"
 logo: /assets/images/tone_logo_primary.png
 image: /assets/images/og-audio-log.png
 keywords:

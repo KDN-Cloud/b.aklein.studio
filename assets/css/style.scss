@@ -109,6 +109,8 @@ p { margin: 0 0 1.1em; }
   color: #07130b;
 }
 
+.home-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
 .home-hero {
   background: linear-gradient(90deg, #0a0a0a 5%, rgba(10,10,10,.92) 36%, rgba(10,10,10,.48)),
     url("../images/studio-console.webp") right center / cover no-repeat;
@@ -212,6 +214,20 @@ p { margin: 0 0 1.1em; }
 .highlight .s, .highlight .s1, .highlight .s2 { color: #a8f5bf; }
 .post-body blockquote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--accent); color: var(--muted); }
 .post-body img { border-radius: 10px; }
+.studio-photo { margin: 1.5rem 0; }
+.studio-photo :is(a, img) { display: block; }
+.studio-photo figcaption {
+  margin-top: .55rem;
+  font-size: .9rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.studio-detail { max-width: 25rem; margin-inline: auto; }
+@media (min-width: 48rem) {
+  .studio-detail { float: right; width: 42%; margin: .35rem 0 1.5rem 2rem; }
+  .studio-detail-left { float: left; margin-inline: 0 2rem; }
+  .studio-detail ~ h2 { clear: both; padding-top: .25rem; }
+}
 .post-body :is(audio, video, iframe) { max-width: 100%; }
 .post-toc, .kleindrops-callout, .post-comments {
   margin: 1.75rem 0;

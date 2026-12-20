@@ -6,10 +6,16 @@ layout: default
   <article>
     <header class="post-header">
       <h1>{{ page.title | escape }}</h1>
+      {% assign artist = site.data.authors[page.author] %}
       <div class="post-meta">
+        {% if artist.url %}
+          <span>By <a href="{{ artist.url | escape }}" rel="author">{{ artist.name | escape }}</a> · {{ artist.bio | escape }}</span>
+        {% endif %}
         <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %d, %Y" }}</time>
         {% assign updated = page.last_modified_at | default: page.lastmod %}
-        {% if updated %}
+        {% assign published_day = page.date | date: "%Y-%m-%d" %}
+        {% assign updated_day = updated | date: "%Y-%m-%d" %}
+        {% if updated and updated_day != published_day %}
           <span>Updated <time datetime="{{ updated | date_to_xmlschema }}">{{ updated | date: "%b %d, %Y" }}</time></span>
         {% endif %}
       </div>
