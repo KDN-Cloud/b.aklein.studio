@@ -3,7 +3,7 @@ layout: studio_post
 toc: true
 title: "How I Broadcast Live DJ Sets with AzuraCast and BUTT"
 date: 2026-12-19 19:10:00 -0800
-last_modified_at: 2026-12-19 21:40:32 -0800
+last_modified_at: 2026-12-19 22:10:15 -0800
 author: Tone
 description: "Follow Tone’s live DJ signal from a Pioneer DJM-A9 in Las Vegas to Lounge24 Radio. Set up BUTT, check the AzuraCast stream and hand it back to AutoDJ."
 image: /assets/images/studio-b-pioneer-dj.webp
@@ -29,19 +29,7 @@ The software in the middle is called BUTT, short for *Broadcast Using This Tool*
 
 In [Studio-B, my home DJ studio]({% post_url 2026-12-19-studio-b-home-dj-setup %}), two CDJ-3000s feed the DJM-A9. The A9's **MASTER 1 L/R** outputs go into **LINE 15/16** on my Yamaha MG16X. From there, STEREO OUT L/R feeds inputs 1/2 on the Arturia AudioFuse 16Rig, which is connected to the iMac over USB.
 
-```text
-CDJ-3000s
-    ↓
-DJM-A9 MASTER 1 L/R
-    ↓
-Yamaha MG16X LINE 15/16
-    ↓
-Yamaha STEREO OUT L/R
-    ↓
-AudioFuse 16Rig inputs 1/2
-    ↓
-iMac → BUTT → AzuraCast → Lounge24
-```
+{% include booth-signal.html %}
 
 There's a second path in [my wiring notes]({% post_url 2026-06-07-studio-master-setup %}). The A9 also connects directly to the Mac over USB. If I bring in a drum machine on the Yamaha, a feed taken straight off the A9 won't include it. The stereo mix off the Yamaha will, provided that channel is routed to the stereo bus.
 
@@ -58,6 +46,11 @@ Download [BUTT from Daniel Nöthen's site](https://danielnoethen.de/butt/), open
 3. Use a sample rate the interface and encoder both support. A stereo MP3 stream at 44.1 kHz and 192 kbps is one starting point if the station accepts it. Check with whoever runs your station before copying encoder settings.
 4. Play the loudest part of a track you know well. Watch both meters in BUTT. If the speakers are rattling and those meters aren't moving, stop here.
 
+<figure class="studio-photo broadcast-ui">
+  <a href="{{ '/assets/images/butt-streaming-meters.webp' | relative_url }}" target="_blank" rel="noopener noreferrer"><img src="{{ '/assets/images/butt-streaming-meters.webp' | relative_url }}" width="860" height="212" loading="lazy" decoding="async" alt="BUTT on macOS with the Streaming tab selected, green activity on both L and R meters, and separate Record, Stop and Play buttons."></a>
+  <figcaption>BUTT 1.47 on the Mac. Both meters are moving while I’m still disconnected. The red circle records locally. The triangle connects to the station. I like to find out which is which before anyone’s listening.</figcaption>
+</figure>
+
 I like to leave some room for the blend. A single track peaking around −6 dBFS is a reasonable place to start checking levels. Bring the second deck in and watch the meters again. Two full bass lines will tell you more about your gain settings than ten minutes of a percussion intro.
 
 If something is clipping at the mixer or the interface, fix it there first. Turning down the encoder just gives you a quieter recording of the distortion.
@@ -70,9 +63,16 @@ You should hear the blend. You shouldn't hear the cueing. If you hear the second
 
 ## Get the DJ connection details from AzuraCast
 
-Open the station in AzuraCast and go to **Streamers/DJ Accounts**. Streaming needs to be enabled for the station. If you're setting this up for another DJ, give them their own streamer account and share the connection details privately.
+Before you spend half an hour trying different passwords, look at **Streamers/DJs** on the station dashboard. Here's a perfect example from the [AzuraCast public demo](https://azuracast.com/docs/live-demo/).
 
-In BUTT, open **Settings → Main** and click **Add** under Server Settings. Here's how I match the fields to AzuraCast's **Connection Information** panel.
+<figure class="studio-photo broadcast-ui">
+  <a href="{{ '/assets/images/azuracast-demo-services.webp' | relative_url }}" target="_blank" rel="noopener noreferrer"><img src="{{ '/assets/images/azuracast-demo-services.webp' | relative_url }}" width="432" height="352" loading="lazy" decoding="async" alt="AzuraCast demo dashboard showing Streamers/DJs disabled, Icecast running and Liquidsoap running."></a>
+  <figcaption>Two green lights and one very important red one. AutoDJ can keep the station on the air while live DJ connections are disabled.</figcaption>
+</figure>
+
+If you see **Disabled**, have the station operator enable streaming for DJs first. Once it's enabled, open **Streamer/DJ Accounts**. Give each guest their own login and share the connection details privately.
+
+In BUTT, open **Settings → Main** and click **Add** under Server Settings. Here's how I match the fields to the **Icecast Clients** section of AzuraCast's **Connection Information** panel.
 
 | BUTT field | What goes in it |
 |---|---|
@@ -89,7 +89,7 @@ There are two addresses involved here. The listener URL is the one you send your
 
 On my setup the mount name is `/`. Yours may be different. Copy it from the panel, including the slash. Use a TLS-enabled input for a remote connection or a trusted encrypted tunnel to the station. HTTPS on the public player only tells you about the listener side. Check with the station operator if all you have is a plain connection over the internet.
 
-Save the profile and make sure it's selected. The [AzuraCast guide for streaming software](https://www.azuracast.com/docs/user-guide/streaming-software/) has a sample BUTT configuration. The [BUTT manual](https://danielnoethen.de/butt/release/1.42.0/butt-1.42.0_manual.html) covers devices, recording and TLS in more detail.
+Save the profile and make sure it's selected. The [AzuraCast guide shows both windows side by side](https://azuracast.com/docs/user-guide/streaming-software/#broadcast-using-this-tool-butt). The example uses a local test address. Use the host and port your station gives you. The [BUTT manual](https://danielnoethen.de/butt/release/1.47.0/butt-1.47.0_manual.html) covers devices, recording and TLS in more detail.
 
 ## Taking over from AutoDJ
 
