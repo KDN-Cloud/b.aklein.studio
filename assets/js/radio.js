@@ -291,6 +291,15 @@
     if (remote) sendControl("volume", { volume: Number(volume.value) });
     else if (intent) publish();
   });
+  // Keep modified clicks native and leave playback with the current tab.
+  bar.querySelector(".radio-open")?.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+        event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    window.open(event.currentTarget.href, "_blank",
+      "popup=yes,width=460,height=760,resizable=yes,scrollbars=yes,noopener,noreferrer");
+  });
+
   size.addEventListener("click", () => minimize(!bar.classList.contains("is-mini")));
 
   document.addEventListener("visibilitychange", () => {
