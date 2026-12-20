@@ -291,12 +291,18 @@
     if (remote) sendControl("volume", { volume: Number(volume.value) });
     else if (intent) publish();
   });
-  // Keep modified clicks native and leave playback with the current tab.
+  // A normal OPEN click offers the session. Modified links stay native.
   bar.querySelector(".radio-open")?.addEventListener("click", event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
         event.shiftKey || event.altKey) return;
     event.preventDefault();
-    window.open(event.currentTarget.href, "_blank",
+    const url = new URL(event.currentTarget.href);
+    if (event.isTrusted && bar.classList.contains("is-playing") && crypto.randomUUID) {
+      const ticket = crypto.randomUUID();
+      sendControl("offer", { ticket });
+      url.hash = "listen=" + ticket;
+    }
+    window.open(url.href, "_blank",
       "popup=yes,width=460,height=760,resizable=yes,scrollbars=yes,noopener,noreferrer");
   });
 

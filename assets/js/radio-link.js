@@ -4,22 +4,27 @@
   if (parent !== top || !("BroadcastChannel" in window)) return;
   const embedded = parent !== window;
   if (embedded && location.pathname !== "/radio-link.html") return;
-  const allowed = new Set(["https://aklein.studio", "https://www.aklein.studio", "https://b.aklein.studio"]);
+  const preview = "https://aklein-studio-v4-dev.rootfiltered.workers.dev";
+  const allowed = new Set(["https://aklein.studio", "https://www.aklein.studio", "https://b.aklein.studio", preview]);
   const validLevel = level => Number.isFinite(level) && level >= 0 && level <= 1;
   let origin, channel, local, peer, expiry;
+  let offer;
+  const validTicket = ticket => typeof ticket === "string" && /^[a-f0-9-]{36}$/.test(ticket);
   let unlock, standby, locks, leaving = false, interacted = false;
   try { locks = window.navigator?.locks; } catch { /* Linked controls still work. */ }
 
   // Only live observers queue for this session's lock. A fresh page never
   // starts playback from storage. The marker distinguishes exit from Pause
   // even if the browser discards a tab without delivering pagehide.
-  const marker = "lounge24-live-session";
-  const lockName = id => "lounge24-live-" + id;
+  // Keep preview tabs separate, even in browsers without storage partitioning.
+  const scope = () => origin === preview ? "lounge24-preview-" : "lounge24-live-";
+  const marker = () => scope() + "session";
+  const lockName = id => scope() + id;
 
   function disarm(id) {
     try {
-      if (localStorage.getItem(marker) !== id) return false;
-      localStorage.removeItem(marker);
+      if (localStorage.getItem(marker()) !== id) return false;
+      localStorage.removeItem(marker());
       return true;
     } catch {
       return false;
@@ -41,7 +46,7 @@
     local.armed = false;
     if (unlock && local.playing) {
       try {
-        localStorage.setItem(marker, local.id);
+        localStorage.setItem(marker(), local.id);
         local.armed = true;
       } catch {
         // Keep linked controls when storage is disabled.
@@ -105,18 +110,31 @@
 
   function release() {
     if (!local) return;
-    if (!leaving || !local.armed) {
+    const resume = leaving && local.armed;
+    if (!resume) {
       disarm(local.id);
       channel.postMessage({ type: "released", id: local.id });
     }
     local = null;
-    unlock?.();
+    // On Pause, let observers cancel their queued lock before they could
+    // mistake its release for a closed tab with a stale storage marker.
+    // An actual close still passes the lock on immediately.
+    if (resume) unlock?.();
+    else if (unlock) setTimeout(unlock, 100);
     unlock = null;
   }
 
   function receive({ data }) {
     if (!data || leaving) return;
-    if (data.type === "cancel-resume") {
+    if (data.type === "claim" && offer && data.ticket === offer.ticket) {
+      const current = local || peer;
+      if (current?.playing && current.id === offer.id && Date.now() < offer.until) {
+        channel.postMessage({ type: "transfer", ticket: offer.ticket, id: current.id });
+      }
+      offer = null;
+    } else if (data.type === "transfer" && peer?.playing && peer.id === data.id && validTicket(data.ticket)) {
+      send(data);
+    } else if (data.type === "cancel-resume") {
       send({ type: "cancel-resume" });
     } else if (data.type === "query") {
       if (local) channel.postMessage(local);
@@ -136,7 +154,7 @@
       if (peer?.id !== data.id || !data.playing || data.armed !== true) cancelStandby();
       peer = data;
       if (data.playing && data.armed === true) follow(data.id);
-      send({ type: "remote", active: true, playing: data.playing, volume: data.volume });
+      send({ type: "remote", active: true, id: data.id, playing: data.playing, volume: data.volume });
     } else if (local && data.id === local.id) {
       if (data.type === "pause") send({ type: "pause" });
       if (data.type === "volume" && validLevel(data.volume)) send({ type: "volume", volume: data.volume });
@@ -145,6 +163,17 @@
 
   function control(data) {
     if (!data || leaving) return;
+    // A normal visit to /player must never displace a listener. Only the
+    // window opened by this click can claim the current session, once.
+    if (data.type === "offer" && validTicket(data.ticket)) {
+      const current = local || peer;
+      if (current?.playing) offer = { ticket: data.ticket, id: current.id, until: Date.now() + 15000 };
+      return;
+    }
+    if (data.type === "claim" && embedded && peer?.playing && validTicket(data.ticket)) {
+      channel.postMessage({ type: "claim", ticket: data.ticket });
+      return;
+    }
     if (data.type === "cancel-resume") {
       channel?.postMessage({ type: "cancel-resume" });
       return;
@@ -154,7 +183,7 @@
       if (typeof data.active !== "boolean" || typeof data.playing !== "boolean" ||
           !validLevel(data.volume)) return;
       if (!channel) {
-        try { channel = new BroadcastChannel("lounge24-live-v1"); }
+        try { channel = new BroadcastChannel(scope() + "v1"); }
         catch { return; }
         channel.onmessage = receive;
         probe();
@@ -196,6 +225,7 @@
   document.addEventListener("visibilitychange", probe);
   window.addEventListener("pagehide", event => {
     leaving = true;
+    offer = null;
     release();
     forget();
     if (!event.persisted) {
