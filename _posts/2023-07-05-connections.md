@@ -2,10 +2,9 @@
 layout: studio_post
 title: "Connections — Where to Find the Music"
 date: 2023-07-05
+last_modified_at: 2026-12-19 21:15:00 -0800
 author: Anthony Klein
-description: >
-  Links to where I post mixes, stream live sets, and share visual content —
-  SoundCloud, YouTube, Twitch, and Kick.
+description: "Listen to Lounge24 Radio, browse my recorded DJ sets and find Tone on SoundCloud, YouTube, Twitch and Kick."
 tags:
   - soundcloud
   - youtube
@@ -33,7 +32,7 @@ Building an online presence as a DJ is something I've been putting real effort i
 Social media isn't really my thing personally — never been a Facebook or TikTok guy — but 
 when it comes to getting music out there, you work with the tools available.
 
-Here's where you can find me:
+[Listen live on Lounge24 Radio](https://www.aklein.studio/live) or [browse my recorded DJ sets](https://www.aklein.studio/mixes). You can also find me here.
 
 - 🎵 [SoundCloud](https://soundcloud.com/aksf) — mixes and tracks
 - 📺 [YouTube](https://www.youtube.com/@tone-1111) — sets and visual content

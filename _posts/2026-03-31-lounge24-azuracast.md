@@ -2,11 +2,9 @@
 layout: studio_post
 title: "Lounge24 Radio — Powered by AzuraCast"
 date: 2026-03-31
+last_modified_at: 2026-12-19 21:15:00 -0800
 author: Anthony Klein
-description: >
-  Moving Lounge24 Radio from a manual Icecast2 and MPD setup to AzuraCast —
-  a self-hosted web radio management platform running in Docker with AutoDJ,
-  live DJ takeover, and listener statistics built in.
+description: "Why I moved Lounge24 Radio from Icecast2 and MPD to AzuraCast for scheduled playlists, DJ accounts and live takeovers."
 tags:
   - azuracast
   - lounge24
@@ -43,13 +41,12 @@ that still runs Icecast under the hood, but wraps it in everything you'd actuall
 proper web UI, AutoDJ with playlist scheduling, live DJ takeover, listener statistics, multiple 
 mount points, and more. It runs in Docker and the setup is clean.
 
-The station is **Lounge24 Radio** — built around a vibe of continuous music with room for 
+The station is [Lounge24 Radio](https://www.aklein.studio/live) — built around a vibe of continuous music with room for
 live DJ sets when the mood strikes. The goal is a place where the music doesn't stop.
 
 You can follow along or contribute at the project repo:
 [github.com/KDN-Cloud/lounge24-listen](https://github.com/KDN-Cloud/lounge24-listen)
 
-More to come — deeper write-ups on the AzuraCast setup, live streaming workflow, and how 
-this all ties into the broader homelab infrastructure.
+I've since written up [the station infrastructure]({% post_url 2026-06-08-lounge24-azuracast-infrastructure %}) and [how I take over from AutoDJ with BUTT]({% post_url 2026-12-19-broadcast-live-dj-sets-azuracast-butt %}).
 
 The decks are warm. 🎧

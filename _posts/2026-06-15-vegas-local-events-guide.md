@@ -61,7 +61,7 @@ tags:
   - las vegas local music guide
   - vegas dance music
   - lounge24 las vegas
-description: "A Las Vegas local DJ's honest guide to finding house music, deep house, and EDM events in Vegas, from r/avegas to EDMtrain, Insomniac, Bauhaus LV, Terrace Afterhours, and DLVEC."
+description: "A local DJ’s guide to finding Las Vegas house music nights, from Terrace Afterhours and downtown venues to event calendars and local communities."
 excerpt: "Been living in Vegas long enough to know the tourist traps from the real stuff. Turns out I'd been sleeping on one of the best local resources out there, and it was on Reddit the whole time."
 image: /assets/images/posts/vegas-events.jpg
 ---
@@ -134,7 +134,7 @@ The afterhours culture here is real. When the Strip clubs wind down around 3-4 A
 
 Speaking of house music, I run my own 24/7 internet radio station called **Lounge24 Radio** out of here in Vegas. It's self-hosted, always running, and the core of it is still what I've been describing: deep house, soulful house, melodic electronic. That's the center of gravity. But you'll also hear older jungle mixes, jazz, lo-fi beats, trip-hop, and the occasional left turn into metal or classical when the mood is right. Mostly though, it's deep house, jungle, lo-fi, trip-hop, and jazz. The stuff I actually want to hear.
 
-You can tune in from the player on [aklein.studio](https://aklein.studio) or check out the mixes archive while you're there.
+You can tune in from the player on [Lounge24 Radio](https://www.aklein.studio/live) or check out the [mixes archive](https://www.aklein.studio/mixes) while you're there.
 
 ---
 
@@ -164,4 +164,4 @@ And if you ever see *Tone* on a flyer somewhere in Vegas, come say what's up.
 
 ---
 
-*I'm Tone, DJ, producer, and the person running [Lounge24 Radio](https://aklein.studio) out of Las Vegas. Follow the blog for more on the local scene, music production, and whatever rabbit holes I'm currently in.*
+*I'm Tone, DJ, producer, and the person running [Lounge24 Radio](https://www.aklein.studio/live) out of Las Vegas. Follow the blog for more on the local scene, music production, and whatever rabbit holes I'm currently in.*

@@ -3,12 +3,9 @@ layout: studio_post
 toc: true
 title: "Lounge24 Radio - AzuraCast Infrastructure Deep Dive"
 date: 2026-06-08
+last_modified_at: 2026-12-19 21:15:00 -0800
 author: Anthony Klein
-description: >
-  Deep operational reference for the Lounge24 Radio broadcast stack. AzuraCast
-  on Docker, pfSense NAT for broadcast ingest, Cloudflare DNS split between proxied
-  listener traffic and grey-cloud DJ ingest, troubleshooting 522s, and MariaDB
-  recovery after broken updates.
+description: "How Lounge24 Radio runs on AzuraCast and Docker, with DJ input routing, Cloudflare DNS, pfSense and fixes for connection errors after updates."
 tags:
   - azuracast
   - lounge24
@@ -35,6 +32,8 @@ tags:
 ---
 
 The [previous post on Lounge24 Radio]({% post_url 2026-03-31-lounge24-azuracast %}) covered the move from vanilla Icecast2 and MPD to AzuraCast. This is the deeper operational reference covering architecture, port routing, DNS, broadcaster connection settings, and the recovery procedures I've had to run.
+
+[Listen to Lounge24](https://www.aklein.studio/live) while you read, or jump to [the booth setup and BUTT walkthrough]({% post_url 2026-12-19-broadcast-live-dj-sets-azuracast-butt %}).
 
 ## Architecture
 
@@ -95,16 +94,9 @@ Forwards TCP 8000 to 8005 from WAN to 192.168.70.4. Covers both the Icecast list
 
 ## Broadcaster Connection Settings
 
-| Field | Value |
-|---|---|
-| Type | Icecast |
-| Address | dj.aklein.studio |
-| Port | 8005 |
-| Mountpoint | / |
-| User | dj |
-| SSL/TLS | Disabled |
+In AzuraCast, open the station's **Streamers/DJ Accounts** page and use the connection information for the assigned DJ account. The [AzuraCast encoder guide](https://www.azuracast.com/docs/user-guide/streaming-software/) shows how to enter it in BUTT.
 
-SSL is disabled on port 8005. The broadcast connection is authenticated via password and the data is audio rather than anything sensitive, so plain TCP on 8005 is acceptable. TLS is supported on port 8006 if needed later.
+The original DJ input used plain TCP. A password authenticates the DJ, but that connection leaves credentials and audio unencrypted. For remote sets use a verified TLS endpoint or a private encrypted connection. The public player's HTTPS setting doesn't secure the DJ input. Check the station configuration before choosing a port.
 
 ## Cloudflare Tunnel
 

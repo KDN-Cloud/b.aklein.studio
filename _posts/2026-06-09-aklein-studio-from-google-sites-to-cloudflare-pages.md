@@ -4,11 +4,7 @@ toc: true
 title: "From Google Sites to Cloudflare Pages for the Studio"
 date: 2026-06-09
 author: Anthony Klein
-description: >
-  After years on Google Sites, I finally rebuilt aklein.studio from the ground up
-  as a fully custom static site on Cloudflare Pages. Dark terminal aesthetic, persistent
-  audio player, schema markup, a live wire feed, and a self-hosted mix archive backed
-  by Cloudflare R2. Here is how it came together.
+description: "How I moved Tone Studio from Google Sites to Cloudflare Pages, built a persistent radio player and hosted the DJ mix archive on R2."
 tags:
   - cloudflare
   - cloudflare-pages

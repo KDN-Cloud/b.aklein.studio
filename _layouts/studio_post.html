@@ -8,8 +8,9 @@ layout: default
       <h1>{{ page.title | escape }}</h1>
       <div class="post-meta">
         <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %d, %Y" }}</time>
-        {% if page.lastmod %}
-          <span>Updated <time datetime="{{ page.lastmod | date_to_xmlschema }}">{{ page.lastmod | date: "%b %d, %Y" }}</time></span>
+        {% assign updated = page.last_modified_at | default: page.lastmod %}
+        {% if updated %}
+          <span>Updated <time datetime="{{ updated | date_to_xmlschema }}">{{ updated | date: "%b %d, %Y" }}</time></span>
         {% endif %}
       </div>
     </header>

@@ -3,11 +3,9 @@ layout: studio_post
 toc: true
 title: "Studio Master — Production Desk and DJ Booth Integration"
 date: 2026-06-07
+last_modified_at: 2026-12-19 21:15:00 -0800
 author: Anthony Klein
-description: >
-  The authoritative signal chain reference for my integrated studio covering
-  the production desk, DJ booth, monitoring, and digital paths. Power-on sequence,
-  routing table, SP-404 sampling loop, DJM-A9 dual path integration, and Ableton config.
+description: "How my CDJ-3000s and DJM-A9 connect to the Yamaha mixer, AudioFuse 16Rig and iMac for recording, production and live DJ sets."
 tags:
   - studio
   - gear
@@ -95,3 +93,5 @@ When moving from a DJ set into a live production session:
 ## Maintenance Notes
 
 Keep all production gear on one surge-protected strip to minimize ground loop risk. Use balanced XLR or TRS for all long runs and keep instrument USB cables under 6 feet. Update firmware regularly across AudioFuse, TR-8S, MicroFreak, Push 3, SP-404 MK2, and CDJ-3000s since all have active development cycles.
+
+For the next step in this signal chain, here's [how I broadcast the stereo mix with BUTT and AzuraCast]({% post_url 2026-12-19-broadcast-live-dj-sets-azuracast-butt %}).
