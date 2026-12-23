@@ -32,7 +32,7 @@ The conversation has shifted. What was fringe is now congressional testimony. Wh
 
 For those of us who always knew, none of this is surprising. We just finally have company.
 
-[Klein Drops](https://merch.aklein.pro) is my cosmic and music culture merch store. The designs aren't generic alien clipart. They're cinematic, gallery-quality pieces built for the disclosure generation. For the starseeds, the believers, the frequency holders, and the ones who look up.
+[Klein Drops](https://merch.aklein.studio) is my cosmic and music culture merch store. The designs aren't generic alien clipart. They're cinematic, gallery-quality pieces built for the disclosure generation. For the starseeds, the believers, the frequency holders, and the ones who look up.
 
 Here's what's live right now.
 
@@ -46,7 +46,7 @@ This is for everyone who never needed the hearings to confirm what they already 
 
 Available on t-shirts, hoodies, posters, tapestries.
 
-**[→ Shop They Were Never Gone](https://merch.aklein.pro/products/93440713-they-were-never-gone-t-shirt)**
+**[→ Shop They Were Never Gone](https://merch.aklein.studio/products/93440713-they-were-never-gone-t-shirt)**
 
 
 
@@ -60,7 +60,7 @@ They have been meeting. We just weren't invited until now.
 
 Available on t-shirts, hoodies, posters, tapestries.
 
-**[→ Shop The Council Convenes](https://merch.aklein.pro/products/93442949-the-council-convenes-t-shirt)**
+**[→ Shop The Council Convenes](https://merch.aklein.studio/products/93442949-the-council-convenes-t-shirt)**
 
 
 
@@ -72,7 +72,7 @@ Above the booth, a massive detailed UFO has opened its bay. The cosmos pours dow
 
 Available on t-shirts, hoodies, posters.
 
-**[→ Shop Galactic DJ](https://merch.aklein.pro/products/93990764-galactic-dj-t-shirt)**
+**[→ Shop Galactic DJ](https://merch.aklein.studio/products/93990764-galactic-dj-t-shirt)**
 
 
 
@@ -86,7 +86,7 @@ For the frequency believers. For the ones who tune to 432 Hz and feel the differ
 
 Available on t-shirts, hoodies, mugs, posters.
 
-**[→ Shop The Cosmos DJs at 432 Hz](https://merch.aklein.pro/products/93656583-the-cosmos-djs-at-432-hz-t-shirt)**
+**[→ Shop The Cosmos DJs at 432 Hz](https://merch.aklein.studio/products/93656583-the-cosmos-djs-at-432-hz-t-shirt)**
 
 
 
@@ -102,7 +102,7 @@ Not a question. Not a hope. A statement of absolute fact that predates every hea
 
 Available on t-shirts, hoodies, posters.
 
-**[→ Shop I Believe](https://merch.aklein.pro/products/93509430-i-believe-and-i-always-have-t-shirt)**
+**[→ Shop I Believe](https://merch.aklein.studio/products/93509430-i-believe-and-i-always-have-t-shirt)**
 
 
 
@@ -114,7 +114,7 @@ You didn't look up at the clock by accident. You never do.
 
 Available on t-shirts, hoodies, posters, mugs.
 
-**[→ Shop 11:11 Make Your Wish](https://merch.aklein.pro/?query=11%3A11)**
+**[→ Shop 11:11 Make Your Wish](https://merch.aklein.studio/?query=11%3A11)**
 
 
 
@@ -128,7 +128,7 @@ For the aligned. For the awakened. For the ones who keep seeing the numbers and 
 
 Available on t-shirts, hoodies, posters, tapestries.
 
-**[→ Shop 12:12](https://merch.aklein.pro/products/93505251-12-12-you-are-exactly-where-you-need-to-be-t-shirt)**
+**[→ Shop 12:12](https://merch.aklein.studio/products/93505251-12-12-you-are-exactly-where-you-need-to-be-t-shirt)**
 
 
 
@@ -143,7 +143,7 @@ The full angel number collection is growing. Each number has its own distinct de
 
 Available on t-shirts, hoodies, posters, mugs.
 
-**[→ Browse all Angel Number designs](https://merch.aklein.pro/?query=angel)**
+**[→ Browse all Angel Number designs](https://merch.aklein.studio/?query=angel)**
 
 
 
@@ -159,7 +159,7 @@ Three versions currently live:
 
 Available on t-shirts, hoodies, posters, tapestries.
 
-**[→ Shop Chakra Designs](https://merch.aklein.pro/?query=chakra)**
+**[→ Shop Chakra Designs](https://merch.aklein.studio/?query=chakra)**
 
 
 
