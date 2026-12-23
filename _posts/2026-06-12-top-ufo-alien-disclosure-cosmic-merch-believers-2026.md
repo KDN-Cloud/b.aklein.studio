@@ -25,14 +25,14 @@ tags:
   - ufo clothing
   - alien clothing
   - ufo gifts
-description: "The best UFO, alien disclosure, and cosmic merch for believers in 2026. Starseed gifts, angel number shirts, Grey alien designs, Pleiadian art, all from Klein Drops."
+description: "The best UFO, alien disclosure, and cosmic merch for believers in 2026. Starseed gifts, angel number shirts, Grey alien designs, Pleiadian art, all from Signal 11:11."
 ---
 
 The conversation has shifted. What was fringe is now congressional testimony. What was conspiracy is now declassified. The UAP hearings happened. The footage is real. The stigma is dissolving.
 
 For those of us who always knew, none of this is surprising. We just finally have company.
 
-[Klein Drops](https://merch.aklein.studio) is my cosmic and music culture merch store. The designs aren't generic alien clipart. They're cinematic, gallery-quality pieces built for the disclosure generation. For the starseeds, the believers, the frequency holders, and the ones who look up.
+[Signal 11:11](https://merch.aklein.studio) is my cosmic and music culture merch store. The designs aren't generic alien clipart. They're cinematic, gallery-quality pieces built for the disclosure generation. For the starseeds, the believers, the frequency holders, and the ones who look up.
 
 Here's what's live right now.
 
@@ -163,7 +163,7 @@ Available on t-shirts, hoodies, posters, tapestries.
 
 
 
-## The Full Klein Drops Catalog
+## The Full Signal 11:11 Catalog
 
 There's more in there too: Vinyl Solar System, DMT Breakthrough, Magic Mushroom Forest, Merkaba Activated, Starseed designs, house music culture pieces, and a growing lineup of cosmic and spiritual merch built for people who feel things deeply and want to wear that truth.
 
