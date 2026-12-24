@@ -32,7 +32,7 @@ keywords:
   <div class="home-hero-inner">
     <p class="eyebrow">Tone Studio / Las Vegas</p>
     <h1 id="home-title">Audio Log</h1>
-    <p>I’m <a href="{{ site.data.authors.Tone.url }}" target="_blank" rel="author noopener noreferrer">Tone</a>, a deep house DJ and musician in Las Vegas with roots in the Bay Area. I write about the records I play, the music I make in Studio-B and what it takes to keep <a href="https://www.aklein.studio/live" target="_blank" rel="noopener noreferrer">Lounge24 Radio</a> on the air.</p>
+    <p>I’m <a href="{{ site.data.authors.Tone.url }}" target="_blank" rel="author noopener noreferrer">Tone</a>, a DJ and musician based in Las Vegas with Bay Area roots. Deep house is at the heart of what I play, and I’m always digging for sounds from across the underground. I write about the records I play, the music I make in Studio-B, and what it takes to keep <a href="https://www.aklein.studio/live" target="_blank" rel="noopener noreferrer">Lounge24 Radio</a> on the air.</p>
     <div class="home-actions">
       <a class="studio-button studio-button-primary" href="https://www.aklein.studio/mixes" target="_blank" rel="noopener noreferrer">Hear my mixes <span aria-hidden="true">↗</span></a>
       <a class="studio-button" href="#transmissions">Browse posts <span aria-hidden="true">↓</span></a>
