@@ -34,7 +34,7 @@ when it comes to getting music out there, you work with the tools available.
 
 [Listen live on Lounge24 Radio](https://www.aklein.studio/live) or [browse my recorded DJ sets](https://www.aklein.studio/mixes). You can also find me here.
 
-- 🎵 [SoundCloud](https://soundcloud.com/aksf) — mixes and tracks
+- 🎵 [SoundCloud](https://soundcloud.com/tonelv) — mixes and tracks
 - 📺 [YouTube](https://www.youtube.com/@tone-1111) — sets and visual content
 - 🎮 [Twitch](https://www.twitch.tv/t0ne1111) — live DJ streams
 - 🎧 [Kick](https://kick.com/toneonthedecks) — another live stream home

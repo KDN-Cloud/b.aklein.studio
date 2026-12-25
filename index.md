@@ -8,7 +8,7 @@ seo:
   links:
     - https://www.aklein.studio/
     - https://www.aklein.studio/profile
-    - https://soundcloud.com/aksf
+    - https://soundcloud.com/tonelv
     - https://www.youtube.com/@tone-1111
 keywords:
   - deep house DJ

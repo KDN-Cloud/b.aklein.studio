@@ -329,7 +329,7 @@ async function getMixes(env) {
       slug: folder, title, date, displayDate: formatDate(date),
       file: toPublicObjectUrl(audioObject.key),
       cover: coverObject ? toPublicObjectUrl(coverObject.key) : null,
-      soundcloud: "https://soundcloud.com/aksf"
+      soundcloud: "https://soundcloud.com/tonelv"
     });
   }
   mixes.sort((a, b) => (!a.date ? 1 : !b.date ? -1 : b.date.localeCompare(a.date)));
@@ -387,7 +387,7 @@ function renderMixCard(mix) {
         </audio>
         <div class="mix-card__actions">
           <a class="mix-card__action" href="${mix.file}" download>DOWNLOAD</a>
-          <a class="mix-card__action" href="https://soundcloud.com/aksf" target="_blank" rel="noopener noreferrer">SOUNDCLOUD</a>
+          <a class="mix-card__action" href="https://soundcloud.com/tonelv" target="_blank" rel="noopener noreferrer">SOUNDCLOUD</a>
         </div>
       </div>
     </article>`;
