@@ -2,7 +2,7 @@
 layout: default
 title: "TONE // AUDIO_LOG"
 author: Tone
-description: "Practical guides from Tone on Rekordbox Stems and MIDI mapping, DJ gear, and running Lounge24 Radio with AzuraCast, Icecast and AutoDJ."
+description: "Practical guides to Rekordbox Stems, MIDI mapping, AzuraCast, Icecast and AutoDJ from Tone, the Las Vegas DJ behind Lounge24 Radio."
 seo:
   name: "Tone Audio Log"
   links:
