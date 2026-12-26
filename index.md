@@ -2,7 +2,7 @@
 layout: default
 title: "TONE // AUDIO_LOG"
 author: Tone
-description: "Listen to deep house mixes by Tone, a Las Vegas DJ and musician with Bay Area roots. Tour Studio-B, tune in to Lounge24 Radio or get in touch about a set."
+description: "Tone’s Audio Log from Las Vegas covers deep house, underground music, Studio-B and how Lounge24 Radio broadcasts live DJ sets, guest mixes and podcasts."
 seo:
   name: "Tone Audio Log"
   links:

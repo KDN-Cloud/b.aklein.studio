@@ -2,4 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://b.aklein.studio/sitemap.xml
-Host: b.aklein.studio
