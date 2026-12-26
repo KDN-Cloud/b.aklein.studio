@@ -110,4 +110,4 @@ I wrote up the [Lounge24 infrastructure]({% post_url 2026-06-08-lounge24-azuraca
 
 Which brings me back to that last record. Pick the last track on [one of my deep house sets](https://www.aklein.studio/mixes). Imagine you're taking over [the booth in Studio-B]({% post_url 2026-12-19-studio-b-home-dj-setup %}) as it fades out.
 
-**What would you play next?** [Send me the mix title and your pick](mailto:studio@aklein.pro?subject=Lounge24%20next%20record). I'm curious whether you'd keep the groove going or turn the whole night around.
+**What would you play next?** [Send me the mix title and your pick](mailto:studio@aklein.me?subject=Lounge24%20next%20record). I'm curious whether you'd keep the groove going or turn the whole night around.

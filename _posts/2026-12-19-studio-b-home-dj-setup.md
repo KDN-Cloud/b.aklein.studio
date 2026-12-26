@@ -70,4 +70,4 @@ That's how a perfectly reasonable plan to listen back to a DJ set turns into an 
 
 If you want to follow the signal a little farther, here's [how I get a live set from Studio-B onto Lounge24 Radio]({% post_url 2026-12-19-broadcast-live-dj-sets-azuracast-butt %}).
 
-**Is there a transition in one of your sets that you keep going back to?** [Send me the mix and a timestamp](mailto:studio@aklein.pro?subject=Studio-B%20mix%20exchange). Tell me what to listen for in the minute leading up to it.
+**Is there a transition in one of your sets that you keep going back to?** [Send me the mix and a timestamp](mailto:studio@aklein.me?subject=Studio-B%20mix%20exchange). Tell me what to listen for in the minute leading up to it.
