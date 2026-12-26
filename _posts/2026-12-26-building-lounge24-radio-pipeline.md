@@ -3,7 +3,7 @@ layout: studio_post
 toc: true
 title: "What It Took to Get a Guest Mix on Lounge24 Radio"
 date: 2026-12-26 13:00:00 -0800
-last_modified_at: 2026-12-26 13:00:00 -0800
+last_modified_at: 2026-12-26 13:59:00 -0800
 author: Tone
 description: "How I built Lounge24 Radio’s Las Vegas guest workflow for live DJ sets, prerecorded mixes and podcasts, from the first request to AzuraCast airplay."
 image: /assets/images/studio-b-pioneer-dj.webp
@@ -31,11 +31,11 @@ I wanted the confirmation email to answer the question I’d have as a guest. Wh
 
 A booking on the calendar and a mix in Dropbox are two different milestones. I spent a fair bit of time on the space between them. The delivery job checks that the file arriving in Dropbox matches the upload. AzuraCast has to see that same recording in its library and know it fits the slot. Near showtime, the scheduler checks the confirmed booking again and gives the recording its own one-time play. I can hold it for review if I hear something that needs attention.
 
-I ran through those steps with test recordings because a happy-path upload tells me very little about what happens if the file is late or a slot changes. The station also checks that the whole recording aired before it can go into the DJ rotation. The choice to put a mix in the on-demand archive is separate. Podcasts have their own review step before publication.
+I ran through those steps with test recordings to see what happens if a file is late or a slot changes. Once a prerecorded DJ set has aired in full, it can go into the regular rotation under the guest’s airplay permission. The guest makes a separate choice about putting the mix in the on-demand archive. A prerecorded podcast airs once, and if the guest wants it published, I review it before it goes into the podcast feed.
 
 ## What a listener gets out of it
 
-If you’re listening while you cook or working through a late shift, you can leave Lounge24 playing. AutoDJ keeps the stream going between shows. When a guest comes on, you hear the set on the same stream. You can look up the next slot, stick around for it or come back when it starts.
+If you’re listening while you cook or working through a late shift, you can leave Lounge24 playing. AutoDJ keeps the stream going between shows. When a guest comes on, you hear the set on the same stream. You can look up the next slot, stick around for it or come back when it starts. The [station player](https://radio.aklein.studio/public/lounge24_radio) also has a **Join Discord** link under the controls. It opens in a new tab so you can leave the radio going.
 
 Deep house is still what I reach for first. I’m just as curious what somebody else will do with half an hour on the station, whether they bring garage records, jungle or something I haven’t heard before. Getting the handoffs right gives me more time to listen to what comes in.
 
