@@ -3,7 +3,7 @@ layout: studio_post
 toc: true
 title: "Can I Send You a Different Mix? How One Guest Changed Open Decks"
 date: 2026-12-27 09:00:00 -0800
-last_modified_at: 2026-12-27 13:53:00 -0800
+last_modified_at: 2026-12-27 14:32:36 -0800
 open_decks_flows: true
 author: Tone
 description: "A guest wanted to send a new mix. Here’s how I built replacement uploads, full-set calendar checks and booking changes for Lounge24 Radio."
@@ -21,11 +21,11 @@ I’ll happily spend twenty minutes listening to a transition in a guest mix. I 
 
 Then it dawned on me. Every DJ or podcast host who wanted a slot had to give me the same handful of details anyway. What if I asked for them once and let that same request carry the booking all the way through? I’d listen to the mix, talk to the guest and confirm the slot. The form could handle the handoffs to the calendar, the station, Discord and the guest’s inbox.
 
-That was the idea behind [the first version of Open Decks]({% post_url 2026-12-26-building-lounge24-radio-pipeline %}) for [Lounge24 Radio](https://www.aklein.studio/live). It got me from a website submission to a real show. Then a guest asked the most reasonable question in the world. Could he send a different mix for the hour he’d already booked?
+That was the idea behind [the first version of Open Decks]({% post_url 2026-12-26-building-lounge24-radio-pipeline %}) for [Lounge24 Radio](https://www.aklein.studio/live). It got me from a website submission to a real show. Then a guest asked the most reasonable question in the world. Could he send a different mix for the 30-minute slot he’d already booked?
 
-Easy enough, right? I could schedule an hour of radio and make AzuraCast play it at nine on a Saturday night. Swapping the MP3 for that same hour sent me back to my notes. Of all people, I should’ve seen this coming. I’m a DJ. I know how much faith to put in a file called `final.wav`.
+Easy enough, right? I could tell AzuraCast exactly when to play his set. Changing which MP3 it would play sent me back to my notes. Of all people, I should’ve seen this coming. I’m a DJ. I know how much faith to put in a file called `final.wav`.
 
-That one email turned into three improvements. Guests can send a replacement and check a proposed time against the full station schedule. I can move a confirmed booking with the approved recording still attached. Here’s where each decision happens, who gets which email, and how the station knows what to play. Our guest for the walkthrough is **DJ Final Final**, who wants an hour on Friday at 9 p.m. Las Vegas time. The emails and guest-page previews use sample details.
+That one email turned into three improvements. Guests can send a replacement and check a proposed time against the full station schedule. I can move a confirmed booking with the approved recording still attached. Here’s where each decision happens, who gets which email, and how the station knows what to play. For the walkthrough, I made up a DJ called **DJ Final Final** and gave them a full hour on Friday at 9 p.m. Las Vegas time. We’ll need that extra half hour to get into trouble with the calendar. The emails and guest-page previews use sample details.
 
 {% include open-decks-flow.html view="overview" %}
 
@@ -107,7 +107,7 @@ Back to our Saturday booking at 9:30 p.m. Las Vegas time. **Uploads close at 9 p
 
 There are two things called **Prerecorded**. The Dropbox folder holds the files. The AzuraCast playlist lists the DJ mixes eligible for repeat plays. I leave folder-based playlist assignment off, so next week’s mix can sit in the same Dropbox folder and wait for its own slot. Herald waits for a closed play-history entry with the premiere playlist ID and the selected recording’s media ID. It checks that playback started in the first two minutes and ran the length of the file, with a small allowance for crossfade and reporting delay. A verified prerecorded DJ set joins regular rotation **at its existing Dropbox path**. An interrupted set needs a review. A prerecorded podcast gets its scheduled airing and skips DJ rotation.
 
-After a verified broadcast, the guest gets a thank-you with the airtime in Las Vegas. Later spins use that same mix without generating another thank-you. For a live set, Herald waits for AutoDJ to come back and for five minutes to pass after the guest signs off. That gives the DJ a chance to reconnect after a short dropout.
+After a verified broadcast, the guest gets a thank-you with the airtime in Las Vegas. Later spins use that same mix without generating another thank-you. For a live set, Herald waits for AutoDJ to come back and for five minutes to pass after the guest signs off. That gives the DJ a chance to reconnect after a short dropout. If they do, the five minutes start over at the next sign-off. Herald checks about every five minutes, so the thank-you usually goes out five to ten minutes after the final disconnect.
 
 {% include open-decks-flow.html view="after" %}
 
@@ -161,7 +161,13 @@ For the rotation test, I put three files in the same folder. One DJ had an origi
 
 Those little test files caught something else. I’d checked whether an upload ran **over** its slot. A one-minute WAV fit inside an hour just fine. All I had to do was figure out what to play for the other fifty-nine minutes.
 
-For a separate one-minute thank-you rehearsal, I fed the station monitor a completed play of a silent test file. I replayed that same report and checked that the booking service generated exactly one branded email. The rehearsal used simulated station history, calendar and mail transport. I sent myself a labeled copy through Fastmail and confirmed it arrived in Gmail. The next real broadcast will exercise the automated delivery from start to finish.
+For a separate one-minute thank-you rehearsal, I fed the station monitor a completed play of a silent test file. I replayed that same report and checked that the booking service generated exactly one branded email. The rehearsal used simulated station history, calendar and mail transport. I sent myself a labeled copy through Fastmail and confirmed it arrived in Gmail.
+
+Then I went live on Lounge24 with a minute of original music, signed off and let AutoDJ take over. Five minutes later I was refreshing Gmail, wondering who built this thing.
+
+Oh, right.
+
+Herald had checked **31 seconds too early**. On its next pass, nine minutes and forty seconds after I signed off, the mail server accepted the thank-you. I opened it in Gmail. I saw my guest name, my actual sign-off time in Las Vegas and the Open Decks link, all in the Lounge24 design. No attachment. No manual send. Apparently the one part of this process I still do by hand is refreshing my inbox.
 
 I tested all fifteen slot lengths from 30 minutes to four hours in the offline station. Exact matches and files one second either way passed. Files outside that tolerance stayed out of the schedule. The short WAV I used in the first round would get stopped today.
 
