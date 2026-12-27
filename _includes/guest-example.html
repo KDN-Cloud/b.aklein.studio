@@ -36,8 +36,8 @@
     <p class="decks-conflict">That time isn’t available for your full set. Please choose another date or time. Your current booking is unchanged.</p>
     <span class="decks-pill decks-disabled">Send request</span>
   </div>
-  {% when "invite", "schedule", "confirmation", "cancellation" %}
-  <figcaption>Guest email excerpt &nbsp;/&nbsp; {% case include.view %}{% when "invite" %}Replacement invitation{% when "schedule" %}Original confirmation{% when "confirmation" %}New time confirmed{% when "cancellation" %}Booking canceled{% endcase %}</figcaption>
+  {% when "invite", "schedule", "confirmation", "cancellation", "thanks" %}
+  <figcaption>Guest email excerpt &nbsp;/&nbsp; {% case include.view %}{% when "invite" %}Replacement invitation{% when "schedule" %}Original confirmation{% when "confirmation" %}New time confirmed{% when "cancellation" %}Booking canceled{% when "thanks" %}Broadcast complete{% endcase %}</figcaption>
   <div class="decks-mailhead">
     <img src="{{ '/assets/images/studio-mark.webp' | relative_url }}" alt="" width="40" height="40" loading="lazy">
     <span>Tone Studio<br><span>Lounge24 Radio</span></span>
@@ -46,7 +46,7 @@
     </svg>
   </div>
   <div class="decks-window decks-email">
-    <div class="decks-brand">Open Decks / Prerecorded{% if include.view == "cancellation" %} DJ set{% endif %}</div>
+    <div class="decks-brand">Open Decks / {% if include.view == "thanks" %}Broadcast complete{% else %}Prerecorded{% if include.view == "cancellation" %} DJ set{% endif %}{% endif %}</div>
     {% case include.view %}
     {% when "invite" %}
     <strong class="decks-title">Upload a replacement mix</strong>
@@ -84,6 +84,15 @@
     <div class="decks-detail">
       <b class="decks-brand">Add to calendar</b>
       <p>Update your saved event to the new time above. Check for a duplicate if you import the attached .ics file.</p>
+    </div>
+    {% when "thanks" %}
+    <strong class="decks-title">Thanks for mixing with us</strong>
+    <p>Hey DJ Final Final,</p>
+    <p>Your prerecorded DJ set aired on Lounge24 Radio. Thanks for sharing your sound with our listeners. We’d love to have you back on the decks.</p>
+    <span class="decks-pill">Open Decks guest form</span>
+    <div class="decks-detail">
+      <b class="decks-brand">On air · Las Vegas</b>
+      <p>Jan 16, 2027, 9:30 – 10:30 PM</p>
     </div>
     {% endcase %}
   </div>
