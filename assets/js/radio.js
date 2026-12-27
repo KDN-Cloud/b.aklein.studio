@@ -5,6 +5,7 @@ layout: null
 (() => {
   const bar = document.querySelector(".radio");
   const audio = bar.querySelector("audio");
+  const meter = window.lounge24Meter?.(audio, "blog");
   const play = bar.querySelector(".radio-play");
   const size = bar.querySelector(".radio-size");
   const volume = bar.querySelector("input");
@@ -253,6 +254,7 @@ layout: null
     setResumePending(false);
     ++attempt;
     clearTimeout(timeout);
+    meter?.stop();
     setIntent(false);
     bar.classList.remove("is-playing");
     audio.pause();
@@ -397,6 +399,7 @@ layout: null
 
   function onPlaying(returned) {
     if (!intent || audio.paused) return;
+    meter?.playing();
     clearTimeout(timeout);
     message("");
     bar.classList.add("is-playing");

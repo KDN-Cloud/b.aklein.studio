@@ -66,6 +66,7 @@
     </div>
   </footer>
   {% include radio.html %}
+  <script defer src="https://www.aklein.studio/assets/js/radio-meter.js?v=20261227a"></script>
   {% assign scripts = "post,comments,back-to-top,radio-link,radio,listening" | split: "," %}
   {% for script in scripts %}
     <script defer src="{{ '/assets/js/' | append: script | append: '.js' | relative_url }}{% if site.github.build_revision %}?v={{ site.github.build_revision }}{% endif %}"></script>
