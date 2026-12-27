@@ -9,6 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Rajdhani:wght@600;700&amp;family=Share+Tech+Mono&amp;display=swap">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}{% if site.github.build_revision %}?v={{ site.github.build_revision }}{% endif %}">
+  {% if page.open_decks_flows %}
+  <link rel="stylesheet" href="{{ '/assets/css/open-decks-flow.css' | relative_url }}{% if site.github.build_revision %}?v={{ site.github.build_revision }}{% endif %}">
+  {% endif %}
   {% if site.google_analytics and jekyll.environment == 'production' %}
     {% include google-analytics.html %}
   {% endif %}

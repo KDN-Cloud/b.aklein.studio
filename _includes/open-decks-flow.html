@@ -1,0 +1,32 @@
+{% assign flow = site.data.open_decks_flows[include.view] %}
+<figure class="decks-flow" aria-labelledby="decks-{{ include.view }}-title">
+  <figcaption>
+    <strong id="decks-{{ include.view }}-title">{{ flow.title | escape }}</strong>
+    <span>{{ flow.caption | escape }}</span>
+  </figcaption>
+  <ol class="decks-flow-steps" start="0" role="list">
+    {% for step in flow.steps %}
+    <li class="decks-flow-card decks-flow-{{ step[0] }}">
+      <div class="decks-flow-owner"><span class="decks-flow-number" aria-hidden="true">{{ forloop.index0 }}</span>{{ step[1] | escape }}</div>
+      <strong>{{ step[2] | escape }}</strong>
+      <p>{{ step[3] | escape }}</p>
+    </li>
+    {% endfor %}
+  </ol>
+  {% if flow.outcomes %}
+  <ul class="decks-flow-outcomes" aria-label="Replacement decisions">
+    {% for outcome in flow.outcomes %}
+    <li class="decks-flow-{{ outcome[0] }}"><strong>{{ outcome[1] | escape }}</strong>{{ outcome[2] | escape }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% if flow.timeline %}
+  <ul class="decks-flow-timeline" aria-label="Comparison of proposed and booked times">
+    {% for window in flow.timeline %}
+    <li class="decks-flow-{{ window[0] }}">
+      <span class="decks-flow-window" style="--begin: {{ window[3] }}; --end: {{ window[4] }}"><strong>{{ window[1] | escape }}</strong>{{ window[2] | escape }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</figure>

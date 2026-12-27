@@ -3,7 +3,8 @@ layout: studio_post
 toc: true
 title: "Can I Send You a Different Mix? How One Guest Changed Open Decks"
 date: 2026-12-27 09:00:00 -0800
-last_modified_at: 2026-12-27 09:48:00 -0800
+last_modified_at: 2026-12-27 13:49:00 -0800
+open_decks_flows: true
 author: Tone
 description: "A guest wanted to send a new mix. Here’s how I built replacement uploads, full-set calendar checks and booking changes for Lounge24 Radio."
 image: /assets/images/studio-b-pioneer-dj.webp
@@ -24,7 +25,9 @@ Of all people, I should’ve seen this coming. I’m a DJ. I know how much faith
 
 When I [built the first version of Open Decks]({% post_url 2026-12-26-building-lounge24-radio-pipeline %}), I’d thought through everything from requesting a slot to getting a thank-you after the show. That guest got me thinking about what happens in between. If I can change the mix and keep the time, why can’t I change the time and keep the mix? And how do I know the whole thing will fit on another night?
 
-That one email turned into three changes to Open Decks. Guests can send a replacement, check another date against the full station schedule and move a confirmed booking with the recording still attached. I’ll walk through the whole booking with **DJ Final Final**, a fictional guest who wants an hour on Friday at 9 p.m. Las Vegas time. The email and guest page excerpts use sample data.
+That one email turned into three changes to Open Decks. Guests can send a replacement and check another date against the full station schedule. I can move the confirmed booking with the recording still attached. I’ll walk through the whole booking with **DJ Final Final**, a fictional guest who wants an hour on Friday at 9 p.m. Las Vegas time. The email and guest page excerpts use sample data.
+
+{% include open-decks-flow.html view="overview" %}
 
 ## Start by booking a slot
 
@@ -50,6 +53,8 @@ Choose **Upload replacement mix**, then **Send verification code**. Enter the si
 
 That word *received* matters. **Your original stays selected until I approve the replacement.** If the upload quits at 98%, the new recording runs short or long, or we miss the review deadline, you’ve still got the first take. For a 9 p.m. set, finish uploading **before 8:30 p.m.** My review window closes at **8:50 p.m.** If you’d like me to listen to an hour of music, give me a little more than twenty minutes.
 
+{% include open-decks-flow.html view="replacement" %}
+
 The guest page runs on a Cloudflare Worker at **guest.aklein.studio**. Your browser splits the audio into 8 MiB pieces for temporary storage in Cloudflare R2. **Herald**, the server that runs Lounge24, streams the new take into Dropbox under its own filename. It verifies the byte count and content hash, then waits for **AzuraCast** to index that exact recording. Herald checks both the full file length and the time AzuraCast expects it to play, with **one second of leeway either way**. That applies to first takes and replacements. If the station still lacks a usable duration after 15 minutes, Herald flags the file for me to check.
 
 Once the new file passes those checks, I get a review email in Open Decks. I can listen to the replacement and compare it with the original. When I approve it, the Worker checks the revision I reviewed and the fingerprints of both recordings. It saves the new selection and its radio permission together. If I’ve placed a hold on the recording, I release that separately. Herald’s scheduler follows the approved selection. Sorting a folder by “Date Modified” and hoping for the best was never going to work for a guy with three final mixes.
@@ -61,6 +66,8 @@ A few days later, DJ Final Final needs Saturday instead. Go back to the **bookin
 Start with **View station calendar**. The shows on the [public schedule](https://www.aklein.studio/live#calendar) are already booked. Then choose **Request a date or time change**. Pick the date, hour, minute and AM or PM on your device. The guest page shows you what that works out to here in Las Vegas.
 
 Say you’re in New York and pick Saturday at 11:30 p.m. That’s 8:30 p.m. in Vegas. The decks are free at 8:30, but somebody else has 9 to 9:30. Check just the start time and thirty minutes into your set I’ve got two DJs on one station. I’m all for a surprise back-to-back, but I’d like both DJs to know about it.
+
+{% include open-decks-flow.html view="availability" %}
 
 {% include guest-example.html view="conflict" %}
 
@@ -75,6 +82,8 @@ You can keep editing right there. Try **12:30 a.m. Sunday in New York**. That’
 Tap **Send request** and the service checks the hour again, then emails me the exact time you chose in my Open Decks inbox. The request comes with both the current window and the proposed window. I can open the booking with that new time already filled in, right down to the minute. Nobody has to copy a date from an email and remember that Sunday for you is still Saturday for me.
 
 **Friday stays yours until I confirm Saturday.** A request doesn’t reserve the new time. If another show gets in first, the final availability check catches it and I can email you another invitation to pick a time. For a move, both start times need to be more than 30 minutes away. If a file’s still transferring, let it finish first.
+
+{% include open-decks-flow.html view="move" %}
 
 {% include guest-example.html view="confirmation" %}
 
@@ -98,11 +107,31 @@ Back to our Saturday booking at 9:30 p.m. Las Vegas time. **Uploads close at 9 p
 
 There are two things called **Prerecorded**. The Dropbox folder holds the files. The AzuraCast playlist lists the DJ mixes eligible for repeat plays. I leave folder-based playlist assignment off, so next week’s mix can sit in the same Dropbox folder and wait for its own slot. Herald waits for a closed play-history entry with the premiere playlist ID and the selected recording’s media ID. It checks that playback started in the first two minutes and ran the length of the file, with a small allowance for crossfade and reporting delay. A verified prerecorded DJ set joins regular rotation **at its existing Dropbox path**. An interrupted set needs a review. A prerecorded podcast gets its scheduled airing and skips DJ rotation.
 
-After a verified broadcast, the guest gets a thank-you with the airtime in Las Vegas. Later spins use that same mix without generating another thank-you.
+After a verified broadcast, the guest gets a thank-you with the airtime in Las Vegas. Later spins use that same mix without generating another thank-you. For a live set, Herald waits for AutoDJ to come back and for five minutes to pass after the guest signs off. That gives the DJ a chance to reconnect after a short dropout.
+
+{% include open-decks-flow.html view="after" %}
 
 {% include guest-example.html view="thanks" %}
 
 With **Radio only**, you might catch the mix again when Lounge24 plays it. The on-demand player requires your separate opt-in and a recording that passes the post-airplay checks. An eligible DJ mix appears with your name, genre, date and running time beside a little black record with a green L24 label. An opted-in podcast has a separate review before it appears on the selected show’s feed. [Guest Mix Archive](https://www.aklein.studio/guest-mixes)
+
+## How the two Lounge24 Discord bots fit in
+
+Once I confirm a slot, I want listeners to know when to tune in and where to talk. Those are two different jobs. Otherwise the bot that tells everybody “show starts in thirty” is also the bot that has to decide which bassline jokes belong on my website. I gave each job its own app.
+
+{% include open-decks-flow.html view="discord" %}
+
+### Lounge24 Events gets the word out
+
+A Cloudflare Worker checks the public Tone Cal feed and AzuraCast once a minute. A confirmed slot can get a **Confirmed on Lounge24** card in **#events-and-open-decks**, a Discord event with an **Interested** button and a reminder in the last 30 minutes. Discord displays the time in each listener’s time zone. The event links back to Studio Live.
+
+The calendar tells the bot what’s booked. AzuraCast tells it what’s playing. The bot waits for the live encoder or the matching prerecorded premiere to start before sending **Listen live**, and keeps a receipt so the next poll can’t announce the same show again. I like an entrance. One is plenty. The calendar and public cards carry the show name, airtime and listening links. Guest email, verification and upload links stay in the private booking service.
+
+### Lounge24 On-air Chat lets listeners choose what to share
+
+Listeners talk in **#live-radio** on Discord. Anyone who wants a line to appear on [Studio Live’s On-air Chat](https://www.aklein.studio/live#on-air-chat) starts that message with **@Lounge24 On-air Chat**. The `/on-air-chat` command gives the instructions in a private reply.
+
+A separate Cloudflare Worker reads the opt-in messages from that channel. The website shows the shared text and time. Discord usernames, attachments and embeds stay in Discord. Remove the mention or delete the message and the line drops out on a later refresh. Guests and listeners can follow along on the site and jump into Discord whenever they want to join the conversation.
 
 ## Keep a recovery copy and clear out test files
 
@@ -127,6 +156,8 @@ I canceled the test before airtime, checked that the public listing disappeared 
 For the rotation test, I put three files in the same folder. One DJ had an original and an approved replacement. The other DJ had a set booked for later. After the first simulated premiere, the rotation playlist contained exactly one file, the approved replacement. I then tried giving the second DJ a play-history entry from the wrong playlist. The second mix joined rotation only after its own premiere playlist showed a complete play of that exact recording.
 
 Those little test files caught something else. I’d checked whether an upload ran **over** its slot. A one-minute WAV fit inside an hour just fine. All I had to do was figure out what to play for the other fifty-nine minutes.
+
+For a separate one-minute thank-you rehearsal, I fed the station monitor a completed play of a silent test file. I replayed that same report and checked that the booking service generated exactly one branded email. The rehearsal used simulated station history, calendar and mail transport. I sent myself a labeled copy through Fastmail and confirmed it arrived in Gmail. The next real broadcast will exercise the automated delivery from start to finish.
 
 I tested all fifteen slot lengths from 30 minutes to four hours in the offline station. Exact matches and files one second either way passed. Files outside that tolerance stayed out of the schedule. The short WAV I used in the first round would get stopped today.
 

@@ -1,0 +1,121 @@
+.decks-flow {
+  margin: 1.75rem 0;
+  padding: clamp(.8rem, 3vw, 1.35rem);
+  border: 1px solid #39464a;
+  border-radius: 1.1rem;
+  background: linear-gradient(142deg, #182324, #111619 65%);
+  color: #f4f8f7;
+  line-height: 1.45;
+}
+
+.decks-flow figcaption {
+  margin: 0 0 1rem;
+  color: #c1d0cf;
+  font-size: .95rem;
+}
+
+.decks-flow figcaption strong {
+  display: block;
+  margin-bottom: .3rem;
+  font-size: 1.25rem;
+  color: #fff;
+}
+
+.decks-flow :is(ol, ul) {
+  display: grid;
+  gap: .65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.decks-flow-steps {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+
+.decks-flow .decks-flow-outcomes,
+.decks-flow .decks-flow-timeline {
+  margin-top: .85rem;
+}
+
+.decks-flow-outcomes {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+.decks-flow-guest { --flow-accent: #7bffbe; --flow-panel: #172c25; }
+.decks-flow-studio { --flow-accent: #8ed4ff; --flow-panel: #1b2b38; }
+.decks-flow-station { --flow-accent: #d9baff; --flow-panel: #30253b; }
+.decks-flow-guard { --flow-accent: #ffcf86; --flow-panel: #382b20; }
+
+.decks-flow .decks-flow-card,
+.decks-flow .decks-flow-outcomes li,
+.decks-flow .decks-flow-window {
+  box-sizing: border-box;
+  margin: 0;
+  padding: .7rem .8rem;
+  border-inline-start: 3px solid var(--flow-accent);
+  border-radius: .6rem;
+  background: var(--flow-panel);
+}
+
+.decks-flow-owner {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  margin-bottom: .45rem;
+  color: var(--flow-accent);
+  font: 700 .8rem/1.25 ui-monospace, monospace;
+}
+
+.decks-flow-number {
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.decks-flow-card strong,
+.decks-flow-outcomes strong,
+.decks-flow-window strong {
+  display: block;
+  color: #fff;
+}
+
+.decks-flow-card p {
+  margin: .25rem 0 0;
+  color: #d3dfde;
+  font-size: .875rem;
+}
+
+.decks-flow .decks-flow-timeline li {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  border-radius: .65rem;
+  background: repeating-linear-gradient(to right, #3c4d51 0 1px, #11191b 1px 25%);
+}
+
+.decks-flow-window {
+  grid-column: var(--begin) / var(--end);
+  font-size: .875rem;
+}
+
+@media (max-width: 520px) {
+  .decks-flow .decks-flow-timeline li {
+    display: block;
+    background: none;
+  }
+
+  .decks-flow-window { display: block; }
+}
+
+@media (min-width: 680px) {
+  .decks-toc .post-toc-list {
+    columns: 2;
+    column-gap: 2.4rem;
+  }
+
+  .decks-toc li { break-inside: avoid; }
+}

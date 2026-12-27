@@ -1,5 +1,5 @@
-<aside class="post-toc is-empty" data-toc-root="#post-body" aria-label="Table of contents">
-  <div class="post-toc-title">[ jump_to ]</div>
+<aside class="post-toc is-empty{% if page.open_decks_flows %} decks-toc{% endif %}" data-toc-root="#post-body" aria-label="Table of contents">
+  <div class="post-toc-title">{% if page.open_decks_flows %}Contents{% else %}[ jump_to ]{% endif %}</div>
   <nav class="post-toc-nav">
     <ul class="post-toc-list"></ul>
   </nav>
