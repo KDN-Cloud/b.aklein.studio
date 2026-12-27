@@ -1,0 +1,99 @@
+---
+layout: studio_post
+toc: true
+title: "Can I Send You a Different Mix? How One Guest Changed Open Decks"
+date: 2026-12-27 09:00:00 -0800
+author: Tone
+description: "A guest wanted to send a new mix. Here’s how I built replacement uploads, full-set calendar checks and booking changes for Lounge24 Radio."
+image: /assets/images/studio-b-pioneer-dj.webp
+tags:
+  - open-decks
+  - lounge24
+  - guest-dj
+  - azuracast
+  - self-hosted-radio
+  - cloudflare-workers
+---
+
+A guest on [Lounge24 Radio](https://www.aklein.studio/live) wanted to replace a mix he’d already uploaded. Easy enough, right?
+
+I could give you an hour on the radio, get your set into AzuraCast and have it play at nine o’clock on a Saturday night. Ask me how to send a different MP3 for that same hour and suddenly I had to think about it.
+
+Of all people, I should’ve seen this coming. I’m a DJ. I know how much faith to put in a file called `final.wav`.
+
+When I [built the first version of Open Decks]({% post_url 2026-12-26-building-lounge24-radio-pipeline %}), I’d thought through everything from requesting a slot to getting a thank-you after the show. That guest got me thinking about what happens in between. If I can change the mix and keep the time, why can’t I change the time and keep the mix? And how do I know the whole thing will fit on another night?
+
+That one email turned into three changes to Open Decks. I’ll walk you through them with **DJ Final Final**, a fictional guest booked for an hour on Friday at 9 p.m. Las Vegas time. The email and guest page excerpts below are examples. The working links stay in your inbox.
+
+## 1. Send a new mix without losing the first one
+
+If you’ve already uploaded your set, **reply to your confirmation and ask me for a replacement link**. I’ll send a separate invitation to the email address you booked with. You keep your slot.
+
+{% include guest-example.html view="invite" %}
+
+Choose **Upload replacement mix**, then **Send verification code**. Enter the six digits from the next email on the guest page, pick your file and confirm I can play it on the radio. You can send WAV, AIFF, FLAC or MP3 straight from your browser. You don’t need a Dropbox account.
+
+{% include guest-example.html view="receipt" %}
+
+That word *received* matters. **Your original stays selected until I approve the replacement.** If the upload quits at 98%, the new recording runs long or we miss the review deadline, you’ve still got the first take. For a 9 p.m. set, finish uploading **before 8:30 p.m.** My review window closes at **8:50 p.m.** If you’d like me to listen to an hour of music, give me a little more than twenty minutes.
+
+The guest page runs on a Cloudflare Worker at **guest.aklein.studio**. Your browser splits the audio into 8 MiB pieces for temporary storage in Cloudflare R2. **Herald**, the server that runs Lounge24, streams the new take into Dropbox under its own filename. It verifies the byte count and content hash, then waits for **AzuraCast** to find that exact recording in its library and report how long it runs.
+
+Both takes can sit side by side in Dropbox. When I approve a replacement, the Worker checks the revision I reviewed and the fingerprints of both recordings. It saves the new selection and the permission to air it together. Herald’s scheduler follows that selection. Sorting a folder by “Date Modified” and hoping for the best was never going to work for a guy with three final mixes.
+
+One detail you’d never guess from the public schedule is how late the station creates the playlist. For that Friday show, Herald starts its final checks at 8:50 p.m. It checks the calendar again, verifies the selected file against Dropbox and makes sure it has permission to play. If everything checks out, AzuraCast gets a one-track playlist with a **one-minute start window** at 9 p.m. That minute tells the station when to start. The whole mix gets to play.
+
+## 2. Find a slot that fits the whole set
+
+A few days later, DJ Final Final needs Saturday instead. Go back to the **booking confirmation** for this one. Under the big green button, live and prerecorded guests both get the same two calendar options.
+
+{% include guest-example.html view="schedule" %}
+
+Start with **View station calendar**. The shows on the [public schedule](https://www.aklein.studio/live#calendar) are already booked. Then choose **Request a date or time change**. Pick the date, hour, minute and AM or PM on your device. The guest page shows you what that works out to here in Las Vegas.
+
+Say you’re in New York and pick Saturday at 11:30 p.m. That’s 8:30 p.m. in Vegas. The decks are free at 8:30, but somebody else has 9 to 9:30. Check just the start time and thirty minutes into your set I’ve got two DJs on one station. I’m all for a surprise back-to-back, but I’d like both DJs to know about it.
+
+{% include guest-example.html view="conflict" %}
+
+The picker converts your choice to UTC. The Worker looks up your booked duration and asks **Fastmail**, where I keep the station calendar, for every event that overlaps that hour. It uses a [CalDAV time-range query](https://www.rfc-editor.org/rfc/rfc4791.html#section-9.9) and leaves your own booking out of the results. That last detail means you can slide your set fifteen minutes later without getting turned down because you’re already on the schedule.
+
+I also had to account for somebody scrolling through times faster than Fastmail can answer. If you change the hour while a check is running, the picker ignores the old answer. A green light for 9:30 can’t accidentally clear 8:30.
+
+You can keep editing right there. Try **12:30 a.m. Sunday in New York**. That’s **9:30 p.m. Saturday in Vegas**, right when the other show ends. If the next hour is free, **Send request** lights up. So far you haven’t sent me a single email.
+
+## 3. Move the booking and take the music with you
+
+Tap **Send request** and the service checks the hour again, then emails me the exact time you chose. I get it already filled in, right down to the minute. Nobody has to copy a date from an email and remember that Sunday for you is still Saturday for me.
+
+**Friday stays yours until I confirm Saturday.** A request doesn’t reserve the new time. If another show gets in first, the final availability check catches it and I can email you another invitation to pick a time. For a move, both start times need to be more than 30 minutes away. If a file’s still transferring, let it finish first.
+
+{% include guest-example.html view="confirmation" %}
+
+I wanted to be able to unplug the network at the worst possible moment and still know which night you’re playing. Before it edits the calendar, the Worker saves the proposed move in a Cloudflare Durable Object. That gives the booking a record of what we were trying to do, even if the Worker restarts.
+
+Fastmail gives each version of the event a tag called an **ETag**. The Worker sends that tag back in an [If-Match header](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1) when it updates the same event. If the event has changed since we read it, the edit stops. If Fastmail saves Saturday and the reply gets lost on the way back, the Worker reads the event again to find out which time stuck. That’s a much nicer problem to solve than figuring out how I booked you twice.
+
+The event keeps its ID and gets a new revision number. Your approved recording, set length and archive choice stay with the booking. **Use the newest email** and update any copy you saved in your calendar app. If you’re [playing live]({% post_url 2026-12-19-broadcast-live-dj-sets-azuracast-butt %}), Herald sets up your new broadcast window. Choose **Get my broadcast login** in the new email, verify your code and save the login when you reveal it. If you’ve already sent a recording, you’re done. No second form, no second upload.
+
+## I booked the most difficult guest I could find
+
+Me.
+
+I used my studio Gmail address as the guest and published a temporary booking on the real Lounge24 calendar. I made two different one-minute test recordings with **exactly the same file size**. If I’d accidentally taught the station to identify a mix by its size, this was going to be a very short test.
+
+1. **Replacement audio.** I sent the invitation, went through email verification and uploaded the second recording. After delivery I checked which recording the station would use. Still the first one. I approved the replacement and checked again. This time it was the second.
+2. **Calendar conflicts.** I picked a slot somebody already had, then tried one that overlapped by fifteen minutes. The picker stopped both. A start time right at the end of the other show passed. I also checked that the entire warning was readable on a 320-pixel-wide screen.
+3. **The move.** I requested a different open day and confirmed it. The public listing moved once, the updated confirmation arrived in Gmail and the approved replacement was still attached to the booking.
+
+I canceled the test before airtime, checked that the public listing disappeared and made sure the old review link had closed. I tested playout separately with simulated shows in an offline copy of the station software. As tempting as it was to premiere sixty seconds of test tone on a station run by a guy named Tone, I spared you.
+
+## What I learned
+
+- **Keep the last good take.** Getting a file into Dropbox, finding it in AzuraCast and choosing it for air are three separate things. A guest deserves to know which one just happened.
+- **Book the last minute, too.** The easiest conflict to miss is the one that starts halfway through somebody’s set.
+- **Read the calendar before you try again.** Losing a reply can mean the booking already moved. A second write is a lousy way to find out.
+- **Sit on the other side of your own inbox.** I knew where every link went. Then I opened the emails as a guest and realized how much I was expecting somebody else to know.
+
+To the guest who asked about sending another mix, thank you. You gave me a reason to go back and fix three things I’d missed. I hope you kept the first take, too. Sometimes you go back and realize you liked that blend better the first time.
+
+[Book a set on Open Decks](https://www.aklein.studio/broadcast#request-a-slot). Keep that confirmation email handy.

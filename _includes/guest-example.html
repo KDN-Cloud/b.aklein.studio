@@ -1,0 +1,82 @@
+{% comment %}Static excerpts. Never embed a private guest link, live form or real booking here.{% endcomment %}
+<figure class="decks-example">
+  {% case include.view %}
+  {% when "receipt" %}
+  <figcaption>Guest preview &nbsp;/&nbsp; Upload receipt</figcaption>
+  <div class="decks-window">
+    <div class="decks-brand">Lounge24 Radio / Open Decks</div>
+    <span class="decks-tick" aria-hidden="true">✓</span>
+    <strong class="decks-title">Replacement received</strong>
+    <p>DJ Final Final · 60 min<br>Jan 15, 2027, 9:00 PM (Las Vegas)</p>
+    <span class="decks-calendar">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-10 5h4m-2-2v4"/></svg>
+      Add to calendar <span aria-hidden="true">⌄</span>
+    </span>
+    <p class="decks-link">Request a date or time change</p>
+    <p>Radio only. No on-demand publication.</p>
+    <p class="decks-result">Your replacement is waiting for studio review. Your current recording stays selected until we approve the new one.</p>
+  </div>
+  {% when "conflict" %}
+  <figcaption>Guest preview &nbsp;/&nbsp; A time that overlaps</figcaption>
+  <div class="decks-window">
+    <div class="decks-brand">Lounge24 Radio / Open Decks</div>
+    <strong class="decks-title">Request a date or time change</strong>
+    <p class="decks-link">View station calendar ↗</p>
+    <p>Current slot · Jan 15, 2027, 9:00 PM (Las Vegas)</p>
+    <b>Preferred date</b>
+    <div class="decks-value">01/16/2027<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg></div>
+    <b>Preferred time</b>
+    <div class="decks-time">
+      <div>Hour<span class="decks-value">11</span></div>
+      <div>Minute<span class="decks-value">30</span></div>
+      <div>AM or PM<span class="decks-value">PM</span></div>
+    </div>
+    <p>Your local time · New York</p>
+    <p class="decks-result">Las Vegas · Sat, Jan 16, 2027, 8:30 PM PST</p>
+    <p class="decks-conflict">That time isn’t available for your full set. Please choose another date or time. Your current booking is unchanged.</p>
+    <span class="decks-pill decks-disabled">Send request</span>
+  </div>
+  {% when "invite", "schedule", "confirmation" %}
+  <figcaption>Guest email excerpt &nbsp;/&nbsp; {% case include.view %}{% when "invite" %}Replacement invitation{% when "schedule" %}Original confirmation{% when "confirmation" %}New time confirmed{% endcase %}</figcaption>
+  <div class="decks-mailhead">
+    <img src="{{ '/assets/images/studio-mark.webp' | relative_url }}" alt="" width="40" height="40" loading="lazy">
+    <span>Tone Studio<br><span>Lounge24 Radio</span></span>
+    <svg aria-hidden="true" width="84" height="40" viewBox="0 0 84 40" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+      <path d="M2 17v6m5-9v12m5-15v18m5-14v9m5-16v24m5-28v32m5-24v16m5-13v10m5-16v23m5-30v36m5-31v26m5-18v11m5-15v17m5-20v23m5-17v12m5-10v8m5-6v4"/>
+    </svg>
+  </div>
+  <div class="decks-window decks-email">
+    <div class="decks-brand">Open Decks / Prerecorded</div>
+    {% case include.view %}
+    {% when "invite" %}
+    <strong class="decks-title">Upload a replacement mix</strong>
+    <p>Hi DJ Final Final,</p>
+    <p>Your booked time is still Friday, January 15, 2027, 9:00 – 10:00 PM (Las Vegas). Use the link below to send your new mix.</p>
+    <span class="decks-pill">Upload replacement mix</span>
+    <p class="decks-note">Finish uploading by Jan 15, 2027, 8:30 PM PST (30 minutes before airtime).</p>
+    <p class="decks-copy">On the upload page, choose “Send verification code”. Then enter the six-digit code from your email and upload the file. Your current recording stays selected until we review and approve your replacement.</p>
+    {% when "schedule" %}
+    <strong class="decks-title">Your prerecorded DJ set is confirmed</strong>
+    <p>Hi DJ Final Final,</p>
+    <p>You’re booked for Friday, January 15, 2027, 9:00 – 10:00 PM (Las Vegas).</p>
+    <span class="decks-pill">Upload my mix</span>
+    <p class="decks-note">Finish uploading before Jan 15, 2027, 8:30 PM PST (30 minutes before airtime). Check delivery here until Jan 15, 2027, 9:00 PM PST.</p>
+    <span class="decks-pill decks-secondary">View station calendar</span>
+    <p class="decks-note">Need another time? Check the calendar first. Listed times are already booked.</p>
+    <span class="decks-pill decks-secondary">Request a date or time change</span>
+    <p class="decks-note">Pick a time and send your request. We’ll check availability. Your current booking stays in place until we confirm the change.</p>
+    {% when "confirmation" %}
+    <strong class="decks-title">Your prerecorded DJ set has a new time</strong>
+    <p>Hi DJ Final Final,</p>
+    <p>You’re booked for Saturday, January 16, 2027, 9:30 – 10:30 PM (Las Vegas).</p>
+    <span class="decks-pill">View recording receipt</span>
+    <p class="decks-note">Your recording stays with this booking. No new upload is needed.</p>
+    <p class="decks-copy">Use this email instead of the earlier confirmation. The old access links have expired. Keep your receipt private.</p>
+    <div class="decks-detail">
+      <b class="decks-brand">Add to calendar</b>
+      <p>Update your saved event to the new time above. Check for a duplicate if you import the attached .ics file.</p>
+    </div>
+    {% endcase %}
+  </div>
+  {% endcase %}
+</figure>

@@ -601,3 +601,117 @@ html.radio-ready {
 .is-mini .radio-open, .is-mini .radio-resume, .is-mini .radio-details, .is-mini .radio-volume, .is-mini .radio-feedback, .is-mini .radio-play span { display: none; }
 .is-mini .radio-size svg { transform: rotate(180deg); }
 @media print { .radio, .back-to-top { display: none; } .radio-ready body { padding-bottom: 0; } }
+
+/* Read-only guest examples in the Open Decks post. */
+.decks-example {
+  max-width: 34rem;
+  margin: 2rem auto;
+  font: 1rem/1.55 system-ui, sans-serif;
+  color: #c7d3ca;
+}
+.decks-example figcaption {
+  text-wrap: balance;
+  margin: 0 0 .65rem;
+  color: var(--muted);
+  font: .92rem/1.4 var(--mono);
+}
+.decks-window {
+  padding: clamp(1rem, 4vw, 2.25rem);
+  border: 1px solid #314637;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #122019, #111513 60%);
+}
+.decks-window p { margin: 1rem 0; }
+.decks-window p:last-child { margin-bottom: 0; }
+.decks-brand {
+  color: #4be777;
+  font: 700 .75rem/1.5 monospace;
+  text-transform: uppercase;
+  letter-spacing: .125rem;
+  margin-bottom: 1rem;
+}
+.decks-title {
+  text-wrap: balance;
+  display: block;
+  font: 750 clamp(1.45rem, 4vw, 2rem)/1.15 system-ui, sans-serif;
+  color: #f1f5f2;
+}
+.decks-tick {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: #102d1d;
+  color: #62ef94;
+  border: 1px solid #328953;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+.decks-calendar, .decks-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  border-radius: 12px;
+  padding: .65rem .95rem;
+  color: #80f4a8;
+  background: #10291b;
+  border: 1px solid #398b57;
+  font-weight: 650;
+}
+.decks-link { color: #8af1ad; text-decoration: underline; text-underline-offset: .2em; }
+.decks-result { color: #8af1ad; }
+.decks-conflict { color: #ffcead; }
+.decks-value {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #101b14;
+  border: 1px solid #496655;
+  border-radius: 10px;
+  padding: .6rem;
+  margin: .35rem 0 1rem;
+  min-height: 46px;
+  color: #f4faf5;
+}
+.decks-time {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .5rem;
+  font-size: .875rem;
+  font-weight: 600;
+  margin-top: .5rem;
+}
+.decks-time .decks-value { margin-bottom: 0; font-weight: 400; }
+.decks-time .decks-value::after {
+  content: "";
+  border: solid #a6efba;
+  border-width: 0 2px 2px 0;
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+}
+.decks-email { padding: 1.4rem 1.2rem; background: #131915; color: #d7e3dc; font: 1rem/1.5 Arial, sans-serif; }
+.decks-email .decks-title { font: 700 clamp(1.35rem, 4vw, 1.68rem)/1.22 Arial, sans-serif; }
+.decks-pill { border: 0; border-radius: 28px; background: #23e674; color: #041208; }
+.decks-disabled { background: #2b9856; color: #05140a; }
+
+.decks-mailhead {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  color: #fff;
+  font: 700 .875rem/1.5 monospace;
+  text-transform: uppercase;
+  letter-spacing: .1rem;
+  margin: 1rem 0;
+}
+.decks-mailhead img { background: #000; padding: 4px; }
+.decks-mailhead span span, .decks-email .decks-brand { color: #32ed82; font-size: .75rem; }
+.decks-mailhead svg { color: #23e674; margin-left: auto; width: min(23%, 84px); }
+.decks-email .decks-pill { text-wrap: balance; padding: .8rem 1rem; font: 700 .94rem/1.35 Arial, sans-serif; text-align: center; }
+.decks-secondary { background: #e5f8eb; }
+.decks-email .decks-note { margin-top: .5rem; color: #b8c8bf; font-size: .85rem; }
+.decks-copy { font-size: .9rem; }
+.decks-detail { border-top: 1px solid #344138; padding-top: 1rem; font-size: .94rem; }
+.decks-detail p { margin-top: .25rem; }
