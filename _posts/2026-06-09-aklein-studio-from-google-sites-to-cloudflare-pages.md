@@ -31,6 +31,8 @@ Google Sites had been the home of aklein.studio for longer than I care to admit.
 
 The platform debt had been building for a while. I kept telling myself I would migrate it eventually. Eventually finally arrived.
 
+I wrote this about the original move to Cloudflare Pages. Today the Studio’s static pages ship as a reviewed Cloudflare Worker release with a separate preview. The radio still comes from AzuraCast. Here’s [how I added the guest booking and broadcast flow]({% post_url 2026-12-26-building-lounge24-radio-pipeline %}) after that first move.
+
 ## Starting From Zero
 
 The brief I gave myself was simple. Dark terminal aesthetic. Monospace typography. Green accent color. Fast. No frameworks, no build pipeline, no npm install. Just HTML, CSS, and vanilla JavaScript deployed as a static site on Cloudflare Pages.

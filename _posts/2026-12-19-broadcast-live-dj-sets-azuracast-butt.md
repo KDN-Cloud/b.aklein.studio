@@ -3,7 +3,7 @@ layout: studio_post
 toc: true
 title: "How I Broadcast Live DJ Sets with AzuraCast and BUTT"
 date: 2026-12-19 19:10:00 -0800
-last_modified_at: 2026-12-19 22:10:15 -0800
+last_modified_at: 2026-12-26 18:45:00 -0800
 author: Tone
 description: "Follow Tone’s live DJ signal from a Pioneer DJM-A9 in Las Vegas to Lounge24 Radio. Set up BUTT, check the AzuraCast stream and hand it back to AutoDJ."
 image: /assets/images/studio-b-pioneer-dj.webp
@@ -62,6 +62,8 @@ Make a short local recording in BUTT. Play a bit of deck one, cue deck two in yo
 You should hear the blend. You shouldn't hear the cueing. If you hear the second record while you're still hunting for the first kick, check which USB output or mixer bus you're capturing. While you're there, listen for a missing channel, a hum and any system sounds from the computer.
 
 ## Get the DJ connection details from AzuraCast
+
+If you’re playing an [Open Decks guest slot](https://www.aklein.studio/broadcast), use the private connection link in your booking email. The dashboard steps below are for the person who runs the station. You can skip to the BUTT settings once you have your connection details.
 
 Before you spend half an hour trying different passwords, look at **Streamers/DJs** on the station dashboard. Here's a perfect example from the [AzuraCast public demo](https://azuracast.com/docs/live-demo/).
 

@@ -3,7 +3,7 @@ layout: studio_post
 toc: true
 title: "What It Took to Get a Guest Mix on Lounge24 Radio"
 date: 2026-12-26 13:00:00 -0800
-last_modified_at: 2026-12-26 13:59:00 -0800
+last_modified_at: 2026-12-26 18:45:00 -0800
 author: Tone
 description: "How I built Lounge24 Radio’s Las Vegas guest workflow for live DJ sets, prerecorded mixes and podcasts, from the first request to AzuraCast airplay."
 image: /assets/images/studio-b-pioneer-dj.webp
@@ -23,13 +23,13 @@ I’d already worked out [how to get a set from my booth to AzuraCast]({% post_u
 
 ## One time everyone can work from
 
-On [Open Decks](https://www.aklein.studio/broadcast), a guest tells me what they want to play, how long it runs and whether they’re going live or sending a recording. I still review the request. Once I approve a time, that booking drives the confirmation email and the public schedule. Guests can save it to their calendar, and the station can post the RSVP in Discord. Las Vegas is the station’s clock, so I can see how a slot fits the evening here while the guest sees it in their own calendar.
+On [Open Decks](https://www.aklein.studio/broadcast), a guest tells me what they want to play, how long it runs and whether they’re going live or sending a recording. I still review the request. Once I approve a time, that booking drives the confirmation email and the public schedule. The Lounge24 Events bot uses the schedule to post the Discord RSVP and send a reminder about half an hour before air. The audio itself comes through AzuraCast, so listeners can use the same radio player they always do. Las Vegas is the station’s clock, so I can see how a slot fits the evening here while the guest sees it in their own calendar.
 
-I wanted the confirmation email to answer the question I’d have as a guest. What do I do next? For a live set, it points to the private connection details for that slot. For a prerecorded mix or podcast, it gives the guest a private upload link. The upload works in the browser, and my copy lands in the station’s Dropbox. The guest has one place to send the file, and I have one place to check it.
+I wanted the confirmation email to answer the question I’d have as a guest. What do I do next? For a live set, I send a private link where the guest can verify their email and get the connection details for that slot. For a prerecorded mix or podcast, they use a private browser upload link. Delivery puts a copy in the station’s Dropbox, and I can check the recording’s status from my staff email.
 
 ## A recording has to make it all the way to air
 
-A booking on the calendar and a mix in Dropbox are two different milestones. I spent a fair bit of time on the space between them. The delivery job checks that the file arriving in Dropbox matches the upload. AzuraCast has to see that same recording in its library and know it fits the slot. Near showtime, the scheduler checks the confirmed booking again and gives the recording its own one-time play. I can hold it for review if I hear something that needs attention.
+A booking on the calendar and a mix in Dropbox are two different milestones. I spent a fair bit of time on the space between them. The delivery job checks that the file arriving in Dropbox matches the upload. AzuraCast has to see that same recording in its library and know it fits the slot. Near showtime, the scheduler checks the confirmed booking and recording readiness again. A recording that’s ready for air gets a one-time play at the booked time. I can hold it for review if I hear something that needs attention, and AutoDJ can keep playing if the recording misses its window.
 
 I ran through those steps with test recordings to see what happens if a file is late or a slot changes. Once a prerecorded DJ set has aired in full, it can go into the regular rotation under the guest’s airplay permission. The guest makes a separate choice about putting the mix in the on-demand archive. A prerecorded podcast airs once, and if the guest wants it published, I review it before it goes into the podcast feed.
 
