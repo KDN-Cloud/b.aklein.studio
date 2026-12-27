@@ -3,7 +3,7 @@ layout: studio_post
 toc: true
 title: "Can I Send You a Different Mix? How One Guest Changed Open Decks"
 date: 2026-12-27 09:00:00 -0800
-last_modified_at: 2026-12-27 13:49:00 -0800
+last_modified_at: 2026-12-27 13:51:00 -0800
 open_decks_flows: true
 author: Tone
 description: "A guest wanted to send a new mix. Here’s how I built replacement uploads, full-set calendar checks and booking changes for Lounge24 Radio."
@@ -121,9 +121,13 @@ Once I confirm a slot, I want listeners to know when to tune in and where to tal
 
 {% include open-decks-flow.html view="discord" %}
 
+### The form starts on the staff side
+
+A request starts at aklein.studio. The Open Decks Worker sends the review email and queues a short staff notice. An authenticated poll from **Aegis**, my notification relay, also triggers the Worker to deliver a redacted update through a Discord webhook to the private Open Decks staff channel. I can see that a request came in and use the short reference to find it in Fastmail. I still approve it through the booking review. The moment I confirm the slot, Tone Cal becomes the handoff to the public site and the Events bot.
+
 ### Lounge24 Events gets the word out
 
-A Cloudflare Worker checks the public Tone Cal feed and AzuraCast once a minute. A confirmed slot can get a **Confirmed on Lounge24** card in **#events-and-open-decks**, a Discord event with an **Interested** button and a reminder in the last 30 minutes. Discord displays the time in each listener’s time zone. The event links back to Studio Live.
+A Cloudflare Worker checks the public Tone Cal feed and AzuraCast once a minute. A confirmed slot can get a **Confirmed on Lounge24** card in **#events-and-open-decks**, a Discord event with an **Interested** button and a reminder in the last 30 minutes. Discord displays the time in each listener’s time zone. The event links back to Studio Live. A recording swap keeps the calendar slot, so the RSVP stays put. A confirmed move changes the same calendar event and the bot reconciles the Discord listing. If I cancel a future show, the bot gives the calendar five minutes to settle before removing the tracked posts and its RSVP event.
 
 The calendar tells the bot what’s booked. AzuraCast tells it what’s playing. The bot waits for the live encoder or the matching prerecorded premiere to start before sending **Listen live**, and keeps a receipt so the next poll can’t announce the same show again. I like an entrance. One is plenty. The calendar and public cards carry the show name, airtime and listening links. Guest email, verification and upload links stay in the private booking service.
 

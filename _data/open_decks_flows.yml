@@ -52,10 +52,14 @@ after:
     - [guard, Publication, Apply the replay choice, A verified DJ premiere can join radio rotation. On-demand replay requires separate permission.]
 
 discord:
-  title: From the station calendar to the listening room
-  caption: Lounge24 Events tells people when to tune in. Lounge24 On-air Chat brings opted-in Discord messages to Studio Live.
+  title: From the website form to the listening room
+  caption: The booking service handles private intake. Lounge24 Events announces confirmed shows, and Lounge24 On-air Chat shares opted-in messages.
   steps:
-    - [station, Tone Cal, Publish the confirmed slot, The public calendar gives the Events bot the airtime and public show name.]
+    - [guest, Guest, Send the website form, The Open Decks service emails the request and queues a redacted notice for the private Discord staff channel.]
+    - [studio, Studio, Confirm the slot, I review the request. The approved event in Tone Cal drives the public schedule and Discord.]
     - [station, Lounge24 Events, Post the event and reminder, Listeners can RSVP on Discord and open the station from the event.]
     - [station, AzuraCast, Confirm the show is on air, The Events bot posts one listening card when the broadcast actually starts.]
     - [guest, Listener, Share a line from chat, Start a message with the On-air Chat bot mention to show the text and time on Studio Live.]
+  outcomes:
+    - [studio, Booking moved, Discord follows the updated time on the same calendar event.]
+    - [guard, Future booking canceled, The bot removes its RSVP event and tracked posts after the calendar grace period.]
