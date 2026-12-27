@@ -71,8 +71,6 @@ layout: null
   let attempt = 0;
   let confirmed = 0;
   let status = "";
-  let poll;
-  let pending;
   let timeout;
 
   function showStatus() {
@@ -83,33 +81,114 @@ layout: null
     if (!fresh) track.textContent = track.title = "Tone Studio";
   }
 
-  async function nowPlaying() {
-    if (document.hidden || pending) return;
-    clearTimeout(poll);
-    const request = new AbortController();
-    pending = request;
-    const limit = setTimeout(() => request.abort(), 9000);
-    try {
-      const response = await fetch(station + "/api/nowplaying/lounge24_radio", {
-        signal: request.signal, cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer"
-      });
-      if (!response.ok) return;
-      const data = await response.json();
-      const live = data?.is_online === true || data?.live?.is_live === true;
-      if (!live && data?.is_online !== false) return;
-      const song = data.now_playing?.song;
-      const name = [song?.artist, song?.title].filter(value => typeof value === "string" && value.trim()).join(" — ");
-      track.textContent = track.title = live && name ? name : "Tone Studio";
-      confirmed = Date.now();
-      status = live ? "Live" : "Offline";
-    } catch {
-      // An unavailable metadata feed cannot establish that the station is offline.
-    } finally {
-      clearTimeout(limit);
-      pending = null;
-      showStatus();
-      if (!document.hidden) poll = setTimeout(nowPlaying, intent ? 30000 : 60000);
+  // Use the same AzuraCast subscription as the public player. A reconnect
+  // can replay several publications. Only render the latest snapshot.
+  function watchStation(render, unavailable) {
+    const channel = "station:lounge24_radio";
+    const api = "https://radio.aklein.studio/api/";
+    const params = new URLSearchParams({
+      cf_connect: JSON.stringify({ subs: { [channel]: { recover: true } } })
+    });
+    let source, request, poll, watchdog;
+    let lastStart = 0;
+
+    function accept(data) {
+      if (typeof data?.is_online !== "boolean") return false;
+      if (data.station?.shortcode && data.station.shortcode !== "lounge24_radio") return false;
+      const start = Number(data.now_playing?.played_at) || 0;
+      if (data.is_online && (!data.now_playing?.song || (lastStart && start < lastStart))) return false;
+      lastStart = data.is_online ? start : 0;
+      render(data);
+      return true;
     }
+
+    async function fallback() {
+      if (document.hidden || request) return;
+      clearTimeout(poll);
+      const current = new AbortController();
+      request = current;
+      const limit = setTimeout(() => current.abort(), 5000);
+      try {
+        const response = await fetch(api + "nowplaying/lounge24_radio", {
+          signal: current.signal, cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer"
+        });
+        if (!response.ok) throw new Error("Station unavailable");
+        const snapshot = await response.json();
+        if (request === current && !accept(snapshot)) unavailable();
+      } catch {
+        if (request === current) unavailable();
+      } finally {
+        clearTimeout(limit);
+        if (request === current) {
+          request = null;
+          poll = setTimeout(fallback, 5000);
+        }
+      }
+    }
+
+    function cancelFallback() {
+      clearTimeout(poll);
+      request?.abort();
+      request = null;
+    }
+
+    function stop() {
+      clearTimeout(watchdog);
+      cancelFallback();
+      source?.close();
+      source = null;
+    }
+
+    function start() {
+      stop();
+      if (document.hidden) return;
+      try {
+        source = new EventSource(api + "live/nowplaying/sse?" + params);
+      } catch {
+        fallback();
+        return;
+      }
+      // EventSource retries dropped connections itself. Reopen silent ones.
+      const stream = source;
+      watchdog = setTimeout(start, 45000);
+      poll = setTimeout(fallback, 1500);
+      stream.onerror = () => {
+        if (source === stream) fallback();
+      };
+      stream.onmessage = event => {
+        if (source !== stream) return;
+        let packet;
+        try { packet = JSON.parse(event.data); } catch { return; }
+        const history = packet?.connect?.subs?.[channel]?.publications;
+        const publication = packet?.channel === channel ? packet.pub : history?.[history.length - 1];
+        if (!accept(publication?.data?.np)) return;
+        cancelFallback();
+        clearTimeout(watchdog);
+        watchdog = setTimeout(start, 45000);
+      };
+    }
+
+    document.addEventListener("visibilitychange", start);
+    window.addEventListener("pagehide", stop);
+    window.addEventListener("pageshow", event => { if (event.persisted) start(); });
+    window.addEventListener("online", start);
+    start();
+  }
+
+
+  function displayStation(data) {
+    const live = data.is_online || data.live?.is_live === true;
+    const song = data.now_playing?.song;
+    const name = [song?.artist, song?.title].filter(value => typeof value === "string" && value.trim()).join(" — ");
+    track.textContent = track.title = live && name ? name : "Tone Studio";
+    confirmed = Date.now();
+    status = live ? "Live" : "Offline";
+    showStatus();
+  }
+
+  function metadataUnavailable() {
+    if (Date.now() - confirmed >= 15000) track.textContent = track.title = "Tone Studio";
+    showStatus();
   }
 
   function minimize(mini) {
@@ -324,7 +403,6 @@ layout: null
     publish(returned);
     channel?.postMessage("playing");
     showStatus();
-    nowPlaying();
   }
   audio.addEventListener("playing", () => onPlaying());
   audio.addEventListener("waiting", buffering);
@@ -396,19 +474,10 @@ layout: null
 
   size.addEventListener("click", () => minimize(!bar.classList.contains("is-mini")));
 
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) clearTimeout(poll);
-    else nowPlaying();
-  });
-  window.addEventListener("pagehide", () => {
-    pauseLocal();
-    clearTimeout(poll);
-    pending?.abort();
-  });
-  window.addEventListener("pageshow", event => { if (event.persisted) nowPlaying(); });
+  window.addEventListener("pagehide", pauseLocal);
 
   publish();
   document.documentElement.classList.add("radio-ready");
   bar.hidden = false;
-  nowPlaying();
+  watchStation(displayStation, metadataUnavailable);
 })();
