@@ -33,6 +33,11 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
 }
 
+/* Six steps fit three per row on desktop and stack on narrow screens. */
+.decks-flow-steps:has(> li:nth-child(6):last-child) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(12rem, 30%)), 1fr));
+}
+
 .decks-flow .decks-flow-outcomes,
 .decks-flow .decks-flow-timeline {
   margin-top: .85rem;

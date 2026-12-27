@@ -63,3 +63,14 @@ discord:
   outcomes:
     - [studio, Booking moved, Discord follows the updated time on the same calendar event.]
     - [guard, Future booking canceled, The bot removes its RSVP event and tracked posts after the calendar grace period.]
+
+automation:
+  title: "Follow one booking through the automation pipeline"
+  caption: "DJ Final Final moves a prerecorded set from Friday to Saturday. Follow the decision at each step."
+  steps:
+    - [guest, "Guest portal", "Ask for Saturday", "The guest picks a new start time. The service looks up the length of the original booking."]
+    - [studio, "Cloudflare Worker", "Check the full slot", "The Worker checks for overlaps again when I approve the move. A conflicting show stops the change."]
+    - [studio, "Fastmail", "Update one event", "Tone Cal now says Saturday. The public schedule and the Events bot pick up the new time from that calendar."]
+    - [station, "Herald", "Match the approved take", "The booking still points to the approved revision. Herald checks the audio, duration and permission before airtime."]
+    - [station, "AzuraCast", "Play the premiere", "A one-track playlist schedules the selected recording. Play history tells Herald which file ran and for how long."]
+    - [guest, "Guest inbox", "Thank the DJ", "A verified premiere qualifies for a thank-you. The guest’s separate replay choice still applies."]
