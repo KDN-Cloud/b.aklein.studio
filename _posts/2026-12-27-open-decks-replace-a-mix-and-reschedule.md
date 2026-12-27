@@ -3,6 +3,7 @@ layout: studio_post
 toc: true
 title: "Can I Send You a Different Mix? How One Guest Changed Open Decks"
 date: 2026-12-27 09:00:00 -0800
+last_modified_at: 2026-12-27 09:40:00 -0800
 author: Tone
 description: "A guest wanted to send a new mix. Here’s how I built replacement uploads, full-set calendar checks and booking changes for Lounge24 Radio."
 image: /assets/images/studio-b-pioneer-dj.webp
@@ -35,11 +36,17 @@ Choose **Upload replacement mix**, then **Send verification code**. Enter the si
 
 {% include guest-example.html view="receipt" %}
 
-That word *received* matters. **Your original stays selected until I approve the replacement.** If the upload quits at 98%, the new recording runs long or we miss the review deadline, you’ve still got the first take. For a 9 p.m. set, finish uploading **before 8:30 p.m.** My review window closes at **8:50 p.m.** If you’d like me to listen to an hour of music, give me a little more than twenty minutes.
+That word *received* matters. **Your original stays selected until I approve the replacement.** If the upload quits at 98%, the new recording runs short or long, or we miss the review deadline, you’ve still got the first take. For a 9 p.m. set, finish uploading **before 8:30 p.m.** My review window closes at **8:50 p.m.** If you’d like me to listen to an hour of music, give me a little more than twenty minutes.
 
 The guest page runs on a Cloudflare Worker at **guest.aklein.studio**. Your browser splits the audio into 8 MiB pieces for temporary storage in Cloudflare R2. **Herald**, the server that runs Lounge24, streams the new take into Dropbox under its own filename. It verifies the byte count and content hash, then waits for **AzuraCast** to find that exact recording in its library and report how long it runs.
 
-Both takes can sit side by side in Dropbox. When I approve a replacement, the Worker checks the revision I reviewed and the fingerprints of both recordings. It saves the new selection and the permission to air it together. Herald’s scheduler follows that selection. Sorting a folder by “Date Modified” and hoping for the best was never going to work for a guy with three final mixes.
+Both takes can sit side by side in Dropbox. I keep the first one around in case we need to recover it. It doesn’t get a second shot at the airwaves just because it’s still sitting there. When I approve a replacement, the Worker checks the revision I reviewed and the fingerprints of both recordings. It saves the new selection and the permission to air it together. Herald’s scheduler follows that selection. Sorting a folder by “Date Modified” and hoping for the best was never going to work for a guy with three final mixes.
+
+After I’ve approved the new mix and checked that nothing else is using the first one, I can move that first take into **Replaced Originals**, filed by show date outside the station’s music library. If I need it, I know where it is. Once the show has aired, I can decide whether to keep it.
+
+Once the premiere finishes, Herald looks for a completed play in AzuraCast’s history with the right playlist, recording and running time. That’s when a DJ mix can join the station’s **Prerecorded** rotation. You might hear that set again on the radio even if you can’t pull it up on demand.
+
+The **Replaced Originals** folder is private. Guests decide separately whether to appear in the public [Guest Mix Archive](https://www.aklein.studio/guest-mixes). **Radio only** means you can hear the set on Lounge24 and it stays off the replay page. Replacing a file or moving a show never changes that choice. If you opted in and the recording passes the checks after airplay, your DJ set gets a player with your name, genre, date, running time and a little black record with a green L24 label.
 
 One detail you’d never guess from the public schedule is how late the station creates the playlist. For that Friday show, Herald starts its final checks at 8:50 p.m. It checks the calendar again, verifies the selected file against Dropbox and makes sure it has permission to play. If everything checks out, AzuraCast gets a one-track playlist with a **one-minute start window** at 9 p.m. That minute tells the station when to start. The whole mix gets to play.
 
@@ -75,11 +82,19 @@ Fastmail gives each version of the event a tag called an **ETag**. The Worker se
 
 The event keeps its ID and gets a new revision number. Your approved recording, set length and archive choice stay with the booking. **Use the newest email** and update any copy you saved in your calendar app. If you’re [playing live]({% post_url 2026-12-19-broadcast-live-dj-sets-azuracast-butt %}), Herald sets up your new broadcast window. Choose **Get my broadcast login** in the new email, verify your code and save the login when you reveal it. If you’ve already sent a recording, you’re done. No second form, no second upload.
 
+What if Saturday falls through, too? If we’re still looking for a time, I’d rather move your booking and keep the work you’ve already done. If we actually cancel, I can send you a confirmation in the same Lounge24 email design. It tells you **which slot came off the calendar** and **which link stopped working**. I can include a note or invite you to reply with a few dates and your time zone. That invitation leaves the old slot canceled. We still have to agree on a new one.
+
+{% include guest-example.html view="cancellation" %}
+
+The cancellation form starts out quiet. I have to choose to send that email. I left it quiet when I took my own test shows off the calendar. I’d already heard enough from me that morning.
+
 ## I booked the most difficult guest I could find
 
 Me.
 
-I used my studio Gmail address as the guest and published a temporary booking on the real Lounge24 calendar. I made two different one-minute test recordings with **exactly the same file size**. If I’d accidentally taught the station to identify a mix by its size, this was going to be a very short test.
+I put my own studio Gmail address in the guest field, published a temporary booking on the real Lounge24 calendar and went back to Gmail to see what actually landed. I clicked the links in those emails and entered the verification codes just like a guest would. I’m using `dj.final.final@example.com` here to keep the real address private.
+
+For that first round I made two different one-minute test recordings with **exactly the same file size**. If I’d accidentally taught the station to identify a mix by its size, this was going to be a very short test.
 
 1. **Replacement audio.** I sent the invitation, went through email verification and uploaded the second recording. After delivery I checked which recording the station would use. Still the first one. I approved the replacement and checked again. This time it was the second.
 2. **Calendar conflicts.** I picked a slot somebody already had, then tried one that overlapped by fifteen minutes. The picker stopped both. A start time right at the end of the other show passed. I also checked that the entire warning was readable on a 320-pixel-wide screen.
@@ -87,9 +102,17 @@ I used my studio Gmail address as the guest and published a temporary booking on
 
 I canceled the test before airtime, checked that the public listing disappeared and made sure the old review link had closed. I tested playout separately with simulated shows in an offline copy of the station software. As tempting as it was to premiere sixty seconds of test tone on a station run by a guy named Tone, I spared you.
 
+Those little test files caught something else. I’d checked whether an upload ran **over** its slot. A one-minute WAV fit inside an hour just fine. All I had to do was figure out what to play for the other fifty-nine minutes.
+
+Now the upload page checks the running time before sending the file whenever your browser can read it. Herald checks both the indexed length and the time AzuraCast calculates for playback, with **one second of leeway either way**. That applies to the first take and every replacement. I tested all fifteen slot lengths from 30 minutes to four hours in the offline station. The short WAV I used in the first round would get stopped today.
+
+I also gave my test files their own exit. Every morning Herald lists unused test recordings after checking booking references, playlists, requests, the queue and play history. I have to identify the test booking and choose the exact file to archive. Herald checks it again before moving it into **Test Recordings**, away from the music library. The morning job never deletes a thing. I trust my automation. I’ve also met the guy who wrote it.
+
 ## What I learned
 
 - **Keep the last good take.** Getting a file into Dropbox, finding it in AzuraCast and choosing it for air are three separate things. A guest deserves to know which one just happened.
+- **Check both ends of the clock.** A short recording can leave as much of a mess as a long one. I check the file and the playing time.
+- **Give a cancellation a receipt.** If you’ve made plans around a show, you shouldn’t have to refresh a calendar to figure out whether it’s still happening.
 - **Book the last minute, too.** The easiest conflict to miss is the one that starts halfway through somebody’s set.
 - **Read the calendar before you try again.** Losing a reply can mean the booking already moved. A second write is a lousy way to find out.
 - **Sit on the other side of your own inbox.** I knew where every link went. Then I opened the emails as a guest and realized how much I was expecting somebody else to know.

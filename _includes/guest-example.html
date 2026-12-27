@@ -36,8 +36,8 @@
     <p class="decks-conflict">That time isn’t available for your full set. Please choose another date or time. Your current booking is unchanged.</p>
     <span class="decks-pill decks-disabled">Send request</span>
   </div>
-  {% when "invite", "schedule", "confirmation" %}
-  <figcaption>Guest email excerpt &nbsp;/&nbsp; {% case include.view %}{% when "invite" %}Replacement invitation{% when "schedule" %}Original confirmation{% when "confirmation" %}New time confirmed{% endcase %}</figcaption>
+  {% when "invite", "schedule", "confirmation", "cancellation" %}
+  <figcaption>Guest email excerpt &nbsp;/&nbsp; {% case include.view %}{% when "invite" %}Replacement invitation{% when "schedule" %}Original confirmation{% when "confirmation" %}New time confirmed{% when "cancellation" %}Booking canceled{% endcase %}</figcaption>
   <div class="decks-mailhead">
     <img src="{{ '/assets/images/studio-mark.webp' | relative_url }}" alt="" width="40" height="40" loading="lazy">
     <span>Tone Studio<br><span>Lounge24 Radio</span></span>
@@ -46,7 +46,7 @@
     </svg>
   </div>
   <div class="decks-window decks-email">
-    <div class="decks-brand">Open Decks / Prerecorded</div>
+    <div class="decks-brand">Open Decks / Prerecorded{% if include.view == "cancellation" %} DJ set{% endif %}</div>
     {% case include.view %}
     {% when "invite" %}
     <strong class="decks-title">Upload a replacement mix</strong>
@@ -65,6 +65,15 @@
     <p class="decks-note">Need another time? Check the calendar first. Listed times are already booked.</p>
     <span class="decks-pill decks-secondary">Request a date or time change</span>
     <p class="decks-note">Pick a time and send your request. We’ll check availability. Your current booking stays in place until we confirm the change.</p>
+    {% when "cancellation" %}
+    <strong class="decks-title">Your booking is canceled</strong>
+    <p>Hi DJ Final Final,</p>
+    <p>We’ve canceled your slot. Your private access link is no longer valid.</p>
+    <p class="decks-copy">Thank you for your interest in Lounge24 Radio.</p>
+    <div class="decks-detail">
+      <b class="decks-brand">Canceled slot</b>
+      <p>Jan 16, 2027, 9:30 – 10:30 PM (Las Vegas)</p>
+    </div>
     {% when "confirmation" %}
     <strong class="decks-title">Your prerecorded DJ set has a new time</strong>
     <p>Hi DJ Final Final,</p>
