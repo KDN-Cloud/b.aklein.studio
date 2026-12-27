@@ -3,7 +3,7 @@ layout: studio_post
 toc: true
 title: "Can I Send You a Different Mix? How One Guest Changed Open Decks"
 date: 2026-12-27 09:00:00 -0800
-last_modified_at: 2026-12-27 13:51:00 -0800
+last_modified_at: 2026-12-27 13:53:00 -0800
 open_decks_flows: true
 author: Tone
 description: "A guest wanted to send a new mix. Here’s how I built replacement uploads, full-set calendar checks and booking changes for Lounge24 Radio."
@@ -17,15 +17,15 @@ tags:
   - cloudflare-workers
 ---
 
-A guest on [Lounge24 Radio](https://www.aklein.studio/live) wanted to replace a mix he’d already uploaded. Easy enough, right?
+I’ll happily spend twenty minutes listening to a transition in a guest mix. I have about ninety seconds of patience for typing the same airtime into an email, a calendar and the station schedule. By the third tab I’m rereading my own message to make sure I said 9 p.m. Las Vegas time. You can do a lot of hand-editing in the name of saving yourself a little setup.
 
-I could give you an hour on the radio, get your set into AzuraCast and have it play at nine o’clock on a Saturday night. Ask me how to send a different MP3 for that same hour and suddenly I had to think about it.
+Then it dawned on me. Every DJ or podcast host who wanted a slot had to give me the same handful of details anyway. What if I asked for them once and let that same request carry the booking all the way through? I’d listen to the mix, talk to the guest and confirm the slot. The form could handle the handoffs to the calendar, the station, Discord and the guest’s inbox.
 
-Of all people, I should’ve seen this coming. I’m a DJ. I know how much faith to put in a file called `final.wav`.
+That was the idea behind [the first version of Open Decks]({% post_url 2026-12-26-building-lounge24-radio-pipeline %}) for [Lounge24 Radio](https://www.aklein.studio/live). It got me from a website submission to a real show. Then a guest asked the most reasonable question in the world. Could he send a different mix for the hour he’d already booked?
 
-When I [built the first version of Open Decks]({% post_url 2026-12-26-building-lounge24-radio-pipeline %}), I’d thought through everything from requesting a slot to getting a thank-you after the show. That guest got me thinking about what happens in between. If I can change the mix and keep the time, why can’t I change the time and keep the mix? And how do I know the whole thing will fit on another night?
+Easy enough, right? I could schedule an hour of radio and make AzuraCast play it at nine on a Saturday night. Swapping the MP3 for that same hour sent me back to my notes. Of all people, I should’ve seen this coming. I’m a DJ. I know how much faith to put in a file called `final.wav`.
 
-That one email turned into three changes to Open Decks. Guests can send a replacement and check another date against the full station schedule. I can move the confirmed booking with the recording still attached. I’ll walk through the whole booking with **DJ Final Final**, a fictional guest who wants an hour on Friday at 9 p.m. Las Vegas time. The email and guest page excerpts use sample data.
+That one email turned into three improvements. Guests can send a replacement and check a proposed time against the full station schedule. I can move a confirmed booking with the approved recording still attached. Here’s where each decision happens, who gets which email, and how the station knows what to play. Our guest for the walkthrough is **DJ Final Final**, who wants an hour on Friday at 9 p.m. Las Vegas time. The emails and guest-page previews use sample details.
 
 {% include open-decks-flow.html view="overview" %}
 
@@ -174,6 +174,6 @@ I tested all fifteen slot lengths from 30 minutes to four hours in the offline s
 - **Read the calendar before you try again.** Losing a reply can mean the booking already moved. A second write is a lousy way to find out.
 - **Sit on the other side of your own inbox.** I knew where every link went. Then I opened the emails as a guest and realized how much I was expecting somebody else to know.
 
-To the guest who asked about sending another mix, thank you. You gave me a reason to go back and fix three things I’d missed. I hope you kept the first take, too. Sometimes you go back and realize you liked that blend better the first time.
+To the guest who asked about sending another mix, thank you. Your email sent me back through the whole booking with a better question. What happens when someone changes their mind after we’ve done all the work? Now I can spend those twenty minutes listening to your transition. And I hope you kept the first take. Sometimes you go back and realize you liked that blend better the first time.
 
 [Book a set on Open Decks](https://www.aklein.studio/broadcast#request-a-slot). Keep that confirmation email handy.
