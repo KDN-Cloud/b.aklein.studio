@@ -3,7 +3,7 @@ layout: studio_post
 toc: true
 title: "Why I Call It Lounge24 Radio"
 date: 2026-12-26 14:47:00 -0800
-last_modified_at: 2026-12-26 14:47:00 -0800
+last_modified_at: 2026-12-27 04:10:00 -0800
 author: Tone
 description: "What the Lounge24 Radio name says about the station Tone runs from Las Vegas, from deep house and underground guest sets to music around the clock."
 image: /assets/images/studio-b.webp
@@ -27,5 +27,7 @@ Deep house is usually where I start. I like the warm chords, the space around a 
 ## The 24
 
 The 24 is literal. I broadcast from Las Vegas, where how late it is depends on who you ask. Somebody might tune in here after midnight while someone else catches the same set over coffee. AutoDJ keeps the station going between live shows and prerecorded guest sets. You can [check the broadcast schedule](https://www.aklein.studio/broadcast) if there’s someone you want to hear, or just drop in and see what’s playing.
+
+If you come in halfway through a set, open **On-air chat** under the [live player](https://www.aklein.studio/live). You can see the current title without leaving the page. If it’s a whole mix and you’re after one record, drop the time you heard it in **#live-radio** on [our Discord](https://discord.gg/B3bgUFpkTr). “What’s that tune about 32 minutes in?” gives the DJ something to go on.
 
 [Tune in to Lounge24 Radio](https://www.aklein.studio/live), and if a track gets away from you, [here’s where I keep the listening history]({% post_url 2026-12-26-lounge24-radio-listenbrainz %}).

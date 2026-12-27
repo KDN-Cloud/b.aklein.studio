@@ -4,6 +4,7 @@ toc: true
 promote_kleindrops: true
 title: "Las Vegas House and Deep House Event Guide for Locals"
 date: 2026-06-15
+last_modified_at: 2026-12-27 04:18:24 -0800
 author: Tone
 categories: [music, las-vegas, events, house-music, deep-house]
 tags:
@@ -72,7 +73,7 @@ That's fine. That has its lane. But it's not my lane.
 
 My lane is deep house that builds slow and hits hard. It's a proper afterhours set that doesn't start until 2 AM. It's a room where people came for the music, not the Instagram moment. And finding *that* Vegas, as a local, has always felt harder than it should be.
 
-A few weeks ago I stumbled onto something that changed how I track what's happening in this city: **[r/avegas](https://www.reddit.com/r/avegas/)**, the Las Vegas subreddit for actual residents. Not tourists. *Locals.*
+A few weeks ago I stumbled onto something that changed how I track what's happening in this city: **[r/avegas](https://www.reddit.com/r/avegas/)**, a community for the Las Vegas dance music scene.
 
 And it's been a revelation.
 
@@ -82,7 +83,7 @@ And it's been a revelation.
 
 Everybody knows about r/LasVegas. It's mostly tourists asking where to eat and whether they need to tip at buffets. r/avegas is different. It's the local thread. People talking about what's actually going on in the city, from community events to underground shows to pop-up parties that don't have a PR budget.
 
-If you're a local and you're not lurking there, you're missing out. Real people posting real tips about real events. No affiliate links. No sponsored posts. Just the community.
+If you're a local and you're not lurking there, you're missing out. I use the posts for leads, then check the promoter’s listing for the lineup, ticket price and door time.
 
 Bookmark it. Check it weekly. Thank me later.
 
@@ -110,7 +111,7 @@ This one is what I'd call *the* underground venue in Downtown Vegas right now. H
 
 ### 🌙 Terrace Afterhours - [terraceafterhoursvegas.com](https://terraceafterhoursvegas.com/)
 
-If you've never done Terrace, let me set the scene: it's a rooftop space that opens at 2 AM. *Two in the morning.* The crowd that shows up at that hour isn't there by accident. They came for the deep house and techno, and they're staying until the sun is visible. The music leans toward deep house, tech house, and indie dance. It's the kind of spot where the later you stay, the better the set gets.
+If you've never done Terrace, let me set the scene: it’s a rooftop party that can get going at 2 AM. *Two in the morning.* Check the date on the ticket before you head out. A 2 AM Sunday start means you’re making plans for Saturday night. The crowd that shows up at that hour isn't there by accident. They came for the deep house and techno, and they're staying until the sun is visible. The music leans toward deep house, tech house, and indie dance. It's the kind of spot where the later you stay, the better the set gets.
 
 ### 🎟️ Eventbrite - [eventbrite.com/d/nv--las-vegas/house-music](https://www.eventbrite.com/d/nv--las-vegas/house-music/)
 

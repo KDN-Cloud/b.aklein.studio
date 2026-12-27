@@ -3,6 +3,7 @@ layout: studio_post
 toc: true
 title: "From Google Sites to Cloudflare Pages for the Studio"
 date: 2026-06-09
+last_modified_at: 2026-12-27 04:18:24 -0800
 author: Anthony Klein
 description: "How I moved Tone Studio from Google Sites to Cloudflare Pages, built a persistent radio player and hosted the DJ mix archive on R2."
 tags:
@@ -31,7 +32,7 @@ Google Sites had been the home of aklein.studio for longer than I care to admit.
 
 The platform debt had been building for a while. I kept telling myself I would migrate it eventually. Eventually finally arrived.
 
-I wrote this about the original move to Cloudflare Pages. Today the Studio’s static pages ship as a reviewed Cloudflare Worker release with a separate preview. The radio still comes from AzuraCast. Here’s [how I added the guest booking and broadcast flow]({% post_url 2026-12-26-building-lounge24-radio-pipeline %}) after that first move.
+The page list, code samples and deployment steps below describe my June 2026 move to Cloudflare Pages. Today the Studio’s static pages ship as a reviewed Cloudflare Worker release with a separate preview. The radio still comes from AzuraCast. Here’s [how I added the guest booking and broadcast flow]({% post_url 2026-12-26-building-lounge24-radio-pipeline %}) after that first move.
 
 ## Starting From Zero
 
@@ -45,21 +46,21 @@ The hero section sets the tone immediately. A dark studio console image at low b
 
 One of the things that had been impossible on Google Sites was a persistent audio player for Lounge24 Radio. The station runs 24/7 on AzuraCast and I wanted a player bar that stayed at the bottom of every page across navigation, not one that reset every time you clicked a link.
 
-Cloudflare Pages handles the static hosting. The player itself is built in vanilla JavaScript and uses the AzuraCast public API to pull the live station status, current track metadata, and stream health. It sits fixed at the bottom of the viewport and persists across all pages via a router script that swaps page content without full reloads.
+Cloudflare Pages handled the original static hosting. The player itself is built in vanilla JavaScript and uses the AzuraCast public API to pull the live station status, current track metadata, and stream health. It sits fixed at the bottom of the viewport and persists across all pages via a router script that swaps page content without full reloads.
 
-The signal indicator in the player bar shows animated EQ bars when audio is playing, a pulsing yellow dot when the status is being checked, and a red offline state if the station goes down. All driven by the AzuraCast metadata endpoint polled on a short interval.
+The signal indicator in the player bar shows animated EQ bars when audio is playing, a pulsing yellow dot when the status is being checked, and a red offline state if the station goes down. Today the player listens for server-sent events from AzuraCast and falls back to a direct status request if the feed goes quiet. A late response for an older track cannot replace a newer play. The audio stream has its own buffer, so the title and the sound can change at slightly different times.
 
 ## Pages and Structure
 
-The site has five main pages. Home, Profile, Live, Wire, and Mixes. Each one follows the same structural pattern: sticky nav, compact hero with the cover image and accent word subline, content sections below, and the shared footer with the KDN infrastructure callout.
+The June version had five main pages. Home, Profile, Live, Wire, and Mixes. Each one follows the same structural pattern: sticky nav, compact hero with the cover image and accent word subline, content sections below, and the shared footer with the KDN infrastructure callout.
 
-The Profile page documents the artist background, the gear rig, and the studio setup. The Live page handles the AzuraCast embed and the Hopalong visualizer. The Wire page is a live signal feed pulling from six RSS sources through a Cloudflare Worker that caches results in KV storage and refreshes every six hours via a cron trigger. The Mixes page is the newest addition.
+The Profile page documents the artist background, the gear rig, and the studio setup. The Live page handles the AzuraCast embed and the Hopalong visualizer. The Wire page is a live signal feed pulling from six RSS sources through a Cloudflare Worker that caches results in KV storage and refreshes every six hours via a cron trigger. Mixes was the last of those five to go live.
 
 ## Cloudflare Workers on Your Own Domain
 
-One of the less obvious things about Cloudflare Workers is that they do not have to live on a `workers.dev` subdomain. Every Worker I built for this site runs under my own domain. The wire feed API sits at a workers.dev address internally but the mixes API serves files through `mixes.aklein.studio` as a proper custom domain. You connect a Worker to your own domain or subdomain through the Cloudflare dashboard under Workers and Pages, then add a route or a custom domain binding. Cloudflare provisions the SSL certificate automatically and the Worker starts handling requests at that address within minutes.
+I use three addresses for three jobs. The main Studio site uses my own domain. The Wire feed and the mix catalog return JSON from separate `workers.dev` addresses. The audio files and cover images come from the R2 bucket’s custom domain, `mixes.aklein.studio`.
 
-This matters more than it sounds. A URL like `mixes.aklein.studio` looks intentional and permanent. A raw workers.dev address looks like scaffolding. For anything user-facing or embedded in a page, running the Worker under your own domain is the right call. The setup is four or five clicks and Cloudflare handles the DNS record creation automatically if your domain is already proxied through them.
+When a mix card loads but the audio won’t play, I check the MP3 URL on the media domain first. When the whole catalog is missing, I check the catalog Worker and the local fallback file in the site build.
 
 ## The Purpose of mixes.aklein.studio
 
@@ -83,7 +84,7 @@ Getting RSS XML parsing right in a Worker without any dependencies was a good ex
 
 The KV caching layer is what makes the Wire page fast. Without it the Worker would hit six external RSS endpoints on every single page load, adding latency and creating a dependency on third party uptime. With KV the Worker fetches fresh data on a schedule and every visitor gets the cached result instantly. The cron trigger fires every six hours. The page never waits on an external source.
 
-The Worker needs one KV namespace binding named `WIRE_FEED` and a cron trigger set to `0 */6 * * *` in the Worker settings. Here is the full source:
+The Worker needs one KV namespace binding named `WIRE_FEED` and a cron trigger set to `0 */6 * * *` in the Worker settings. Here is the original June example:
 
 ```javascript
 const FEEDS = [
@@ -235,11 +236,11 @@ export default {
 
 ## The Mix Archive
 
-The most recent addition to the site is the Mixes page backed by Cloudflare R2 object storage. Fifteen recorded deep house sessions from 2023 and 2024 live in a dedicated R2 bucket at `mixes.aklein.studio`. Each mix gets its own folder following a `YYYY-MM-DD-tone-mix-title` naming convention with `mix.mp3` and `cover.jpg` inside.
+I started the Mixes page with fifteen deep house sessions from 2023 and 2024. The files live in a dedicated R2 bucket at `mixes.aklein.studio`. Each mix gets its own folder following a `YYYY-MM-DD-tone-mix-title` naming convention with `mix.mp3` and `cover.jpg` inside.
 
 A second Cloudflare Worker called `aklein-mixes-api` reads the bucket on every request, lists all folders, parses the folder names into readable titles and dates, and returns structured JSON. The Mixes page fetches that JSON and renders a card grid: full bleed cover art with a dark overlay, the mix title and date overlaid on the image, a native HTML5 audio player, and a download button. No manual JSON editing, no redeployment. Upload a new folder to R2 and the mix appears on the next page load automatically.
 
-The Worker needs one R2 bucket binding named `MIXES_BUCKET` pointing at your bucket. Here is the full source:
+The Worker needs one R2 bucket binding named `MIXES_BUCKET` pointing at your bucket. Here is the original June example:
 
 ```javascript
 // aklein-mixes-api
@@ -424,7 +425,7 @@ else { loadMixes(); }
 
 ## Schema and SEO
 
-Getting the structured data right was worth spending time on. The site now has a full `@graph` in the JSON-LD covering `Person`, `MusicGroup`, `WebSite`, `BreadcrumbList`, and `RadioStation`. The BreadcrumbList is what triggered the green checkmarks in Google's Rich Results Test. The RadioStation type mapping to a Local businesses rich result was a bonus from having the Las Vegas address attached to the Person entity.
+Getting the structured data right was worth spending time on. The June site had a full `@graph` in the JSON-LD covering `Person`, `MusicGroup`, `WebSite`, `BreadcrumbList`, and `RadioStation`. The BreadcrumbList is what triggered the green checkmarks in Google's Rich Results Test. The RadioStation type mapping to a Local businesses rich result was a bonus from having the Las Vegas address attached to the Person entity.
 
 All three original pages plus Wire and Mixes have their own page-specific schema blocks with `ProfilePage`, `CollectionPage`, and page-level BreadcrumbList entries. Canonical URLs use clean paths without `.html` extensions matching what Cloudflare Pages serves.
 
@@ -465,20 +466,18 @@ id = "YOUR_KV_NAMESPACE_ID"
 crons = ["0 */6 * * *"]
 ```
 
-The KV namespace ID comes from the KV section of the Cloudflare dashboard. Once these configs are committed alongside the Worker source code, deployment becomes a single `wrangler deploy` command or an automatic GitHub Actions push. That is the next step for this setup — move both Workers off manual dashboard edits and into proper GitOps repos.
+The examples above describe the original build. For the current site I check a separate preview before releasing the Studio files.
 
-## The Infrastructure Stack
+## Where the pages and the audio live today
 
-The full picture of what is running behind aklein.studio is worth documenting in one place.
+The [Studio site](https://www.aklein.studio/) now ships as static assets on a Cloudflare Worker. The Wire feed and mix archive have separate Workers. R2 stores the mix files and artwork. The [radio stream](https://radio.aklein.studio/public/lounge24_radio) comes from AzuraCast on a VPS.
 
-Cloudflare Pages hosts the static site files with automatic deployment from the Git repository. Two Cloudflare Workers handle the dynamic layers: one for the wire feed with KV caching and cron refresh, one for the mix archive reading directly from R2. The R2 bucket stores all the MP3 files and cover art and serves them through the custom domain. The AzuraCast instance running on the homelab handles the live radio stream and metadata API. Cloudflare proxies all of it and handles SSL everywhere.
-
-None of this required a server. No nginx, no VPS for the site itself, no monthly compute bill. The only infrastructure cost is the R2 storage which sits well within the free tier at current archive size.
+This Audio Log takes a different route. I publish the posts on GitHub Pages. Cloudflare sits in front of the blog and adds browser security headers. Most pages can only be framed by the blog itself. One small page has a separate rule so the Studio player can talk to the Audio Log player when you move between them. The music still comes from the station.
 
 ## What Google Sites Could Not Do
 
 A persistent audio player. Custom fonts with full control over weight and tracking. A dark background that actually renders correctly. Structured data and schema markup. A live RSS wire feed with KV caching. A self-hosted mix archive served from object storage. A sticky nav with dropdown menus and mobile panel animations. Rich Results passing in Google's test tool. An alternating accent word pattern in the hero carrying across every page. Workers running under your own domain instead of a generic subdomain.
 
-None of that was possible on Google Sites. All of it is live now at [aklein.studio](https://aklein.studio).
+You can see how the design has evolved at [aklein.studio](https://aklein.studio).
 
 The decks are warm and the signal is clean. 🎧

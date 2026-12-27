@@ -3,7 +3,7 @@ layout: studio_post
 toc: true
 title: "How I Broadcast Live DJ Sets with AzuraCast and BUTT"
 date: 2026-12-19 19:10:00 -0800
-last_modified_at: 2026-12-26 18:45:00 -0800
+last_modified_at: 2026-12-27 04:10:00 -0800
 author: Tone
 description: "Follow Tone’s live DJ signal from a Pioneer DJM-A9 in Las Vegas to Lounge24 Radio. Set up BUTT, check the AzuraCast stream and hand it back to AutoDJ."
 image: /assets/images/studio-b-pioneer-dj.webp
@@ -81,7 +81,7 @@ In BUTT, open **Settings → Main** and click **Add** under Server Settings. Her
 | Name | A local label such as Lounge24 Live |
 | Type | Icecast |
 | Address | The DJ server hostname provided by the station |
-| Port | The port listed for the Icecast DJ input |
+| Port | The external TLS port in your broadcast instructions |
 | Icecast user | Your streamer username |
 | Password | The password for that streamer account |
 | Icecast mountpoint | The station's Mount Name, including the leading slash |
@@ -89,7 +89,9 @@ In BUTT, open **Settings → Main** and click **Add** under Server Settings. Her
 
 There are two addresses involved here. The listener URL is the one you send your friends. The DJ input is the one you put into BUTT. Pasting the whole public player URL into the address field is going to make for a very short set.
 
-On my setup the mount name is `/`. Yours may be different. Copy it from the panel, including the slash. Use a TLS-enabled input for a remote connection or a trusted encrypted tunnel to the station. HTTPS on the public player only tells you about the listener side. Check with the station operator if all you have is a plain connection over the internet.
+For a Lounge24 guest slot I use **Icecast with SSL/TLS on**, host `dj.aklein.studio`, port `8445` and mount `/`. The `8005` you may see in AzuraCast is the station’s internal input. Use the secure public port and the login issued for your slot. If your encoder reports a certificate error, stop and check the host and port before trying again.
+
+Other stations can use a different mount. Copy it from the panel, including the slash. Use a TLS-enabled input for a remote connection or a trusted encrypted tunnel to the station. HTTPS on the public player only tells you about the listener side. Check with the station operator if all you have is a plain connection over the internet.
 
 Save the profile and make sure it's selected. The [AzuraCast guide shows both windows side by side](https://azuracast.com/docs/user-guide/streaming-software/#broadcast-using-this-tool-butt). The example uses a local test address. Use the host and port your station gives you. The [BUTT manual](https://danielnoethen.de/butt/release/1.47.0/butt-1.47.0_manual.html) covers devices, recording and TLS in more detail.
 
