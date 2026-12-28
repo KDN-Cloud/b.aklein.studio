@@ -3,7 +3,7 @@ layout: studio_post
 toc: true
 title: "Can I Send You a Different Mix? How One Guest Changed Open Decks"
 date: 2026-12-27 09:00:00 -0800
-last_modified_at: 2026-12-27 20:29:00 -0800
+last_modified_at: 2026-12-27 22:29:00 -0800
 open_decks_flows: true
 author: Tone
 description: "Inside Lounge24 Radio’s Open Decks automation pipeline, from replacing a guest mix and moving a slot to AzuraCast playout, Discord and the thank-you email."
@@ -85,7 +85,7 @@ For a 9 p.m. set, finish the upload **before 8:30 p.m.** I have until **8:50 p.m
 
 **Herald**, the server that runs Lounge24, checks that the whole file arrived. **AzuraCast**, the radio software, measures how long it’ll play. The first take and the replacement both need to match the booking within one second.
 
-Once those checks pass, I get an email with both versions. I listen back to make sure I’ve got the take you asked for, then confirm the switch. Herald lines up your new mix for airtime. If we’ve put the show on hold, I also have to lift that hold before the cutoff.
+Once those checks pass, an email takes me to a private page where I can play both versions. I listen back to make sure I’ve got the take you asked for, then confirm the switch. Herald lines up your new mix for airtime. If we’ve put the show on hold, I also have to lift that hold before the cutoff.
 
 Somewhere in Dropbox there can be two perfectly good mixes. Only one has a gig.
 
@@ -135,7 +135,7 @@ What if Saturday falls through, too? Let’s see if we can move the show and kee
 
 {% include guest-example.html view="cancellation" %}
 
-The cancellation form starts out quiet. I have to choose to send that email. I left it quiet when I took my own test shows off the calendar. I’d already heard enough from me that morning.
+I can keep the email off when I’m clearing out my own test bookings. I used that option one morning when I’d already heard enough from me. For a guest, I can choose to send the confirmation before I finish canceling.
 
 ## From your premiere to regular rotation
 
@@ -202,6 +202,16 @@ Here’s the part I had to draw out. DJ Final Final has moved to Saturday. The s
 - **Fastmail** delivers the emails and hosts Tone Cal. The website and Lounge24 Events read that public schedule. The private booking record holds the recording choice and replay permission.
 - **Herald** prepares the station. **AzuraCast** plays the audio and records what actually aired. The calendar can tell me we promised Saturday at 9:30. Only the station can tell me we delivered.
 
+### What crosses the studio door
+
+Here’s a useful way to picture it. Imagine I put a flyer for your show in the window. You’d expect to see your DJ name, when you’re playing and where to listen. You’d have a few questions if I’d also printed the key to the booth.
+
+The public schedule gives the site and the Events bot the details for that flyer. The guest portal handles the private steps. For a live login or an upload, the link gets you to the right booking. A six-digit code sent to the original booking address verifies your email. Copy it in your mail app, then tap **Paste code** in the portal. You still get to check the digits before you send them. I keep analytics off those private pages.
+
+I also tried opening two different booking emails in the same browser tab. At one point the address changed and the first guest’s name stayed put. Picture my finger hovering over **Cancel booking**. That was a good reason to give each link a fresh start and put the guest’s name and time right in the last confirmation.
+
+If I catch a mistake, I have **10 seconds to hit Undo** while the review stays open. The browser waits before it sends the cancellation. That little pause saves me from trying to unsend an email, recover a slot and explain to a DJ why I’ve just canceled Saturday twice before breakfast.
+
 ### How Friday becomes Saturday without booking the DJ twice
 
 The form on **aklein.studio** sends the request to a Cloudflare Worker. The Worker verifies the Turnstile response and checks the submitted details. A Cloudflare Durable Object backed by SQLite coordinates calendar writes from Open Decks. That matters when I have two bookings open in two tabs. Yes, I included myself in the list of things that could go wrong.
@@ -237,6 +247,14 @@ On **Herald**, systemd timers start small Python jobs that talk to the booking s
 The live window and the cleanup schedule are separate, too. Herald checks about once an hour for temporary logins ready to retire. It waits seven days from the later of the scheduled end or the last completed broadcast. That preserves the station’s broadcast history. It doesn’t give you seven extra days on the decks.
 
 **Every five minutes**, the recording monitor checks for finished broadcasts. A live DJ gets five minutes to reconnect. The monitor and the grace period run on separate clocks. If I sign off just after the monitor runs, its next check can come a few seconds too early. I learned exactly how many seconds when I tried it myself.
+
+### Who gets the last word?
+
+Our announcer has sixteen recorded lines. Thirteen rotate between records. Two work after either a DJ or a podcast, and one specifically mentions the decks. A live connection doesn’t tell the station which kind of guest just signed off. I’d hate to thank a podcast host for the seamless blend between two interviews.
+
+After ten seconds of steady live audio, the station gets one of those two all-purpose lines ready. The live feed has priority. When it disconnects, Liquidsoap finishes playing the buffered audio, plays the line and hands back to AutoDJ. If the DJ reconnects quickly, the live feed can take over again. The five-minute wait for the thank-you happens separately. Nobody has to listen to me checking Gmail for five minutes.
+
+For a recorded premiere, the station knows what’s playing and how long it runs. It waits until the last few seconds to cue the return. That’s when the line about the decks gets a shot, too, if it’s a DJ set.
 
 ### What I let the system retry
 
@@ -286,14 +304,49 @@ Oh, right.
 
 Herald had checked **31 seconds too early**. On its next pass, nine minutes and forty seconds after I signed off, the mail server accepted the thank-you. I opened it in Gmail. I saw my guest name, my actual sign-off time in Las Vegas and the Open Decks link, all in the Lounge24 design. No attachment. No manual send. Apparently the one part of this process I still do by hand is refreshing my inbox.
 
+### Two bookings, one real station
+
+I’d tested a lot of the individual parts. Then I booked myself twice in one evening. For once, the opening act and the headliner had exactly the same taste in music.
+
+**0 · Book it like a guest.** I used the public form at phone width, my studio Gmail inbox and two different edits of an original instrumental. One live slot, one prerecorded slot, both thirty minutes, both radio only. I left fifteen minutes between them so I could check the handoff to AutoDJ in the middle.
+
+**1 · Check both sides of the invitation.** Two confirmations reached my inbox. I used the live guest link for the encoder login and the prerecorded link to upload the second set. The upload measured 30 minutes and a fraction of a second. I checked the station library before showtime. The file was there, with **zero playlists**. Perfect. Imagine tuning in early and hearing the encore.
+
+**2 · Find it as a listener.** Discord showed both shows at the right times, each with a single confirmation and an RSVP. The two requests and the upload receipt stayed in the private staff channel. The first public reminder appeared at 8:30 p.m. Las Vegas time, half an hour before the first set.
+
+**3 · Hear what actually went out.** My nine o’clock set started at 9:03:48. A station update rolled back just before I went on. The encoder waited until the stream and track information were back. I kept the original end time. Being the guy with the keys doesn’t get me extra minutes.
+
+Discord showed me live. I also took eight seconds from the same stream you hear on the site and compared the audio with my original. They matched. A little green **Live** light is nice. Hearing the right record come out of the speakers is even nicer.
+
+That test also caught a sneaky one. The track title on the website belonged to the record that finished **before** I connected. My ears were right and my own website was arguing with me. Now the player checks when the song started against when the DJ connected. If the title is left over from AutoDJ, you see who’s on the decks until a fresh track comes in.
+
+**4 · Give the decks back.** I signed off at 9:30. The station closed one recording after 26 minutes and 12 seconds on air. Ten seconds later AutoDJ had the next record going. The temporary login switched off, and at 9:37 I opened a Lounge24 thank-you in Gmail. My sign-off time and the link back to Open Decks were right there in the message. No attachment to hunt for.
+
+Those ten seconds bothered me. I’d expected to hear our announcer. The station log said she’d played once, but I hadn’t saved that stretch of the listener stream. So I took the end of my actual recording and replayed the handoff in an isolated copy of the station. Five seconds of buffered music came through, then her voice, then the next record. A timestamp in a log can tell me when the encoder hung up. Only the audio can tell me what you heard.
+
+The website had a trick of its own. If the download paused while the browser still had music to play, the player could jump forward and skip a few seconds. That’s plenty of time to lose a whole station ID. I changed the player to check whether the audio is still moving before reconnecting. I could reproduce that skip in a test. I can’t tell you for sure what happened on my first listen.
+
+**5 · Let the recording take the second shift.** At 9:45:18 the station started the second edit. I matched the sound coming out of the public player to the file I’d sent. Thirty minutes later, at 10:15:18, the station closed one complete play. Only then did that mix show up in the regular Prerecorded playlist.
+
+This time I listened at the other end. Two checks of the public MP3 stream picked up the same five-second line, exactly once.
+
+> One more time for our guest behind the decks. You’re on Lounge Twenty Four.
+
+That little pause after “decks” lasted just over half a second. I know because apparently I’m now the kind of guy who measures the space between sentences. The next record came in at 10:15:23. Chrome and WebKit both played straight through.
+
+**6 · Check the inbox and put the booth back the way I found it.** The second thank-you reached Gmail at 10:17. It showed the booked half hour, the Lounge24 artwork and the link back to Open Decks, all in the email itself. A recording can’t reconnect, so it doesn’t need the live DJ’s grace period.
+
+I took my test mix back out of rotation. The next guest’s booking was still there, and neither of my sets showed up in the public replay archive. That last check was for every DJ who’s happy to play on the radio and wants to keep the recording off the web.
+
 ### What I’m still watching
 
 I still want to book a slot in Safari on a physical iPhone, switch to Mail for the code and come back to finish the upload. A browser at the right width can tell me whether a button fits. It can’t tell me what happens when my phone decides it needs the memory for something else.
 
-For a full live set, I’ll follow the handoff back to AutoDJ. For a full prerecorded premiere, I’ll match the selected take to play history and check what goes into rotation. In both cases I want one Discord announcement per milestone, one thank-you and exactly the replay choice the guest made.
+I also want a complete live slot from the first downbeat to the last, with the listener stream running through sign-off. Our late start cost me the first three minutes and 48 seconds. Next time, the station updates can wait until the booth is empty.
 
 ## What I learned
 
+- **Listen where the listener listens.** A station can log the right file while a browser misses the best five seconds. Now I check the audio on the way out, too.
 - **Keep the last good take.** Getting a file into Dropbox, finding it in AzuraCast and choosing it for air are three separate things. A guest deserves to know which one just happened.
 - **Check both ends of the clock.** A short recording can leave as much of a mess as a long one. I check the file and the playing time.
 - **Give a cancellation a receipt.** If you’ve made plans around a show, you shouldn’t have to refresh a calendar to figure out whether it’s still happening.
