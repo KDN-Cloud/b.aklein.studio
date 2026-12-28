@@ -14,7 +14,7 @@
     {% endfor %}
   </ol>
   {% if flow.outcomes %}
-  <ul class="decks-flow-outcomes" aria-label="Replacement decisions">
+  <ul class="decks-flow-outcomes" aria-label="{{ flow.title | escape }} outcomes">
     {% for outcome in flow.outcomes %}
     <li class="decks-flow-{{ outcome[0] }}"><strong>{{ outcome[1] | escape }}</strong>{{ outcome[2] | escape }}</li>
     {% endfor %}

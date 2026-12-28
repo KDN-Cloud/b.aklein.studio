@@ -1,25 +1,25 @@
 overview:
   title: From request to thank-you
-  caption: The booking, the approved recording and the finished broadcast each have their own checkpoint.
+  caption: Follow your set from that first email to the moment we know it aired.
   steps:
     - [guest, Guest, Request a slot, Choose a date and time. Tell me how long you need and whether you’re playing live or uploading a set.]
     - [studio, Studio, Confirm the booking, I check the full window. The confirmed time goes into Tone Cal and the guest gets a private access link.]
     - [guest, Guest, Verify by email, Enter the code to unlock your upload or your live broadcast login.]
-    - [station, Herald, Check the recording, For prerecorded sets I check the file Herald matched to the booking. I approve any replacement before it takes over.]
-    - [station, AzuraCast, Play the show, The station plays the approved file at its scheduled time or takes the guest’s live feed.]
+    - [station, Herald, Check the recording, Herald checks the file and its length. I confirm the switch to your new take.]
+    - [station, AzuraCast, Play the show, The station plays the selected file at its scheduled time or takes the guest’s live feed.]
     - [station, Guest service, Send one thank-you, Herald verifies the broadcast finished and the guest service emails the booked address.]
 
 replacement:
   title: A new mix for the same slot
-  caption: The approved take is the station’s source of truth all the way to airtime.
+  caption: Your booking keeps its time while we check your new recording.
   steps:
     - [guest, Guest, Ask for a link, Reply to the booking email. I send a private upload link to the address on the booking.]
     - [guest, Guest, Upload before the cutoff, Verify by email and upload the complete set at least 30 minutes before airtime.]
     - [station, Herald, Verify the new file, Match the bytes and hash between storage and the station. Check its duration against the booking.]
-    - [studio, Studio, Decide before airtime, I can approve the new take until 10 minutes before the show.]
+    - [studio, Studio, Confirm the switch, I check we’ve got the take you want. Changes close 10 minutes before airtime.]
   outcomes:
-    - [studio, Approved, The replacement becomes the scheduled file.]
-    - [guard, Kept or still pending, The original remains selected for the slot.]
+    - [studio, Switch confirmed, Your new take is lined up for the show.]
+    - [guard, No switch yet, Your original stays selected. A hold still pauses the show.]
 
 availability:
   title: A free start can still overlap
@@ -38,7 +38,7 @@ move:
   caption: The event ID, set length, selected recording and replay choice travel together.
   steps:
     - [guest, Guest, Send the request, The picker rechecks the new window and includes your exact proposed time.]
-    - [studio, Studio, Review the proposed time, The old slot remains yours. I review the prefilled date and time and check availability again.]
+    - [studio, Studio, Check the new time, Your current slot stays booked while we work out the new time.]
     - [station, Guest service, Update the existing event, The service edits the same calendar event and reconciles its saved time if Fastmail’s reply gets lost.]
     - [guest, Guest, Get the updated confirmation, Use the newest email for your new airtime and guest portal link.]
 
@@ -56,7 +56,7 @@ discord:
   caption: The booking service handles private intake. Lounge24 Events announces confirmed shows, and Lounge24 On-air Chat shares opted-in messages.
   steps:
     - [guest, Guest, Send the website form, The Open Decks service emails the request and queues a redacted notice for the private Discord staff channel.]
-    - [studio, Studio, Confirm the slot, I review the request. The approved event in Tone Cal drives the public schedule and Discord.]
+    - [studio, Studio, Confirm the slot, We agree on a time. Tone Cal shares it with the public schedule and Discord.]
     - [station, Lounge24 Events, Post the event and reminder, Listeners can RSVP on Discord and open the station from the event.]
     - [station, AzuraCast, Confirm the show is on air, The Events bot posts one listening card when the broadcast actually starts.]
     - [guest, Listener, Share a line from chat, Start a message with the On-air Chat bot mention to show the text and time on Studio Live.]
@@ -69,8 +69,8 @@ automation:
   caption: "DJ Final Final moves a prerecorded set from Friday to Saturday. Follow the decision at each step."
   steps:
     - [guest, "Guest portal", "Ask for Saturday", "The guest picks a new start time. The service looks up the length of the original booking."]
-    - [studio, "Cloudflare Worker", "Check the full slot", "The Worker checks for overlaps again when I approve the move. A conflicting show stops the change."]
+    - [studio, "Cloudflare Worker", "Check the full slot", "The Worker checks for overlaps again when we confirm the move. A conflicting show stops the change."]
     - [studio, "Fastmail", "Update one event", "Tone Cal now says Saturday. The public schedule and the Events bot pick up the new time from that calendar."]
-    - [station, "Herald", "Match the approved take", "The booking still points to the approved revision. Herald checks the audio, duration and permission before airtime."]
+    - [station, "Herald", "Match the chosen take", "The booking still points to the same recording. Herald checks the audio, duration and permission before airtime."]
     - [station, "AzuraCast", "Play the premiere", "A one-track playlist schedules the selected recording. Play history tells Herald which file ran and for how long."]
     - [guest, "Guest inbox", "Thank the DJ", "A verified premiere qualifies for a thank-you. The guest’s separate replay choice still applies."]

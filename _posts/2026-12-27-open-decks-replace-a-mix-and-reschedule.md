@@ -3,7 +3,7 @@ layout: studio_post
 toc: true
 title: "Can I Send You a Different Mix? How One Guest Changed Open Decks"
 date: 2026-12-27 09:00:00 -0800
-last_modified_at: 2026-12-27 19:25:00 -0800
+last_modified_at: 2026-12-27 20:29:00 -0800
 open_decks_flows: true
 author: Tone
 description: "Inside Lounge24 Radio’s Open Decks automation pipeline, from replacing a guest mix and moving a slot to AzuraCast playout, Discord and the thank-you email."
@@ -45,11 +45,13 @@ I get a private review email. When we agree on a time, Open Decks checks the ful
 
 {% include guest-example.html view="schedule" %}
 
-### Booking on your phone
+### Stepping away from the form
 
-If the security check stalls when you switch apps, leave the form open and tap **Retry security check**. Your entries stay in the open form. Coming back to the tab won’t send a second request.
+I usually remember to check my calendar about two seconds before I hit **Send request**. Go ahead and switch apps. Coming back to the tab won’t send anything.
 
-Still stuck? Choose **Email instead**. With the form filled in, you can **Open mail app** or **Copy request**. Give the draft a once-over and hit Send. I’ll review it by hand. The slot is yours once we confirm it.
+Open Decks uses the same Cloudflare spam check on phones and computers. It usually takes care of itself. If you come back and see **Retry security check**, tap it. As long as the form stays open in the same tab, your details stay put.
+
+Still stuck? Choose **Email instead**. You can **Open mail app** or **Copy request**. Give the draft a once-over and hit Send. We’ll work out a time by email.
 
 ## Which link do I need?
 
@@ -73,15 +75,19 @@ Choose **Upload replacement mix**, then **Send verification code**. Enter the si
 
 {% include guest-example.html view="receipt" %}
 
-That word *received* matters. **Your original stays selected until I approve the replacement.** If the upload quits at 98%, the new recording runs short or long, or we miss the review deadline, you’ve still got the first take.
+**You choose which take you want on the air.** Say you’ve redone the last transition and you’d much rather we play that version. I get it. I’ve bounced an entire set again for less.
 
-For a 9 p.m. set, finish uploading **before 8:30 p.m.** My review window closes at **8:50 p.m.** If you’d like me to listen to an hour of music, give me a little more than twenty minutes.
+*Received* means the upload made it here. **Your original stays lined up until I confirm the switch.** That way a transfer that quits at 98% can’t leave us with an empty slot. If you’d rather skip the show than air the first take, let me know right away so we can put it on hold while there’s still time.
+
+For a 9 p.m. set, finish the upload **before 8:30 p.m.** I have until **8:50 p.m.** to confirm the switch or put the show on hold. Earlier helps. Ever tried listening to an hour of house in twenty minutes? It gets a little fast for me.
 
 {% include open-decks-flow.html view="replacement" %}
 
-**Herald**, the server that runs Lounge24, checks that the whole file arrived and that **AzuraCast**, the radio software, can play it for the booked time. I allow one second either way. The same rule applies to the first take and every replacement.
+**Herald**, the server that runs Lounge24, checks that the whole file arrived. **AzuraCast**, the radio software, measures how long it’ll play. The first take and the replacement both need to match the booking within one second.
 
-Once the new take passes, I get an email so I can listen to both versions. If I approve the replacement, it becomes the one Herald lines up for air. If I’ve put the show on hold, I still have to release it. Somewhere in Dropbox there can be two perfectly good mixes. Only one has a gig.
+Once those checks pass, I get an email with both versions. I listen back to make sure I’ve got the take you asked for, then confirm the switch. Herald lines up your new mix for airtime. If we’ve put the show on hold, I also have to lift that hold before the cutoff.
+
+Somewhere in Dropbox there can be two perfectly good mixes. Only one has a gig.
 
 ## 2. Find a slot that fits the whole set
 
@@ -95,7 +101,7 @@ Say you’re in New York and pick Saturday at 11:30 p.m. That’s 8:30 p.m. in V
 
 {% include guest-example.html view="conflict" %}
 
-Open Decks checks the entire hour and leaves your own booking out of the way. You can slide your set fifteen minutes later without getting turned down because you’re already on the schedule.
+Open Decks checks the whole hour and leaves your own booking out of the way. You can slide your set fifteen minutes later without bumping into yourself.
 
 Try scrolling through a few times in quick succession. Even if the answers come back out of order, only the one for the time you’re looking at counts.
 
@@ -105,7 +111,7 @@ You can keep editing right there. Try **12:30 a.m. Sunday in New York**. That’
 
 Tap **Send request** and the service checks the hour again, then emails me the exact time you chose in my Open Decks inbox. The request comes with both the current window and the proposed window. I can open the booking with that new time already filled in, right down to the minute. Nobody has to copy a date from an email and remember that Sunday for you is still Saturday for me.
 
-**Friday stays yours until I confirm Saturday.** A request doesn’t reserve the new time. If another show gets in first, the final availability check catches it and I can email you another invitation to pick a time. For a move, both start times need to be more than 30 minutes away. If a file’s still transferring, let it finish first.
+**Friday stays yours until we’ve confirmed Saturday.** The new time is a request. If another show gets there first, we’ll find another time together. To move a booking, both start times need to be more than 30 minutes away. If a file’s still transferring, let it finish first.
 
 {% include open-decks-flow.html view="move" %}
 
@@ -113,7 +119,7 @@ Tap **Send request** and the service checks the hour again, then emails me the e
 
 Here’s the part I wanted as a guest. If I’ve already sent you an hour of music, please don’t make me upload it again because Saturday works better.
 
-Your approved recording, set length and replay choice move with you. **Use the newest email.** Choose **View recording receipt** to check your mix at the new time.
+Your chosen recording, set length and replay choice move with you. **Use the newest email.** Choose **View recording receipt** to check your mix at the new time.
 
 ### Why Friday might still be on your phone
 
@@ -125,7 +131,7 @@ Playing live? Herald sets up access for the new window. Choose **Get my broadcas
 
 ## If the booking needs to be canceled
 
-What if Saturday falls through, too? If we’re still looking for a time, I’d rather move your booking and keep the work you’ve already done. If we actually cancel, I can send you a confirmation in the same Lounge24 email design. It tells you **which slot came off the calendar** and **which link stopped working**. I can include a note or invite you to reply with a few dates and your time zone. That invitation leaves the old slot canceled. We still have to agree on a new one.
+What if Saturday falls through, too? Let’s see if we can move the show and keep the work you’ve already done. If we decide to cancel, I can send a Lounge24 confirmation that spells out **which slot came off the calendar** and **which link stopped working**. We can pick the conversation up in that same email. Send a few dates and your time zone, and we’ll work out a fresh booking.
 
 {% include guest-example.html view="cancellation" %}
 
@@ -133,7 +139,7 @@ The cancellation form starts out quiet. I have to choose to send that email. I l
 
 ## From your premiere to regular rotation
 
-Back to our Saturday booking at 9:30 p.m. Las Vegas time. **Uploads close at 9 p.m.** At **9:20 p.m.**, the review window closes and Herald starts its final checks. It reads the latest calendar event, verifies the approved file against Dropbox, checks the duration in AzuraCast and looks for radio permission and any hold. If those checks pass, AzuraCast gets a one-track premiere playlist with a **one-minute start window** at 9:30. That window tells the station when to start the full mix.
+Back to our Saturday booking at 9:30 p.m. Las Vegas time. **Uploads close at 9 p.m.** At **9:20 p.m.**, the review window closes and Herald starts its final checks. It reads the latest calendar event, verifies the selected file against Dropbox, checks the duration in AzuraCast and looks for radio permission and any hold. If those checks pass, AzuraCast gets a one-track premiere playlist with a **one-minute start window** at 9:30. That window tells the station when to start the full mix.
 
 Two things on my station are called **Prerecorded**. Naturally, I did this to make my life easier.
 
@@ -161,11 +167,11 @@ Once I confirm a slot, I want listeners to know when to tune in and where to tal
 
 ### The form starts on the staff side
 
-A request starts at aklein.studio. The Open Decks Worker sends the review email and queues a short staff notice. An authenticated poll from **Aegis**, my notification relay, also triggers the Worker to deliver a redacted update through a Discord webhook to the private Open Decks staff channel. I can see that a request came in and use the short reference to find it in Fastmail. I still approve it through the booking review. The moment I confirm the slot, Tone Cal becomes the handoff to the public site and the Events bot.
+A request starts at aklein.studio. The Open Decks Worker sends the review email and queues a short staff notice. An authenticated poll from **Aegis**, my notification relay, also triggers the Worker to deliver a redacted update through a Discord webhook to the private Open Decks staff channel. I can see that a request came in and use the short reference to find it in Fastmail. Once we’ve agreed on a time, I confirm it from the private review page. Then Tone Cal becomes the handoff to the public site and the Events bot.
 
 ### Lounge24 Events gets the word out
 
-A Cloudflare Worker checks the public Tone Cal feed and AzuraCast once a minute. A confirmed slot can get a **Confirmed on Lounge24** card in **#events-and-open-decks**, a Discord event with an **Interested** button and a reminder in the last 30 minutes. Discord displays the time in each listener’s time zone. The event links back to Studio Live. A recording swap keeps the calendar slot, so the RSVP stays put. A confirmed move changes the same calendar event and the bot reconciles the Discord listing. If I cancel a future show, the bot gives the calendar five minutes to settle before removing the tracked posts and its RSVP event.
+A Cloudflare Worker checks the public Tone Cal feed and AzuraCast once a minute. A confirmed slot can get a **Confirmed on Lounge24** card in **#events-and-open-decks**, a Discord event with an **Interested** button and a reminder in the last 30 minutes. Discord displays the time in each listener’s time zone. The event links back to Studio Live. A recording swap keeps the calendar slot, so the RSVP stays put. A confirmed move changes the same calendar event and the bot reconciles the Discord listing. If we cancel a future show, the bot gives the calendar five minutes to settle before removing the tracked posts and its RSVP event.
 
 The calendar tells the bot what’s booked. AzuraCast tells it what’s playing. The bot waits for the live encoder or the matching prerecorded premiere to start before sending **Listen live**, and keeps a receipt so the next poll can’t announce the same show again. I like an entrance. One is plenty. The calendar and public cards carry the show name, airtime and listening links. Guest email, verification and upload links stay in the private booking service.
 
@@ -177,13 +183,13 @@ A separate Cloudflare Worker reads the opt-in messages from that channel. The we
 
 ## Keep a recovery copy and clear out test files
 
-During replacement review I keep both takes in Dropbox. After I’ve approved the new mix and checked that nothing else is using the first one, I can move that first take into **Open Decks Archive → Replaced Originals**, filed by show date. The archive sits beside `stations` in Dropbox, outside the folders AzuraCast indexes. I can decide whether to keep that copy after the show. The approved file stays where Herald expects it to be.
+During replacement review I keep both takes in Dropbox. Once I’ve confirmed the switch and checked that nothing else is using the first one, I can move that first take into **Open Decks Archive → Replaced Originals**, filed by show date. The archive sits beside `stations` in Dropbox, outside the folders AzuraCast indexes. I can decide whether to keep that copy after the show. The selected file stays where Herald expects it to be.
 
 Every morning Herald lists unused test recordings after checking booking references, playlists, requests, the queue and play history. A file name can suggest that a mix is a test. I still have to confirm the test booking and choose the exact file to archive. Herald checks the file and its references again before moving it into **Test Recordings**. The morning job produces a report. I trust my automation. I’ve also met the guy who wrote it.
 
 ## Inside the Open Decks automation pipeline
 
-Here’s the part I had to draw out. DJ Final Final has moved to Saturday. The approved MP3 still has Friday’s date in its filename. Which night does it play?
+Here’s the part I had to draw out. DJ Final Final has moved to Saturday. The selected MP3 still has Friday’s date in its filename. Which night does it play?
 
 **Saturday.** I’m perfectly happy to let a DJ name a file. I draw the line at letting the filename program the station.
 
@@ -192,17 +198,17 @@ Here’s the part I had to draw out. DJ Final Final has moved to Saturday. The a
 ### What lives where
 
 - **www.aklein.studio** is the front door. Broadcast collects a request. Live shows confirmed airtimes and plays the stream.
-- **guest.aklein.studio** serves the private pages from a Cloudflare Worker. The link in a DJ’s email opens the guest’s next step. I get separate links to review requests, approve replacements and check recordings for publication. My controls stay out of the guest’s way.
+- **guest.aklein.studio** serves the private pages from a Cloudflare Worker. The link in a DJ’s email opens the guest’s next step. I get separate links to review requests, confirm recording changes and check recordings for publication. My controls stay out of the guest’s way.
 - **Fastmail** delivers the emails and hosts Tone Cal. The website and Lounge24 Events read that public schedule. The private booking record holds the recording choice and replay permission.
 - **Herald** prepares the station. **AzuraCast** plays the audio and records what actually aired. The calendar can tell me we promised Saturday at 9:30. Only the station can tell me we delivered.
 
 ### How Friday becomes Saturday without booking the DJ twice
 
-The form on **aklein.studio** sends the request to a Cloudflare Worker. The Worker verifies the Turnstile response and checks the submitted details. A Cloudflare Durable Object backed by SQLite coordinates calendar writes from Open Decks. That matters when I have two approvals open in two tabs. Yes, I included myself in the list of things that could go wrong.
+The form on **aklein.studio** sends the request to a Cloudflare Worker. The Worker verifies the Turnstile response and checks the submitted details. A Cloudflare Durable Object backed by SQLite coordinates calendar writes from Open Decks. That matters when I have two bookings open in two tabs. Yes, I included myself in the list of things that could go wrong.
 
-For the move, the picker sends the new start time in UTC. The Worker looks up the original duration and asks Fastmail which events overlap that window with a [CalDAV time-range query](https://www.rfc-editor.org/rfc/rfc4791.html#section-9.9). It excludes the booking’s own calendar ID and checks again at approval. A green light in the picker can be ten minutes old by the time I finish listening to a track.
+For the move, the picker sends the new start time in UTC. The Worker looks up the original duration and asks Fastmail which events overlap that window with a [CalDAV time-range query](https://www.rfc-editor.org/rfc/rfc4791.html#section-9.9). It excludes the booking’s own calendar ID and checks again when I confirm the move. A green light in the picker can be ten minutes old by the time I finish listening to a track.
 
-Now imagine I hit **Approve**, Fastmail saves Saturday and the connection drops before I get the reply. Did we move the show?
+Now imagine I confirm the move, Fastmail saves Saturday and the connection drops before I get the reply. Did we move the show?
 
 Before writing, the Worker saves the proposed change in the Durable Object. It updates the same calendar event using [`If-Match`](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1) with the event’s version tag, or **ETag**. If someone edited that event in Fastmail in the meantime, the stale write stops. If we lose the reply, the Worker reads the event back and compares it with the proposed change. The event keeps its ID, so we know exactly where to look.
 
@@ -216,7 +222,7 @@ Now an unchanged show keeps its button. The page prepares a small calendar file 
 
 On **guest.aklein.studio**, the browser splits the recording into 8 MiB chunks for temporary storage in Cloudflare R2. Herald streams each take into Dropbox under its own filename and verifies the byte count and content hash. Two MP3s can weigh exactly the same and have completely different basslines.
 
-AzuraCast has to index the file before Herald can compare its full duration and expected playing time with the booked slot. If the station still can’t supply a usable duration after 15 minutes, Herald flags it for me. When I approve a swap, the Worker checks the revision I reviewed and the fingerprints of both takes, then saves the new selection and radio permission together.
+AzuraCast has to index the file before Herald can compare its full duration and expected playing time with the booked slot. If the station still can’t supply a usable duration after 15 minutes, Herald flags it for me. When I confirm a swap, the Worker checks the revision I reviewed and the fingerprints of both takes, then saves the new selection and radio permission together.
 
 After airtime, Herald looks for a closed AzuraCast play-history entry matching **both the premiere playlist ID and the selected media ID**. It checks that the set started within the first two minutes and ran for the length of the file, allowing for crossfade and reporting delay. That’s the evidence that lets one DJ’s mix enter rotation while the other DJ’s mix waits in the same folder.
 
@@ -226,7 +232,7 @@ On **Herald**, systemd timers start small Python jobs that talk to the booking s
 
 **Every 90 seconds**, the delivery job asks which uploads need attention. While AzuraCast is still indexing a file, the guest can already have a receipt. I’m still waiting for the station to tell me what it can play.
 
-**Every 45 seconds**, a separate job compares approved bookings with station access and upcoming premieres. A live DJ needs a login for the right window. A prerecorded guest needs a particular recording lined up for a particular time. A big file transfer can still be running while the station checks who’s due on the decks.
+**Every 45 seconds**, a separate job compares confirmed bookings with station access and upcoming premieres. A live DJ needs a login for the right window. A prerecorded guest needs a particular recording lined up for a particular time. A big file transfer can still be running while the station checks who’s due on the decks.
 
 The live window and the cleanup schedule are separate, too. Herald checks about once an hour for temporary logins ready to retire. It waits seven days from the later of the scheduled end or the last completed broadcast. That preserves the station’s broadcast history. It doesn’t give you seven extra days on the decks.
 
@@ -252,9 +258,9 @@ I put my own studio Gmail address in the guest field, published a temporary book
 
 For that first round I made two different one-minute test recordings with **exactly the same file size**. If I’d accidentally taught the station to identify a mix by its size, this was going to be a very short test.
 
-1. **Replacement audio.** I sent the invitation, went through email verification and uploaded the second recording. After delivery I checked which recording the station would use. Still the first one. I approved the replacement and checked again. This time it was the second.
+1. **Replacement audio.** I sent the invitation, went through email verification and uploaded the second recording. After delivery I checked which recording the station would use. Still the first one. I confirmed the switch and checked again. This time it was the second.
 2. **Calendar conflicts.** I picked a slot somebody already had, then tried one that overlapped by fifteen minutes. The picker stopped both. A start time right at the end of the other show passed. I also checked that the entire warning was readable on a 320-pixel-wide screen.
-3. **The move.** I requested a different open day and confirmed it. The public listing moved once, the updated confirmation arrived in Gmail and the approved replacement was still attached to the booking.
+3. **The move.** I requested a different open day and confirmed it. The public listing moved once, the updated confirmation arrived in Gmail and the selected replacement was still attached to the booking.
 
 I canceled the test before airtime, checked that the public listing disappeared and made sure the old review link had closed. I tested playout separately in an offline copy of the station software. As tempting as it was to premiere sixty seconds of test tone on a station run by a guy named Tone, I spared you.
 
@@ -264,7 +270,7 @@ I also ran a phone-sized booking through the production form. I got the confirma
 
 I held the calendar button down while the test schedule changed underneath it. Before the fix, both WebKit and Chromium lost the click. With the updated site, all 100 presses across four layouts saved one file apiece using sample events. I also downloaded a real public listing in both browsers and checked the file.
 
-For the rotation test, I put three files in the same folder. One DJ had an original and an approved replacement. The other DJ had a set booked for later. After the first simulated premiere, the rotation playlist contained exactly one file, the approved replacement. I then tried giving the second DJ a play-history entry from the wrong playlist. The second mix joined rotation only after its own premiere playlist showed a complete play of that exact recording.
+For the rotation test, I put three files in the same folder. One DJ had an original and a confirmed replacement. The other DJ had a set booked for later. After the first simulated premiere, the rotation playlist contained exactly one file, the selected replacement. I then tried giving the second DJ a play-history entry from the wrong playlist. The second mix joined rotation only after its own premiere playlist showed a complete play of that exact recording.
 
 Those little test files caught something else. I’d checked whether an upload ran **over** its slot. A one-minute WAV fit inside an hour just fine. All I had to do was figure out what to play for the other fifty-nine minutes.
 
@@ -284,7 +290,7 @@ Herald had checked **31 seconds too early**. On its next pass, nine minutes and 
 
 I still want to book a slot in Safari on a physical iPhone, switch to Mail for the code and come back to finish the upload. A browser at the right width can tell me whether a button fits. It can’t tell me what happens when my phone decides it needs the memory for something else.
 
-For a full live set, I’ll follow the handoff back to AutoDJ. For a full prerecorded premiere, I’ll match the approved take to play history and check what goes into rotation. In both cases I want one Discord announcement per milestone, one thank-you and exactly the replay choice the guest made.
+For a full live set, I’ll follow the handoff back to AutoDJ. For a full prerecorded premiere, I’ll match the selected take to play history and check what goes into rotation. In both cases I want one Discord announcement per milestone, one thank-you and exactly the replay choice the guest made.
 
 ## What I learned
 
@@ -295,6 +301,6 @@ For a full live set, I’ll follow the handoff back to AutoDJ. For a full prerec
 - **Read the calendar before you try again.** Losing a reply can mean the booking already moved. A second write is a lousy way to find out.
 - **Sit on the other side of your own inbox.** I knew where every link went. Then I opened the emails as a guest and realized how much I was expecting somebody else to know.
 
-To the guest who asked about sending another mix, thank you. Your email sent me back through the whole booking with a better question. What happens when someone changes their mind after we’ve done all the work? Now I can spend those twenty minutes listening to your transition. And I hope you kept the first take. Sometimes you go back and realize you liked that blend better the first time.
+To the guest who asked about sending another mix, thank you. That one question made me follow the whole booking from your side of the inbox. Next time you redo that last transition, send me the version you want people to hear. I’m going to give it those twenty minutes.
 
 [Book a set on Open Decks](https://www.aklein.studio/broadcast#request-a-slot). Keep that confirmation email handy.

@@ -14,7 +14,7 @@
     </span>
     <p class="decks-link">Request a date or time change</p>
     <p>Radio only. No on-demand publication.</p>
-    <p class="decks-result">Your replacement is waiting for studio review. Your current recording stays selected until we approve the new one.</p>
+    <p class="decks-result">We’ve received your new mix. Your original stays selected until we confirm the switch.</p>
   </div>
   {% when "conflict" %}
   <figcaption>Guest preview &nbsp;/&nbsp; A time that overlaps</figcaption>
@@ -37,7 +37,7 @@
     <span class="decks-pill decks-disabled">Send request</span>
   </div>
   {% when "invite", "schedule", "confirmation", "cancellation", "thanks" %}
-  <figcaption>Guest email excerpt &nbsp;/&nbsp; {% case include.view %}{% when "invite" %}Replacement invitation{% when "schedule" %}Original confirmation{% when "confirmation" %}New time confirmed{% when "cancellation" %}Booking canceled{% when "thanks" %}Broadcast complete{% endcase %}</figcaption>
+  <figcaption>Guest email example &nbsp;/&nbsp; {% case include.view %}{% when "invite" %}Replacement invitation{% when "schedule" %}Original confirmation{% when "confirmation" %}New time confirmed{% when "cancellation" %}Booking canceled{% when "thanks" %}Broadcast complete{% endcase %}</figcaption>
   <div class="decks-mailhead">
     <img src="{{ '/assets/images/studio-mark.webp' | relative_url }}" alt="" width="40" height="40" loading="lazy">
     <span>Tone Studio<br><span>Lounge24 Radio</span></span>
@@ -54,7 +54,7 @@
     <p>Your booked time is still Friday, January 15, 2027, 9:00 – 10:00 PM (Las Vegas). Use the link below to send your new mix.</p>
     <span class="decks-pill">Upload replacement mix</span>
     <p class="decks-note">Finish uploading by Jan 15, 2027, 8:30 PM PST (30 minutes before airtime).</p>
-    <p class="decks-copy">On the upload page, choose “Send verification code”. Then enter the six-digit code from your email and upload the file. Your current recording stays selected until we review and approve your replacement.</p>
+    <p class="decks-copy">On the upload page, choose “Send verification code”. Then enter the six-digit code from your email and upload the file. We’ll check the new file and confirm the switch. Until then, your original stays selected.</p>
     {% when "schedule" %}
     <strong class="decks-title">Your prerecorded DJ set is confirmed</strong>
     <p>Hi DJ Final Final,</p>
