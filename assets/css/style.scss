@@ -714,4 +714,5 @@ html.radio-ready {
 .decks-email .decks-note { margin-top: .5rem; color: #b8c8bf; font-size: .85rem; }
 .decks-copy { font-size: .9rem; }
 .decks-detail { border-top: 1px solid #344138; padding-top: 1rem; font-size: .94rem; }
+.decks-detail + .decks-detail { margin-top: 1rem; }
 .decks-detail p { margin-top: .25rem; }

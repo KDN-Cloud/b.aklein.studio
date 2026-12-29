@@ -3,7 +3,7 @@ layout: studio_post
 toc: true
 title: "Can I Send You a Different Mix? How One Guest Changed Open Decks"
 date: 2026-12-27 09:00:00 -0800
-last_modified_at: 2026-12-28 19:32:18 -0800
+last_modified_at: 2026-12-28 19:35:50 -0800
 open_decks_flows: true
 author: Tone
 description: "How to replace a guest mix or reschedule a set on Lounge24 Radio, plus how Open Decks handles bookings and keeps audio moving in AzuraCast."

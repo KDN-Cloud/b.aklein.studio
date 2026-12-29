@@ -14,15 +14,16 @@
     </span>
     <p class="decks-link">Request a date or time change</p>
     <p>Radio only. No on-demand publication.</p>
-    <p class="decks-result">We’ve received your new mix. Your original stays selected until we confirm the switch.</p>
+    <p class="decks-result">Your replacement is waiting for studio review. Your current recording stays selected until we approve the new one.</p>
   </div>
   {% when "conflict" %}
   <figcaption>Guest preview &nbsp;/&nbsp; A time that overlaps</figcaption>
   <div class="decks-window">
     <div class="decks-brand">Lounge24 Radio / Open Decks</div>
     <strong class="decks-title">Request a date or time change</strong>
+    <p>Check the calendar first. Listed times are already taken. Your current time stays booked until the studio confirms a change.</p>
     <p class="decks-link">View station calendar ↗</p>
-    <p>Current slot · Jan 15, 2027, 9:00 PM (Las Vegas)</p>
+    <p>Current slot · Friday, January 15, 2027, 9:00 – 10:00 PM (Las Vegas)</p>
     <b>Preferred date</b>
     <div class="decks-value">01/16/2027<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg></div>
     <b>Preferred time</b>
@@ -48,52 +49,100 @@
   <div class="decks-window decks-email">
     <div class="decks-brand">Open Decks / {% if include.view == "thanks" %}Broadcast complete{% else %}Prerecorded{% if include.view == "cancellation" %} DJ set{% endif %}{% endif %}</div>
     {% case include.view %}
-    {% when "invite" %}
-    <strong class="decks-title">Upload a replacement mix</strong>
-    <p>Hi DJ Final Final,</p>
-    <p>Your booked time is still Friday, January 15, 2027, 9:00 – 10:00 PM (Las Vegas). Use the link below to send your new mix.</p>
-    <span class="decks-pill">Upload replacement mix</span>
-    <p class="decks-note">Finish uploading by Jan 15, 2027, 8:30 PM PST (30 minutes before airtime).</p>
-    <p class="decks-copy">On the upload page, choose “Send verification code”. Then enter the six-digit code from your email and upload the file. We’ll check the new file and confirm the switch. Until then, your original stays selected.</p>
     {% when "schedule" %}
     <strong class="decks-title">Your prerecorded DJ set is confirmed</strong>
-    <p>Hi DJ Final Final,</p>
+    <p>Hey DJ Final Final,</p>
     <p>You’re booked for Friday, January 15, 2027, 9:00 – 10:00 PM (Las Vegas).</p>
+    <p>I’m glad to have you on Lounge24!</p>
     <span class="decks-pill">Upload my mix</span>
     <p class="decks-note">Finish uploading before Jan 15, 2027, 8:30 PM PST (30 minutes before airtime). Check delivery here until Jan 15, 2027, 9:00 PM PST.</p>
     <span class="decks-pill decks-secondary">View station calendar</span>
-    <p class="decks-note">Need another time? Check the calendar first. Listed times are already booked.</p>
+    <p class="decks-note">Need a different time? Check the calendar first. The times you see there are already booked.</p>
     <span class="decks-pill decks-secondary">Request a date or time change</span>
-    <p class="decks-note">Pick a time and send your request. We’ll check availability. Your current booking stays in place until we confirm the change.</p>
-    {% when "cancellation" %}
-    <strong class="decks-title">Your booking is canceled</strong>
-    <p>Hi DJ Final Final,</p>
-    <p>We’ve canceled your slot. Your private access link is no longer valid.</p>
-    <p class="decks-copy">Thank you for your interest in Lounge24 Radio.</p>
+    <p class="decks-note">Pick a time that works for you and send me your request. Your original slot will stay in place until I confirm the change.</p>
+    <p class="decks-copy">When you request access, you’ll get a six-digit code by email.</p>
+    <p class="decks-copy">Upload one finished recording. You don’t need a Dropbox account.</p>
+    <p class="decks-copy">Keep your access link private. It stops working if your booking is canceled.</p>
     <div class="decks-detail">
-      <b class="decks-brand">Canceled slot</b>
-      <p>Jan 16, 2027, 9:30 – 10:30 PM (Las Vegas)</p>
+      <b class="decks-brand">ADD TO CALENDAR</b>
+      <p>Open the attached .ics file or choose “Add to calendar” on your booking page. Save the event once. If your booking changes, update your calendar too.</p>
     </div>
+    <div class="decks-detail">
+      <b class="decks-brand">AUDIO FILE</b>
+      <p>WAV, AIFF, FLAC or MP3. Match your 60-minute slot within one second. For MP3, use at least 192 kbps. We recommend 320 kbps. Start large uploads early.</p>
+    </div>
+    <div class="decks-detail">
+      <b class="decks-brand">RADIO</b>
+      <p>Your set premieres at the booked time and can play again on Lounge24 Radio.</p>
+    </div>
+    <div class="decks-detail">
+      <b class="decks-brand">ON DEMAND</b>
+      <p>Radio only. Your recording won’t be posted online for replay.</p>
+    </div>
+    <p>Cheers,<br>Tone</p>
+    {% when "invite" %}
+    <strong class="decks-title">Upload a replacement mix</strong>
+    <p>Hey DJ Final Final,</p>
+    <p>Your booked time is still Friday, January 15, 2027, 9:00 – 10:00 PM (Las Vegas).</p>
+    <p>Use the link below to send me your new mix.</p>
+    <span class="decks-pill">Upload replacement mix</span>
+    <p class="decks-note">Finish uploading by Jan 15, 2027, 8:30 PM PST (30 minutes before airtime).</p>
+    <p class="decks-copy">On the upload page, choose “Send verification code”. Enter the six-digit code from your email and upload the file.</p>
+    <p class="decks-copy">Your current recording stays selected until I review and approve the replacement.</p>
+    <div class="decks-detail">
+      <b class="decks-brand">AUDIO FILE</b>
+      <p>WAV, AIFF, FLAC or MP3. Match your 60-minute slot within one second.</p>
+    </div>
+    <div class="decks-detail">
+      <b class="decks-brand">ON DEMAND</b>
+      <p>Radio only. Your recording won’t be posted online for replay.</p>
+    </div>
+    <p>Cheers,<br>Tone</p>
     {% when "confirmation" %}
     <strong class="decks-title">Your prerecorded DJ set has a new time</strong>
-    <p>Hi DJ Final Final,</p>
-    <p>You’re booked for Saturday, January 16, 2027, 9:30 – 10:30 PM (Las Vegas).</p>
+    <p>Hey DJ Final Final,</p>
+    <p>I’ve moved your slot to Saturday, January 16, 2027, 9:30 – 10:30 PM (Las Vegas).</p>
+    <p>Please use this email from now on. The old access links have expired.</p>
     <span class="decks-pill">View recording receipt</span>
     <p class="decks-note">Your recording stays with this booking. No new upload is needed.</p>
-    <p class="decks-copy">Use this email instead of the earlier confirmation. The old access links have expired. Keep your receipt private.</p>
+    <span class="decks-pill decks-secondary">View station calendar</span>
+    <p class="decks-note">Need a different time? Check the calendar first. The times you see there are already booked.</p>
+    <span class="decks-pill decks-secondary">Request a date or time change</span>
+    <p class="decks-note">Pick a time that works for you and send me your request. Your original slot will stay in place until I confirm the change.</p>
+    <p class="decks-copy">Keep your receipt private.</p>
     <div class="decks-detail">
-      <b class="decks-brand">Add to calendar</b>
+      <b class="decks-brand">ADD TO CALENDAR</b>
       <p>Update your saved event to the new time above. Check for a duplicate if you import the attached .ics file.</p>
     </div>
+    <div class="decks-detail">
+      <b class="decks-brand">ON DEMAND</b>
+      <p>Radio only. Your recording won’t be posted online for replay.</p>
+    </div>
+    <p>Cheers,<br>Tone</p>
+    {% when "cancellation" %}
+    <strong class="decks-title">Your booking is canceled</strong>
+    <p>Hey DJ Final Final,</p>
+    <p>I’ve canceled your slot. Your private access link is no longer valid.</p>
+    <p class="decks-copy">I’d love to find another time that works for you. Reply with a few dates and times, along with your time zone.</p>
+    <p class="decks-copy">I’ll check the schedule and get back to you. A new slot still needs confirmation.</p>
+    <div class="decks-detail">
+      <b class="decks-brand">CANCELED SLOT</b>
+      <p>Jan 16, 2027, 9:30 – 10:30 PM (Las Vegas)</p>
+    </div>
+    <p>Cheers,<br>Tone</p>
     {% when "thanks" %}
     <strong class="decks-title">Thanks for mixing with us</strong>
     <p>Hey DJ Final Final,</p>
-    <p>Your prerecorded DJ set aired on Lounge24 Radio. Thanks for sharing your sound with our listeners. We’d love to have you back on the decks.</p>
+    <p>Your prerecorded DJ set aired on Lounge24 Radio.</p>
+    <p>Thanks for sharing your sound with our listeners. I’d love to have you back on the decks sometime!</p>
+    <p>Whenever you’re ready, you can request another slot on Open Decks.</p>
     <span class="decks-pill">Open Decks guest form</span>
+    <p class="decks-copy">Know a DJ or host who’d like to join us? Feel free to pass along the Open Decks link.</p>
     <div class="decks-detail">
-      <b class="decks-brand">On air · Las Vegas</b>
+      <b class="decks-brand">ON AIR · LAS VEGAS</b>
       <p>Jan 16, 2027, 9:30 – 10:30 PM</p>
     </div>
+    <p>Cheers,<br>Tone</p>
     {% endcase %}
   </div>
   {% endcase %}
