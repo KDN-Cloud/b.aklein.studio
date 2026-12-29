@@ -37,7 +37,7 @@ p { margin: 0 0 1.1em; }
 
 .skip-link {
   position: absolute;
-  z-index: 2;
+  z-index: 4;
   top: 8px;
   left: 8px;
   padding: .5rem 1rem;
@@ -49,6 +49,19 @@ p { margin: 0 0 1.1em; }
 .site-header {
   background: var(--panel);
   border-bottom: 1px solid var(--line);
+}
+
+/* The player swaps the main element in place when changing posts. */
+@media screen {
+  html:has(main > .post-shell) {
+    scroll-padding-top: calc(var(--header-height, 77px) + 8px);
+  }
+
+  body:has(main > .post-shell) .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
 }
 
 .site-header-inner, .site-footer-inner {
@@ -418,6 +431,7 @@ p { margin: 0 0 1.1em; }
 .site-footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
 
 @media (max-width: 720px) {
+  :root { --header-height: 119px; }
   .site-header-inner {
     flex-direction: column;
     gap: 12px;

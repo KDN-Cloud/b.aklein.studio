@@ -4,4 +4,16 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', '{{ site.google_analytics }}');
+
+  // Match Studio's invitation buttons. Compare the event by Hostname in GA4.
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+        event.shiftKey || event.altKey || !event.target.closest?.('.site-nav a[data-discord-invite]')) return;
+    try {
+      // During playback the current post can change without a page load.
+      window.gtag?.('event', 'lounge24_discord_click', {
+        page_location: location.origin + location.pathname
+      });
+    } catch { /* The invite must work even if analytics is unavailable. */ }
+  });
 </script>

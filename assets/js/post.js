@@ -107,5 +107,13 @@ function mountPost() {
   toc.classList.remove("is-empty");
 }
 
+// Measure once per header resize, including when enlarged text wraps the links.
+const siteHeader = document.querySelector(".site-header");
+if (siteHeader && "ResizeObserver" in window) {
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty("--header-height", siteHeader.offsetHeight + "px");
+  }).observe(siteHeader);
+}
+
 document.addEventListener("log:ready", mountPost);
 mountPost();
