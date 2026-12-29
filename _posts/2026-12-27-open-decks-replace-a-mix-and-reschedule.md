@@ -3,7 +3,7 @@ layout: studio_post
 toc: true
 title: "Can I Send You a Different Mix? How One Guest Changed Open Decks"
 date: 2026-12-27 09:00:00 -0800
-last_modified_at: 2026-12-28 19:25:00 -0800
+last_modified_at: 2026-12-28 19:32:18 -0800
 open_decks_flows: true
 author: Tone
 description: "How to replace a guest mix or reschedule a set on Lounge24 Radio, plus how Open Decks handles bookings and keeps audio moving in AzuraCast."
@@ -252,19 +252,19 @@ The live window and the cleanup schedule are separate, too. Herald checks about 
 
 ### Giving the audio priority on Herald
 
-I can live with a CPU graph that’s a few seconds behind. Try taking the kick drum out of the middle of your blend for that long.
+I like knowing what’s going on under the hood at Lounge24. Turns out I had several monitoring tools asking the server the same questions while it was trying to get your set out to listeners.
 
-I found several tools on Herald checking the same Docker containers. I switched off the extra container checks in Glances and spaced out Telegraf’s Docker checks to roughly every 30 seconds. I also put a ceiling on how much CPU cAdvisor and Node Exporter can use. The station alerts still run on their own schedule.
+I cut out the duplicate checks, spaced out the remaining ones and limited how much CPU the monitoring tools could use at once. I still get alerts if something goes wrong.
 
-When the server gets busy, Linux now gives **Liquidsoap**, which puts the stream together, and **Icecast**, which sends it to listeners, priority over routine background work. A small job checks those settings about once a minute and reapplies them if a container restarts.
+When Herald gets busy, Linux gives priority to **Liquidsoap**, which puts the stream together, and **Icecast**, which sends it to listeners. That gives the station more breathing room when background jobs kick in, so there’s less chance of a hiccup in the middle of your set. Herald automatically reapplies those priorities after a restart.
 
 ### What happens between the announcement and the next record?
 
-Even with plenty of CPU to spare, you’ll hear five seconds of silence if that’s how the next file starts.
+One thing a faster server can’t fix is silence baked into a music file. I found a track that kept playing long after the last note had faded. As far as AutoDJ was concerned, the record was still going.
 
-I checked the beginnings and endings of 1,753 tracks in rotation. One file had **more than four minutes of digital silence** after the music ended. I decoded the whole thing to make sure, then set a cue-out in AzuraCast. The original file is untouched.
+I checked both ends of the music in rotation. Herald now does the same for new tracks in the regular AutoDJ playlists. Where there’s extra silence, it can set **cue-in** and **cue-out** points in AzuraCast. That helps the announcer come in as the music ends and the next record start as she signs off.
 
-Herald now checks new music in small batches. For tracks in the regular AutoDJ playlists, it can set a cue-in where the music starts and a cue-out after it fades away. It leaves my manual cues, station IDs and guest recordings alone. If your mix takes a minute to build up to that first kick, you get to keep the whole minute.
+The original files stay intact. The check skips guest recordings, station IDs and tracks I’ve cued by hand. If you’ve built a slow, quiet intro into your mix, you get to keep it.
 
 ### Who gets the last word?
 
