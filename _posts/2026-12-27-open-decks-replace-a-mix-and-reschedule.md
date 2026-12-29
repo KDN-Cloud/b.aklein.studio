@@ -3,10 +3,10 @@ layout: studio_post
 toc: true
 title: "Can I Send You a Different Mix? How One Guest Changed Open Decks"
 date: 2026-12-27 09:00:00 -0800
-last_modified_at: 2026-12-27 22:29:00 -0800
+last_modified_at: 2026-12-28 19:25:00 -0800
 open_decks_flows: true
 author: Tone
-description: "Inside Lounge24 Radio’s Open Decks automation pipeline, from replacing a guest mix and moving a slot to AzuraCast playout, Discord and the thank-you email."
+description: "How to replace a guest mix or reschedule a set on Lounge24 Radio, plus how Open Decks handles bookings and keeps audio moving in AzuraCast."
 image: /assets/images/studio-b-pioneer-dj.webp
 tags:
   - open-decks
@@ -29,7 +29,7 @@ That one email turned into three changes to the Open Decks automation pipeline. 
 
 Let’s put all three to work. Meet **DJ Final Final**, booked for Friday at 9 p.m. Las Vegas time. I gave our fictional DJ a full hour so we could get into a little extra trouble with the calendar. The emails and guest pages below use sample details.
 
-Already booked? [Find the right link in your email](#which-link-do-i-need). Curious how the station knows which file to play? [Jump inside the automation pipeline](#inside-the-open-decks-automation-pipeline).
+New to Lounge24? [Start with a guest slot](#start-by-booking-a-slot). Already booked? [Find the right link in your email](#which-link-do-i-need). Curious how the station knows which file to play? [Jump inside the automation pipeline](#inside-the-open-decks-automation-pipeline).
 
 {% include open-decks-flow.html view="overview" %}
 
@@ -41,7 +41,9 @@ If you have a particular night in mind, choose [Request a Slot](https://www.akle
 
 You also choose whether to allow on-demand replay. Radio permission covers the broadcast. I save your replay choice separately with the booking.
 
-I get a private review email. When we agree on a time, Open Decks checks the full slot again and adds the show to **Tone Cal**, my station calendar. That’s where the public schedule and Discord get the confirmed time. Your confirmation email includes a calendar link and your private guest page.
+There’s one question on the form I ask out of pure curiosity. **How did you first hear about Lounge24?** Maybe another DJ sent you here, or you came looking for a [Rekordbox mapping]({% post_url 2023-07-04-midi-mappings %}) and stuck around for the music. I’d love to know. You can skip it. If you answer, I’ll see it in the private request email. It stays off the calendar and out of Discord.
+
+When we agree on a time, Open Decks checks the full slot again and adds the show to **Tone Cal**, my station calendar. That’s where the public schedule and Discord get the confirmed time. Your confirmation email includes a calendar link and your private guest page.
 
 {% include guest-example.html view="schedule" %}
 
@@ -247,6 +249,22 @@ On **Herald**, systemd timers start small Python jobs that talk to the booking s
 The live window and the cleanup schedule are separate, too. Herald checks about once an hour for temporary logins ready to retire. It waits seven days from the later of the scheduled end or the last completed broadcast. That preserves the station’s broadcast history. It doesn’t give you seven extra days on the decks.
 
 **Every five minutes**, the recording monitor checks for finished broadcasts. A live DJ gets five minutes to reconnect. The monitor and the grace period run on separate clocks. If I sign off just after the monitor runs, its next check can come a few seconds too early. I learned exactly how many seconds when I tried it myself.
+
+### Giving the audio priority on Herald
+
+I can live with a CPU graph that’s a few seconds behind. Try taking the kick drum out of the middle of your blend for that long.
+
+I found several tools on Herald checking the same Docker containers. I switched off the extra container checks in Glances and spaced out Telegraf’s Docker checks to roughly every 30 seconds. I also put a ceiling on how much CPU cAdvisor and Node Exporter can use. The station alerts still run on their own schedule.
+
+When the server gets busy, Linux now gives **Liquidsoap**, which puts the stream together, and **Icecast**, which sends it to listeners, priority over routine background work. A small job checks those settings about once a minute and reapplies them if a container restarts.
+
+### What happens between the announcement and the next record?
+
+Even with plenty of CPU to spare, you’ll hear five seconds of silence if that’s how the next file starts.
+
+I checked the beginnings and endings of 1,753 tracks in rotation. One file had **more than four minutes of digital silence** after the music ended. I decoded the whole thing to make sure, then set a cue-out in AzuraCast. The original file is untouched.
+
+Herald now checks new music in small batches. For tracks in the regular AutoDJ playlists, it can set a cue-in where the music starts and a cue-out after it fades away. It leaves my manual cues, station IDs and guest recordings alone. If your mix takes a minute to build up to that first kick, you get to keep the whole minute.
 
 ### Who gets the last word?
 
