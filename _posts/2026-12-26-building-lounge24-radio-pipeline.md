@@ -3,7 +3,7 @@ layout: studio_post
 toc: true
 title: "What It Took to Get a Guest Mix on Lounge24 Radio"
 date: 2026-12-26 13:00:00 -0800
-last_modified_at: 2026-12-27 04:10:00 -0800
+last_modified_at: 2026-12-30 08:59:00 -0800
 author: Tone
 description: "How I built Lounge24 Radio’s Las Vegas guest workflow for live DJ sets, prerecorded mixes and podcasts, from the first request to AzuraCast airplay."
 image: /assets/images/studio-b-pioneer-dj.webp
@@ -29,11 +29,13 @@ I wanted the confirmation email to answer the question I’d have as a guest. Wh
 
 ## What happens before a nine o’clock set
 
+For a recording, enter the exact length from your player, including the seconds. If the browser check stalls, choose **Email me a code** and finish in the same tab. I wrote about [both changes and how we handle a set that runs long]({% post_url 2026-12-30-let-the-last-record-play-open-decks %}).
+
 Say you book a Saturday at 9 p.m. Las Vegas time. If you’re sending a recording, finish the upload **before 8:30 p.m.** I’d leave extra time for the transfer and a listen. The private upload page accepts WAV, AIFF, FLAC or MP3. For MP3, use at least 192 kbps. I prefer 320. You can do it all in your browser without a Dropbox account.
 
 The last ten minutes are when the station makes its final checks. For that 9 p.m. slot, I can put the recording on hold or release it before 8:50. If I see your file in Dropbox on Monday but there’s no Saturday playlist in AzuraCast yet, that’s normal.
 
-For a live slot, use the private login link in your email and keep the connection details to yourself. You can [set up the encoder and check your meters]({% post_url 2026-12-19-broadcast-live-dj-sets-azuracast-butt %}) ahead of time. Wait for your window to connect. That last click can put you on the air.
+For a live slot, use the private login link in your email and keep the connection details to yourself. You can [set up the encoder and check your meters]({% post_url 2026-12-19-broadcast-live-dj-sets-azuracast-butt %}) ahead of time. Wait for your window to connect. That last click can put you on the air. Plan to finish on time. If the calendar has room, an already connected DJ can get up to ten extra minutes to sign off.
 
 ## A recording has to make it all the way to air
 
@@ -43,7 +45,7 @@ I ran through those steps with test recordings to see what happens if a file is 
 
 ## How I know a set finished
 
-A full hour on the calendar doesn’t tell me whether you played for sixty minutes. For a recording, the station matches the file and playlist to a completed play in AzuraCast’s history. For a live set, it waits for AutoDJ to take over and for at least five quiet minutes after the latest disconnect. If you drop out and reconnect during that window, the earlier disconnect doesn’t get a goodbye email.
+A full hour on the calendar doesn’t tell me whether you played for sixty minutes. For a recording, the station matches the file and playlist to a completed play in AzuraCast’s history. For a live set, it waits for AutoDJ to take over and for at least five quiet minutes after the latest disconnect. If your login is still active and you reconnect during that window, the earlier disconnect doesn’t get a goodbye email.
 
 Once the station can confirm the session, it can send a thank-you that fits what you played, live or prerecorded, DJ set or podcast. That check runs periodically, so the email can arrive a few minutes later. The replay decision stays separate.
 

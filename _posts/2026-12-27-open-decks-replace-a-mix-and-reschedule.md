@@ -3,7 +3,7 @@ layout: studio_post
 toc: true
 title: "Can I Send You a Different Mix? How One Guest Changed Open Decks"
 date: 2026-12-27 09:00:00 -0800
-last_modified_at: 2026-12-28 19:35:50 -0800
+last_modified_at: 2026-12-30 08:59:00 -0800
 open_decks_flows: true
 author: Tone
 description: "How to replace a guest mix or reschedule a set on Lounge24 Radio, plus how Open Decks handles bookings and keeps audio moving in AzuraCast."
@@ -37,7 +37,7 @@ New to Lounge24? [Start with a guest slot](#start-by-booking-a-slot). Already bo
 
 If you just want me to hear a demo, [send me a mix](https://www.aklein.studio/broadcast#submit-a-mix). A link, your DJ name, genre and running time will do. I listen and reply personally.
 
-If you have a particular night in mind, choose [Request a Slot](https://www.aklein.studio/broadcast#request-a-slot). Pick a DJ set or podcast, live or prerecorded. Choose a length from 30 minutes to four hours in 15-minute steps. Enter your preferred time and you’ll see what it works out to here in Las Vegas.
+If you have a particular night in mind, choose [Request a Slot](https://www.aklein.studio/broadcast#request-a-slot). Pick a DJ set or podcast, live or prerecorded. For a recording, enter the hours, minutes and seconds shown in your player. Live sets use 15-minute steps. Both run from 30 minutes to four hours. Enter your preferred time and you’ll see what it works out to here in Las Vegas.
 
 You also choose whether to allow on-demand replay. Radio permission covers the broadcast. I save your replay choice separately with the booking.
 
@@ -51,9 +51,9 @@ When we agree on a time, Open Decks checks the full slot again and adds the show
 
 I usually remember to check my calendar about two seconds before I hit **Send request**. Go ahead and switch apps. Coming back to the tab won’t send anything.
 
-Open Decks uses the same Cloudflare spam check on phones and computers. It usually takes care of itself. If you come back and see **Retry security check**, tap it. As long as the form stays open in the same tab, your details stay put.
+Open Decks checks your browser when you send. If the check gets stuck, choose **Email me a code**. Enter the six digits in the same tab within ten minutes, then tap **Send request**. Your details stay put.
 
-Still stuck? Choose **Email instead**. You can **Open mail app** or **Copy request**. Give the draft a once-over and hit Send. We’ll work out a time by email.
+Prefer to contact me directly? Choose **Send request manually by email**. You can **Open mail app** or **Copy request**. Give the draft a once-over and hit Send. We’ll work out a time by email.
 
 ## Which link do I need?
 
@@ -73,7 +73,7 @@ If you’ve already uploaded your set, **reply to your confirmation and ask me f
 
 {% include guest-example.html view="invite" %}
 
-Choose **Upload replacement mix**, then **Send verification code**. Enter the six digits from the next email on the guest page, pick your file and confirm I can play it on the radio. The upload page accepts WAV, AIFF, FLAC and MP3 straight from your browser. A 60-minute booking calls for a 60-minute file. When the browser can read the audio metadata, it tells you about a mismatch before you upload.
+Choose **Upload replacement mix**, then **Send verification code**. Enter the six digits from the next email on the guest page, pick your file and confirm I can play it on the radio. The upload page accepts WAV, AIFF, FLAC and MP3 straight from your browser. Send the full recording at least 30 minutes before airtime. I’ll review how it fits before switching takes.
 
 {% include guest-example.html view="receipt" %}
 
@@ -85,7 +85,7 @@ For a 9 p.m. set, finish the upload **before 8:30 p.m.** I have until **8:50 p.m
 
 {% include open-decks-flow.html view="replacement" %}
 
-**Herald**, the server that runs Lounge24, checks that the whole file arrived. **AzuraCast**, the radio software, measures how long it’ll play. The first take and the replacement both need to match the booking within one second.
+**Herald**, the server that runs Lounge24, checks that the whole file arrived. **AzuraCast**, the radio software, measures how long it’ll play. A mix that finishes up to two minutes early can hand back to AutoDJ. If your first upload runs long, Open Decks checks for room to extend your slot. [Here’s how the timing works]({% post_url 2026-12-30-let-the-last-record-play-open-decks %}#what-if-you-already-booked-the-hour).
 
 Once those checks pass, an email takes me to a private page where I can play both versions. I listen back to make sure I’ve got the take you asked for, then confirm the switch. Herald lines up your new mix for airtime. If we’ve put the show on hold, I also have to lift that hold before the cutoff.
 
@@ -216,7 +216,7 @@ If I catch a mistake, I have **10 seconds to hit Undo** while the review stays o
 
 ### How Friday becomes Saturday without booking the DJ twice
 
-The form on **aklein.studio** sends the request to a Cloudflare Worker. The Worker verifies the Turnstile response and checks the submitted details. A Cloudflare Durable Object backed by SQLite coordinates calendar writes from Open Decks. That matters when I have two bookings open in two tabs. Yes, I included myself in the list of things that could go wrong.
+The form on **aklein.studio** sends the request to a Cloudflare Worker. The Worker verifies the Turnstile response or the one-time email code and checks the submitted details. A Cloudflare Durable Object backed by SQLite coordinates calendar writes from Open Decks. That matters when I have two bookings open in two tabs. Yes, I included myself in the list of things that could go wrong.
 
 For the move, the picker sends the new start time in UTC. The Worker looks up the original duration and asks Fastmail which events overlap that window with a [CalDAV time-range query](https://www.rfc-editor.org/rfc/rfc4791.html#section-9.9). It excludes the booking’s own calendar ID and checks again when I confirm the move. A green light in the picker can be ten minutes old by the time I finish listening to a track.
 
@@ -248,7 +248,7 @@ On **Herald**, systemd timers start small Python jobs that talk to the booking s
 
 The live window and the cleanup schedule are separate, too. Herald checks about once an hour for temporary logins ready to retire. It waits seven days from the later of the scheduled end or the last completed broadcast. That preserves the station’s broadcast history. It doesn’t give you seven extra days on the decks.
 
-**Every five minutes**, the recording monitor checks for finished broadcasts. A live DJ gets five minutes to reconnect. The monitor and the grace period run on separate clocks. If I sign off just after the monitor runs, its next check can come a few seconds too early. I learned exactly how many seconds when I tried it myself.
+**Every five minutes**, the recording monitor checks for finished broadcasts. The monitor waits five minutes after a disconnect before treating a live set as finished. You can reconnect while your login window is still open. The monitor and the grace period run on separate clocks. If I sign off just after the monitor runs, its next check can come a few seconds too early. I learned exactly how many seconds when I tried it myself.
 
 ### Giving the audio priority on Herald
 
@@ -310,7 +310,7 @@ For the rotation test, I put three files in the same folder. One DJ had an origi
 
 Those little test files caught something else. I’d checked whether an upload ran **over** its slot. A one-minute WAV fit inside an hour just fine. All I had to do was figure out what to play for the other fifty-nine minutes.
 
-I tested all fifteen slot lengths from 30 minutes to four hours in the offline station. Exact matches and files one second either way passed. Files outside that tolerance stayed out of the schedule. The short WAV I used in the first round would get stopped today.
+That first fix was too strict. In the offline station, a file more than a second off its booked length stayed out of the schedule. [A guest helped me catch the problem]({% post_url 2026-12-30-let-the-last-record-play-open-decks %}). Today, a one-minute WAV booked for an hour would still get flagged for review. A complete mix ending a minute early can play through and hand back to AutoDJ.
 
 ### What happened when I went live
 

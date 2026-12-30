@@ -1,0 +1,41 @@
+<figure class="decks-flow guest-outro">
+  <figcaption>
+    <strong>When does the next record start?</strong>
+    Same 9–10 p.m. Las Vegas slot, two different nights. Both examples assume a free slot afterward.
+  </figcaption>
+  <div class="outro-ruler" aria-hidden="true"><span>9:57</span><span>10:00</span><span>10:03</span></div>
+  {% for split in (1..2) %}
+    {% if split == 1 %}
+      {% assign handoff = 90 %}
+    {% else %}
+      {% assign handoff = 270 %}
+    {% endif %}
+    <div class="outro-track">
+      <svg viewBox="0 0 360 34" width="100%" height="34" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <rect width="360" height="34" fill="#30253b"/>
+        <rect width="{{ handoff }}" height="34" fill="#143629"/>
+        {% comment %}One illustrative bar per four seconds.{% endcomment %}
+        {% for bar in (0..89) %}
+          {% assign x = bar | times: 4 | plus: 2 %}
+          {% assign peak = bar | times: 17 | modulo: 11 | plus: 4 %}
+          {% if x < handoff %}
+            {% assign color = '#7bffbe' %}
+            {% assign tail = handoff | minus: x | divided_by: 3 | plus: 1 %}
+            {% assign peak = peak | at_most: tail %}
+          {% else %}
+            {% assign color = '#d9baff' %}
+          {% endif %}
+          <path d="M{{ x }} {{ 17 | minus: peak }}v{{ peak | times: 2 }}" stroke="{{ color }}" stroke-width="2"/>
+        {% endfor %}
+        <path d="M180 0v34" stroke="#ffcf86" stroke-width="2"/>
+        <path d="M{{ handoff }} 0v34" stroke="white"/>
+      </svg>
+      {% if split == 1 %}
+      <span>58 min 30 sec</span> · AutoDJ takes over around <b>9:58:30 p.m.</b>
+      {% else %}
+      <span>1 hr 1 min 30 sec</span> · AutoDJ takes over around <b>10:01:30 p.m.</b>
+      {% endif %}
+    </div>
+  {% endfor %}
+  <div class="outro-key" aria-hidden="true"><span>Guest mix</span><span>Booked end</span><span>AutoDJ</span></div>
+</figure>

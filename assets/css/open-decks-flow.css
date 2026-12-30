@@ -124,3 +124,21 @@
 
   .decks-toc li { break-inside: avoid; }
 }
+
+/* Six-minute detail with a fixed booking marker and two possible handoffs. */
+.guest-outro .outro-ruler,
+.guest-outro .outro-key {
+  display: flex;
+  justify-content: space-between;
+  gap: .45rem;
+  font: 600 .85rem/1.45 ui-monospace, monospace;
+}
+.guest-outro .outro-ruler span:nth-child(2),
+.guest-outro .outro-key span:nth-child(2) { color: #ffcf86; }
+.guest-outro .outro-key { flex-wrap: wrap; justify-content: center; gap: .35rem 1rem; }
+.guest-outro .outro-track { font-size: .95rem; margin: .4rem 0 1rem; }
+.guest-outro .outro-track svg { display: block; margin-bottom: .35rem; border-radius: .4rem; }
+.guest-outro .outro-key span:first-child,
+.guest-outro .outro-track span { color: #7bffbe; font-weight: 700; }
+.guest-outro .outro-key span:last-child,
+.guest-outro .outro-track b { color: #d9baff; white-space: nowrap; }
