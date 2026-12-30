@@ -87,7 +87,15 @@ For one of the soundchecks I played two tones. One stood in for the guest and th
 
 I ran that test away from the live stream and checked the recorded audio for a gap. The pitch changed cleanly. I ran the two examples above through a test calendar, too. Then I took the longer mix and booked another DJ right behind it. That last one had to stay off air. The next DJ deserves to hear their first record start on time just as much as I want you to hear the last one finish.
 
-I take a lot of pride in how much of Lounge24 runs on its own. But the part I keep coming back to is that I’d already heard the ending of this mix. I liked it. And here I was asking the person who made it to change it for the convenience of my calendar.
+## What I learned from the other side of the form
+
+I’d tested what happens when a file is missing most of the show. I hadn’t given enough thought to a perfectly good mix with a little music left at the end. And when I tested the form, I already knew what to do if something went wrong. That’s a pretty lousy way to find out whether the next person will know.
+
+So now there are two questions on my soundcheck list. If I get stuck at the very last step, can I finish without typing everything again? And if I send the station the exact mix I want people to hear, do I get to hear the whole thing?
+
+I take a lot of pride in how we run Lounge24. I love that one request can put a show on the calendar, get the right file to the station and bring the music back in when you’re done. My favorite part is still getting an email from a DJ I’ve never met, putting on their mix and thinking, *Oh man, I’d love to have you on.*
+
+That’s the part I want to spend my time on. You’ve already done your part by putting a set together. I want the rest to be easy.
 
 To the DJ who took the time to tell me where things got in the way, thank you. You made the next guest’s night a little easier.
 
